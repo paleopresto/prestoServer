@@ -1,0 +1,55 @@
+# Docker Hub deletes images that go 6 months without a push or pull.
+# This workflow pulls every image the platform depends on so none of them
+# ever hit that window. Runs twice a month; each image is its own matrix
+# job so one failure (e.g. a deleted tag) doesn't mask the others.
+#
+# NOTE: GitHub disables scheduled workflows after 60 days without repo
+# activity. If this repo goes quiet, re-enable it under Actions, or run it
+# manually via workflow_dispatch.
+#
+# Image list sources:
+#   - presto/reconRegistry.json (conTag per recon method)
+#   - live workflows in DaveEdge1/{LMR2, presto-holocene_da, lipd-downloads,
+#     presto-BayGMST, presto-Temp12k_Composites}
+#   - Dockerfile.orchestrator / Dockerfile.orchestrator-base
+#   - docker-compose.prod.yml / docker-compose.do.yml
+# If you add a recon method or push a new pinned tag, add it here.
+
+name: Docker Hub keep-alive
+
+on:
+  schedule:
+    - cron: "23 6 1,15 * *" # 06:23 UTC on the 1st and 15th
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  pull:
+    name: ${{ matrix.image }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          # --- Reconstruction runtimes (pulled by GitHub Actions in user repos) ---
+          - davidedge/lmr2:latest # LMR (cfr-custom.yml, visualize.yml)
+          - davidedge/lipd_webapps:lipdGenerator # filtered-query data prep (all methods + lipd-downloads)
+          - davidedge/lipd_webapps:holocene_da # Holocene DA (FROM layer of presto-holocene_da Dockerfile)
+          - davidedge/lipd_webapps:lipdbase2 # Temp12k (FROM layer of presto-Temp12k_Composites Dockerfile)
+          - davidedge/lipd_webapps:temp12k # referenced by reconRegistry/templates (not the live workflow)
+          # --- Legacy server pathway ---
+          - davidedge/lipd_webapps:lipdPickler # traditional path, getLipds/downloadLipds.js
+          # --- Production deploy images (docker-compose.prod.yml / .do.yml) ---
+          - davidedge/presto-orchestrator:latest
+          - davidedge/presto-orchestrator:v2026-05-06 # rollback pin
+          - davidedge/presto-nginx:latest
+          - davidedge/presto-tile-server:latest
+          - davidedge/presto-proxy-analysis:latest
+          # --- Build base for orchestrator rebuilds (Dockerfile.orchestrator FROM) ---
+          - davidedge/presto-orchestrator-base:latest
+          - davidedge/presto-orchestrator-base:r-2026-11-17 # current FROM
+          - davidedge/presto-orchestrator-base:r-2026-05-06 # source of r-2026-11-17
+    steps:
+      - name: Pull ${{ matrix.image }}
+        run: docker pull "${{ matrix.image }}"
