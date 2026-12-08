@@ -48,9 +48,19 @@ getLipds/lipdverseQuery.zip
 getLipds/lipdverseQuery.md5
 query/lipdverseQuery.md5
 
-# Documentation
+# Documentation and local documents. Not used at runtime, and the image is
+# public: keep drafts, letters and notes out (Docker's *.md matches the
+# root only, so the ** patterns are needed).
 *.md
+**/*.md
 !README.md
+*.pdf
+**/*.pdf
+docs/
+
+# Python test suites and caches (proxy-analysis builds from its own context)
+**/__pycache__
+getLipds/proxyAnalysis/tests/
 
 # Claude files
 .claude
