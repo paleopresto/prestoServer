@@ -73,14 +73,26 @@ let filterOptions = { interpVarSummary: [], variablesByArchive: {} };
 let currentStep = 1;
 let step2EverEntered = false;  // lazy-render gate for renderDuplicates/Coverage/PCA
 
-// User-adjustable duplicate-detection thresholds (issue #51).
-// - spatialKm gates which pairs count as spatial-duplicate candidates. It is
-//   applied SERVER-side during the scan, so changing it requires a re-scan
-//   (the "Apply & re-scan" button).
-// - pearson / dtw drive the ok-vs-warn signal on the pair-score chips and
-//   their explanatory tooltips; they apply to newly rendered scores.
-const DETECTION_DEFAULTS = { spatialKm: 10, pearson: 0.8, dtw: 0.03 };
+// The paper's duplicate test (Sect. 2.1.3), as presto-recipes' dedup.R and
+// proxy-analysis dedup.py apply it: candidates within max_km sharing archive
+// and proxy; duplicates when (r or r of first differences > r) and (RMSE or
+// RMSE of z-scored differences < rmse); versions of one record within
+// version_km at r > version_r. User-adjustable (issue #51); any change is
+// recorded in the cleaning report.
+const DETECTION_DEFAULTS = { max_km: 8, r: 0.9, rmse: 0.1, version_km: 50, version_r: 0.8 };
+const DETECTION_LIMITS = { max_km: [0.1, 100], r: [0, 1], rmse: [0, 10], version_km: [0.1, 500], version_r: [0, 1] };
 let detectionThresholds = { ...DETECTION_DEFAULTS };
+// DTW is still shown on pair-score chips for reference; it is not part of
+// the duplicate test.
+const DTW_CHIP_THRESHOLD = 0.03;
+
+// Step 2 deduplication (POST /datacleaning/dedup-stream).
+let dedupResult = null;        // last result: { method, records, groups, counts, ... }
+let dedupInputKey = null;      // the kept TSIDs + thresholds dedupResult was computed for
+let dedupRanAt = null;
+// TSIDs a dedup rule removed. Those the user restored are the ones no longer
+// in excludedTSIDs; they stay restored when dedup re-runs.
+let dedupRemoved = new Set();
 
 // Sort state
 let sortKey = null;
@@ -370,8 +382,7 @@ function showPriorCurationBanner(state) {
 // SSE streaming analysis
 // =============================================================================
 async function analyzeWithStreaming() {
-  const url = `/datacleaning/analyze-stream?uniqueID=${encodeURIComponent(UNIQUE_ID)}&recon=${encodeURIComponent(RECON)}` +
-              `&spatial_km=${encodeURIComponent(detectionThresholds.spatialKm)}`;
+  const url = `/datacleaning/analyze-stream?uniqueID=${encodeURIComponent(UNIQUE_ID)}&recon=${encodeURIComponent(RECON)}`;
   const resp = await fetch(url);
 
   if (!resp.ok) {
@@ -466,7 +477,8 @@ function handleStreamEvent(event) {
       const pct = event.total > 0 ? Math.round((event.checked / event.total) * 100) : 0;
       showInlineProgress(`Checking for duplicates… ${event.checked} of ${event.total} records reviewed (${pct}%)`, pct);
     } else if (event.status === 'done') {
-      duplicateGroups = event.duplicateGroups || [];
+      // Groups come from the Step 2 dedup run; keep them if it already ran.
+      if (!dedupResult) duplicateGroups = event.duplicateGroups || [];
       flaggedTSIDs = new Set();
       for (const g of duplicateGroups) {
         for (const t of g.records) flaggedTSIDs.add(t);
@@ -616,7 +628,9 @@ function renderDuplicates() {
   countBadge.textContent = duplicateGroups.length;
 
   if (duplicateGroups.length === 0) {
-    container.innerHTML = '<div class="empty-state">No likely duplicate groups detected in this selection.</div>';
+    container.innerHTML = dedupResult
+      ? '<div class="empty-state">No duplicate pairs in this selection.</div>'
+      : '<div class="empty-state">Duplicates are found when you reach this step.</div>';
     // Surface the empty-state banner and hide the now-useless automated-review
     // and duplicates panels (handled in applyStep2EmptyState — keeping the
     // call here means the banner appears the moment renderDuplicates first
@@ -644,6 +658,12 @@ function renderDuplicates() {
     if (firstMeta.lat != null && firstMeta.lon != null)
       sharedParts.push(`${firstMeta.lat.toFixed(2)}°, ${firstMeta.lon.toFixed(2)}°`);
     const sharedInfo = sharedParts.join(' · ');
+    const rules = [...new Set((group.dedupPairs || []).map(p => p.rule))];
+    const ruleBadges = rules.map(r => `<span class="dedup-rule">${escapeHtml(DEDUP_RULE_LABELS[r] || r)}</span>`).join('');
+    const removedN = group.records.filter(t => excludedTSIDs.has(t)).length;
+    const status = group.needsReview
+      ? '<span class="dedup-needs-review">needs your decision</span>'
+      : `<span style="color:#3a7a3a;font-size:0.78rem;">decided by rule · removes ${removedN}</span>`;
 
     groupEl.innerHTML = `
       <div class="dup-group-header" id="header-${group.groupId}"
@@ -651,7 +671,8 @@ function renderDuplicates() {
         <span class="expand-icon" id="expand-${group.groupId}">&#9654;</span>
         <strong>Group ${group.groupId + 1}</strong>
         ${sharedInfo ? `<span class="group-shared-info">${sharedInfo}</span>` : ''}
-        <span class="scores" id="scores-${group.groupId}" style="color:#888;font-size:0.8rem;">click to analyse</span>
+        ${ruleBadges} ${status}
+        <span class="scores" id="scores-${group.groupId}" style="color:#888;font-size:0.8rem;">click to view</span>
         <span style="font-size:0.8rem;color:#777;margin-left:auto;">${group.records.length} records</span>
         <button class="btn-expand-group" onclick="openGroupModal(${group.groupId}, event)" title="Expand to full screen">&#x26F6; Expand</button>
       </div>
@@ -666,6 +687,7 @@ function renderDuplicates() {
         <div id="dup-metadata-${group.groupId}"></div>
       </div>
       <div class="dup-records" id="dup-records-${group.groupId}" style="display:none">
+        ${_renderDedupPairs(group)}
         <div class="group-notes-row">
           <label class="group-notes-label" for="group-notes-${group.groupId}">Notes</label>
           <textarea id="group-notes-${group.groupId}" class="group-notes-textarea" rows="2"
@@ -1084,7 +1106,7 @@ function applyStepVisibility() {
   }
 }
 
-function advanceToStep2() {
+async function advanceToStep2() {
   if (unresolvedReviewCount() > 0) return;
   currentStep = 2;
   applyStepVisibility();
@@ -1092,16 +1114,213 @@ function advanceToStep2() {
   // we couldn't safely call Plotly earlier (it needs a visible container).
   if (!step2EverEntered) {
     step2EverEntered = true;
-    if (typeof renderDuplicates === 'function') renderDuplicates();
     if (typeof renderCoverage   === 'function') renderCoverage();
     if (typeof renderPCA        === 'function') renderPCA();
   }
   // Every entry: applyStepVisibility() unconditionally re-shows every
-  // data-step="2" element, which would un-hide the automated-review and
-  // duplicates panels we suppressed for the empty-state banner. Re-apply.
+  // data-step="2" element, which would un-hide the duplicates panel we
+  // suppressed for the empty-state banner. Re-apply.
   applyStep2EmptyState();
   updateFooter();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Deduplicate what Step 1 kept (re-runs only when that or the thresholds
+  // changed since the last run).
+  await ensureDedup();
+}
+
+// =============================================================================
+// Step 2 deduplication
+// =============================================================================
+// The records Step 1 kept: valid records not excluded, plus those only a
+// dedup rule excluded (they go back into the pool when dedup re-runs).
+function _dedupInputTsids() {
+  return allRecords
+    .filter(r => isValidProxyRecord(r) && (!excludedTSIDs.has(r.tsid) || dedupRemoved.has(r.tsid)))
+    .map(r => r.tsid);
+}
+
+function setDedupStatus(html) {
+  const el = document.getElementById('dedup-summary');
+  if (el) el.innerHTML = html;
+}
+
+async function ensureDedup(force = false) {
+  const tsids = _dedupInputTsids();
+  const key = JSON.stringify([[...tsids].sort(), detectionThresholds]);
+  if (!force && dedupResult && key === dedupInputKey) {
+    renderDuplicates();
+    renderDedupSummary();
+    return;
+  }
+  if (tsids.length === 0) return;
+  // Undo the last run's removals; remember which the user had restored.
+  const restored = new Set([...dedupRemoved].filter(t => !excludedTSIDs.has(t)));
+  for (const t of dedupRemoved) excludedTSIDs.delete(t);
+  dedupRemoved = new Set();
+  duplicateGroups = [];
+  const container = document.getElementById('dup-groups-container');
+  if (container) container.innerHTML = '<div class="empty-state">Deduplicating…</div>';
+  setDedupStatus('Starting…');
+
+  try {
+    const result = await runDedupStream(tsids);
+    // Group ids restart with every run; a review saved against the last run's
+    // groups no longer applies.
+    if (dedupInputKey !== null) savedGroups.clear();
+    dedupResult = result;
+    dedupInputKey = key;
+    dedupRanAt = new Date().toISOString();
+    applyDedupResult(result, restored);
+  } catch (err) {
+    dedupResult = null;
+    dedupInputKey = null;
+    for (const t of restored) dedupRemoved.add(t);
+    setDedupStatus(`<span style="color:#b33;">Deduplication failed: ${escapeHtml(err.message)}</span> ` +
+                   '<button class="btn-rescan" onclick="ensureDedup(true)">Try again</button>');
+  }
+  renderDuplicates();
+  renderDedupSummary();
+  renderTable();
+  updateFooter();
+  scheduleAutoSave();
+}
+
+async function runDedupStream(tsids) {
+  const resp = await fetch('/datacleaning/dedup-stream', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ tsids, recon: RECON, options: detectionThresholds }),
+  });
+  if (!resp.ok || !resp.body) {
+    const err = await resp.json().catch(() => ({ error: resp.statusText }));
+    throw new Error(err.error || 'Deduplication request failed');
+  }
+  const reader = resp.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let result = null;
+  const handle = (ev) => {
+    if (ev.phase === 'error') throw new Error(ev.message || 'Deduplication failed');
+    if (ev.phase === 'metadata' && ev.status === 'done') {
+      setDedupStatus(`${ev.records} records; ${ev.candidates} could be duplicates. Loading their data…`);
+    } else if (ev.phase === 'values') {
+      setDedupStatus(`Loading time series: ${ev.done} of ${ev.total} datasets…`);
+    } else if (ev.phase === 'dedup') {
+      setDedupStatus('Comparing records…');
+    } else if (ev.phase === 'complete') {
+      result = ev.result;
+    }
+  };
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const parts = buffer.split('\n\n');
+    buffer = parts.pop();
+    for (const part of parts) {
+      const line = part.trim();
+      if (!line.startsWith('data: ')) continue;
+      let ev;
+      try { ev = JSON.parse(line.slice(6)); } catch { continue; }
+      handle(ev);
+    }
+  }
+  if (buffer.trim().startsWith('data: ')) {
+    let ev = null;
+    try { ev = JSON.parse(buffer.trim().slice(6)); } catch { /* partial frame */ }
+    if (ev) handle(ev);
+  }
+  if (!result) throw new Error('Deduplication ended without a result');
+  return result;
+}
+
+function applyDedupResult(result, restored) {
+  for (const r of result.records) {
+    if (r.keep) continue;
+    dedupRemoved.add(r.tsid);
+    if (!restored.has(r.tsid)) excludedTSIDs.add(r.tsid);
+  }
+  duplicateGroups = result.groups.map(g => ({
+    groupId: g.groupId,
+    records: g.records,
+    dedupPairs: g.pairs,
+    needsReview: g.needsReview,
+    correlations: g.pairs.map(p => ({ tsid1: p.TSid1, tsid2: p.TSid2, pearson: p.r, distKm: p.km })),
+    dtwDistances: [],
+  }));
+  flaggedTSIDs = new Set(duplicateGroups.flatMap(g => g.records));
+}
+
+const DEDUP_RULE_LABELS = {
+  'within-dataset': 'same dataset', 'same-site': 'same site', 'annual-preferred': 'annual preferred',
+  'cross-dataset': 'duplicate', prior: 'curator decision', identical: 'identical', curated: 'curated',
+  update: 'update', subset: 'subset', complementary: 'complementary', partial: 'partial overlap',
+  version: 'version', review: 'possible version', group: 'resolved as a group',
+};
+
+function _dedupRecordName(tsid) {
+  const r = _recordByTsid(tsid) || {};
+  return `${r.dataSetName || tsid} · ${r.variableName || ''}`;
+}
+
+// The summary card: what the rules did, and the records removed without a
+// pair to review (one record per dataset, proxy and season; annual records
+// preferred), each of which can be kept anyway.
+function renderDedupSummary() {
+  if (!dedupResult) return;
+  const res = dedupResult;
+  const byRule = {};
+  for (const r of res.records) if (!r.keep) byRule[r.rule] = (byRule[r.rule] || 0) + 1;
+  const ruleList = Object.entries(byRule)
+    .map(([k, n]) => `${n} ${escapeHtml(DEDUP_RULE_LABELS[k] || k)}`).join(', ');
+  const review = duplicateGroups.filter(g => g.needsReview).length;
+  const changed = Object.keys(DETECTION_DEFAULTS).filter(k => detectionThresholds[k] !== DETECTION_DEFAULTS[k]);
+  const stage0 = res.records.filter(r => !r.keep && r.rule !== 'cross-dataset');
+  const stage0Rows = stage0.map(r => {
+    const kept = !excludedTSIDs.has(r.tsid);
+    const name = escapeHtml(_dedupRecordName(r.tsid));
+    return `<li>${lipdverseLinkHtml(_recordByTsid(r.tsid) || {}, name) || name}
+      <span class="dedup-rule">${escapeHtml(DEDUP_RULE_LABELS[r.rule] || r.rule)}</span>
+      <button class="btn-rescan" onclick="toggleDedupStage0('${escapeHtml(r.tsid)}')">${kept ? 'Remove' : 'Keep anyway'}</button>
+      ${kept ? '<em>kept by you</em>' : ''}</li>`;
+  }).join('');
+  const missing = (res.missingValues || []).length;
+  setDedupStatus(`
+    <p style="margin:0 0 6px;">Records were deduplicated as the PReSto paper describes
+      (presto-recipes <code>${escapeHtml(String(res.method.recipesCommit).slice(0, 7))}</code>):
+      <strong>${res.counts.removed}</strong> of ${res.counts.records} removed${ruleList ? ` (${ruleList})` : ''};
+      ${duplicateGroups.length} duplicate group(s), <strong>${review}</strong> needing your decision.</p>
+    ${changed.length ? `<p style="margin:0 0 6px;color:#a60;">Thresholds changed from the paper's: ${changed.map(k => `${k} = ${detectionThresholds[k]}`).join(', ')}.</p>` : ''}
+    ${missing ? `<p style="margin:0 0 6px;color:#a60;">${missing} record(s) had no readable time series and were not compared.</p>` : ''}
+    ${stage0.length ? `<details><summary>${stage0.length} record(s) removed within their dataset</summary>
+      <p class="auto-review-desc">${escapeHtml(stage0[0].reason || '')}</p><ul class="dedup-stage0">${stage0Rows}</ul></details>` : ''}`);
+}
+
+function toggleDedupStage0(tsid) {
+  if (excludedTSIDs.has(tsid)) excludedTSIDs.delete(tsid); else excludedTSIDs.add(tsid);
+  syncTableRow(tsid);
+  renderDedupSummary();
+  updateFooter();
+  scheduleAutoSave();
+}
+
+// The rule table shown inside a group: each duplicate pair, its metrics, the
+// rule that decided it and the suggested keep.
+function _renderDedupPairs(group) {
+  if (!group.dedupPairs || !group.dedupPairs.length) return '';
+  const fmt = (v, d) => (v == null || !Number.isFinite(v)) ? '—' : v.toFixed(d);
+  const rows = group.dedupPairs.map(p => {
+    const decision = (p.keep1 && p.keep2) ? 'keep both'
+      : p.keep1 ? 'keep 1st, remove 2nd' : p.keep2 ? 'keep 2nd, remove 1st' : 'remove both';
+    return `<tr class="${p.review ? 'dedup-review' : ''}">
+      <td>${escapeHtml(_dedupRecordName(p.TSid1))}<br>${escapeHtml(_dedupRecordName(p.TSid2))}</td>
+      <td>${fmt(p.km, 1)}</td><td>${p.n ?? '—'}</td><td>${fmt(p.r, 3)}</td><td>${fmt(p.rmse_diff, 3)}</td>
+      <td><span class="dedup-rule">${escapeHtml(DEDUP_RULE_LABELS[p.rule] || p.rule)}</span></td>
+      <td>${decision}<div class="auto-review-desc">${escapeHtml(p.reason || '')}</div></td></tr>`;
+  }).join('');
+  return `<table class="dedup-pairs"><thead><tr><th>Pair</th><th>km</th><th>n</th><th>r</th>
+    <th title="RMSE of z-scored first differences">RMSE Δz</th><th>Rule</th><th>Suggested</th></tr></thead>
+    <tbody>${rows}</tbody></table>`;
 }
 
 // Toggle the Step-2 empty-state banner. When the duplicate scan returned zero
@@ -1126,9 +1345,10 @@ function applyStep2EmptyState() {
     return;
   }
   const isEmpty = !duplicateGroups || duplicateGroups.length === 0;
-  if (banner)          banner.style.display          = isEmpty ? '' : 'none';
-  if (automated)       automated.style.display       = isEmpty ? 'none' : '';
-  if (duplicatesPanel) duplicatesPanel.style.display = isEmpty ? 'none' : '';
+  const ran = !!dedupResult;
+  if (banner)          banner.style.display          = (isEmpty && ran) ? '' : 'none';
+  if (automated)       automated.style.display       = '';
+  if (duplicatesPanel) duplicatesPanel.style.display = (isEmpty && ran) ? 'none' : '';
 }
 
 function returnToStep1() {
@@ -1818,8 +2038,8 @@ function renderDatasetMetrics(dsName) {
   }
 
   const TIPS = {
-    r:   `Pearson r on overlapping intervals. Range −1..1. ≥ ${detectionThresholds.pearson} suggests the two records co-vary — a strong signal they are duplicates (e.g. a master composite and its constituent cores in the same dataset).`,
-    dtw: `DTW: shape-similarity score (0 identical, 1 opposite). < ${detectionThresholds.dtw} ≈ near-identical series.`,
+    r:   `Pearson r on overlapping intervals. Range −1..1. ≥ ${detectionThresholds.r} suggests the two records co-vary — a strong signal they are duplicates (e.g. a master composite and its constituent cores in the same dataset).`,
+    dtw: `DTW: shape-similarity score (0 identical, 1 opposite). < ${DTW_CHIP_THRESHOLD} ≈ near-identical series.`,
   };
   const na = (label, title) => chip(label, '—', 'na', title);
 
@@ -1829,8 +2049,8 @@ function renderDatasetMetrics(dsName) {
       : '<span style="color:#888;font-size:0.8rem;margin-left:6px;">Select two records to compare</span>';
     scoresEl.innerHTML = `<div class="metrics-strip">${na('Pearson r', TIPS.r)}${na('DTW', TIPS.dtw)}${hint}</div>`;
   } else {
-    const rChip   = chip('Pearson r', pair.pearson != null ? pair.pearson.toFixed(3) : '—', pair.pearson == null ? 'na' : pair.pearson > detectionThresholds.pearson ? '' : 'warn', TIPS.r);
-    const dtwChip = chip('DTW',       pair.dtw     != null ? pair.dtw.toFixed(4)     : '—', pair.dtw     == null ? 'na' : pair.dtw < detectionThresholds.dtw    ? '' : 'warn', TIPS.dtw);
+    const rChip   = chip('Pearson r', pair.pearson != null ? pair.pearson.toFixed(3) : '—', pair.pearson == null ? 'na' : pair.pearson > detectionThresholds.r ? '' : 'warn', TIPS.r);
+    const dtwChip = chip('DTW',       pair.dtw     != null ? pair.dtw.toFixed(4)     : '—', pair.dtw     == null ? 'na' : pair.dtw < DTW_CHIP_THRESHOLD    ? '' : 'warn', TIPS.dtw);
     scoresEl.innerHTML = `<div class="metrics-strip">${rChip}${dtwChip}</div>`;
   }
   scoresEl.style.display = '';
@@ -2461,23 +2681,29 @@ function updateFooter() {
     btnNextStep2.disabled = keptCount === 0;
     btnNextStep2.title = keptCount === 0 ? 'No records selected' : '';
   }
-  // Step 2 footer: final Continue button gates on keptCount only.
+  // Step 2 footer: Continue needs a record, a finished dedup run, and a
+  // saved decision on every group the rules could not decide.
+  const reviewGroups = (Array.isArray(duplicateGroups) ? duplicateGroups : []).filter(g => g.needsReview);
+  const pendingReview = reviewGroups.filter(g => !savedGroups.has(g.groupId)).length;
   if (btnContinue) {
-    btnContinue.disabled = keptCount === 0;
-    btnContinue.title = keptCount === 0 ? 'No records selected' : '';
+    btnContinue.disabled = keptCount === 0 || !dedupResult || pendingReview > 0;
+    btnContinue.title = keptCount === 0 ? 'No records selected'
+      : !dedupResult ? 'Waiting for deduplication'
+      : pendingReview > 0 ? `${pendingReview} duplicate group(s) need your decision` : '';
   }
 
-  // Center progress: "X / Y duplicate groups reviewed"
+  // Center progress: "X / Y duplicate groups reviewed" (the groups that need
+  // a person; the rest were decided by rule).
   const reviewTextEl = document.getElementById('review-progress-text');
   const reviewBarEl  = document.getElementById('review-progress-bar');
   const reviewWrap   = document.getElementById('review-progress');
-  const totalGroups  = Array.isArray(duplicateGroups) ? duplicateGroups.length : 0;
-  const reviewedCount = savedGroups.size;
+  const totalGroups  = reviewGroups.length;
+  const reviewedCount = totalGroups - pendingReview;
   if (reviewWrap) {
     reviewWrap.style.display = totalGroups > 0 ? 'flex' : 'none';
   }
   if (reviewTextEl) {
-    const label = totalGroups === 1 ? 'duplicate group reviewed' : 'duplicate groups reviewed';
+    const label = totalGroups === 1 ? 'group needing review done' : 'groups needing review done';
     reviewTextEl.textContent = `${reviewedCount} / ${totalGroups} ${label}`;
   }
   if (reviewBarEl) {
@@ -2530,6 +2756,8 @@ function _autoSavePayload() {
     datasetNotes,
     savedDatasets: [...savedDatasets],
     savedGroups:   [...savedGroups],
+    detectionThresholds: { ...detectionThresholds },
+    dedupRemoved:  [...dedupRemoved],
   };
 }
 
@@ -2612,6 +2840,7 @@ async function saveProgress() {
         datasetNotes,
         savedDatasets: [...savedDatasets],
         savedGroups:   [...savedGroups],
+        dedupRemoved:  [...dedupRemoved],
       }),
     });
 
@@ -2744,12 +2973,17 @@ async function loadAndRestoreProgress() {
 
     // Restore detection thresholds (issue #51) — guarded per field so a
     // malformed value falls back to the default rather than poisoning state.
+    // Sessions saved before the paper's test (spatialKm/pearson/dtw) keep
+    // the paper's defaults.
     if (progress.detectionThresholds && typeof progress.detectionThresholds === 'object') {
-      const p = progress.detectionThresholds;
-      const sk = Number(p.spatialKm), pr = Number(p.pearson), dt = Number(p.dtw);
-      if (Number.isFinite(sk) && sk > 0 && sk <= 500) detectionThresholds.spatialKm = sk;
-      if (Number.isFinite(pr) && pr >= 0 && pr <= 1)  detectionThresholds.pearson   = pr;
-      if (Number.isFinite(dt) && dt > 0 && dt <= 1)   detectionThresholds.dtw       = dt;
+      for (const [k, [lo, hi]] of Object.entries(DETECTION_LIMITS)) {
+        const v = Number(progress.detectionThresholds[k]);
+        if (Number.isFinite(v) && v >= lo && v <= hi) detectionThresholds[k] = v;
+      }
+      renderDetectionThresholds();
+    }
+    if (Array.isArray(progress.dedupRemoved)) {
+      dedupRemoved = new Set(progress.dedupRemoved);
     }
 
     // Restore variable-name exclusions (replaces the default blacklist when
@@ -2828,6 +3062,50 @@ async function loadAndRestoreProgress() {
 // =============================================================================
 // Confirm — write cleaned selection, then redirect to editor
 // =============================================================================
+// What deduplication decided and what the user changed, for
+// cleaning_report.json and dedup_pairs.csv. A pair is "user" decided when the
+// user changed either record from what the rules left it as (the rules'
+// outcome per record, after chains are resolved, not the pair's own
+// suggestion), or when the rule left it for review. keep1/keep2 are the
+// pair's decision: the rule's, with the user's change to a record applied, so
+// the CSV reads correctly as prior decisions.
+function _dedupReport() {
+  if (!dedupResult) return null;
+  const kept = t => !excludedTSIDs.has(t);
+  const ruleKeep = new Map(dedupResult.records.map(r => [r.tsid, r.keep]));
+  const changed = t => kept(t) !== (ruleKeep.has(t) ? ruleKeep.get(t) : true);
+  const day = (dedupRanAt || new Date().toISOString()).slice(0, 10);
+  const pairs = [];
+  for (const g of duplicateGroups) {
+    for (const p of (g.dedupPairs || [])) {
+      const k1 = changed(p.TSid1) ? kept(p.TSid1) : !!p.keep1;
+      const k2 = changed(p.TSid2) ? kept(p.TSid2) : !!p.keep2;
+      const byRule = !changed(p.TSid1) && !changed(p.TSid2) && !p.review;
+      const note = (groupNotes[g.groupId] || '').trim();
+      pairs.push({
+        TSid1: p.TSid1, TSid2: p.TSid2, keep1: k1, keep2: k2,
+        decision_type: byRule ? 'AUTO' : 'MANUAL',
+        source: `PReSto CRE ${day}`,
+        note: (byRule ? p.reason : `Decided by the user (rule: ${p.rule}; suggested keep1=${p.keep1}, keep2=${p.keep2})`) +
+              (note ? ` Note: ${note}` : ''),
+        rule: p.rule, tier: p.tier, decidedBy: byRule ? 'rule' : 'user', reason: p.reason,
+        suggestedKeep1: p.keep1, suggestedKeep2: p.keep2, groupId: g.groupId,
+        km: p.km, n: p.n, r: p.r, r_diff: p.r_diff, rmse: p.rmse, rmse_diff: p.rmse_diff,
+        overlap_frac: p.overlap_frac, same_doi: p.same_doi, shared_compilation: p.shared_compilation,
+      });
+    }
+  }
+  const records = dedupResult.records.filter(r => r.rule).map(r => ({
+    tsid: r.tsid, rule: r.rule, reason: r.reason, removedByRule: !r.keep, kept: kept(r.tsid),
+  }));
+  return {
+    method: { ...dedupResult.method, thresholds: { ...detectionThresholds },
+              thresholdsChanged: Object.keys(DETECTION_DEFAULTS).filter(k => detectionThresholds[k] !== DETECTION_DEFAULTS[k]) },
+    ranAt: dedupRanAt, counts: dedupResult.counts, records, pairs,
+    missingValues: dedupResult.missingValues || [], notInMetadata: dedupResult.notInMetadata || [],
+  };
+}
+
 async function confirmCleaning() {
   // Only submit valid proxy records — non-proxy rows (missing lat/lon or
   // variableName) should never make it into the editor payload.
@@ -2886,6 +3164,8 @@ async function confirmCleaning() {
     };
   });
 
+  const dedup = _dedupReport();
+
   const btn = document.getElementById('btn-continue');
   if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
 
@@ -2904,6 +3184,7 @@ async function confirmCleaning() {
         variableFilterExcluded,
         excludedVariableKeys: [...excludedVariableNames],
         includedVariableKeys,
+        dedup,
       })
     });
 
@@ -3226,6 +3507,9 @@ function _maybeAutoResolveUncorrelatedGroup(groupId) {
   if (savedGroups.has(groupId)) return false;
   const group = duplicateGroups.find(g => g.groupId === groupId);
   if (!group || !Array.isArray(group.correlations) || group.correlations.length === 0) return false;
+  // Dedup groups hold duplicates by the paper's test (or a curator's
+  // decision); their rule already decided them.
+  if (group.dedupPairs) return false;
   if (group.records.some(t => excludedTSIDs.has(t))) return false;
   for (const p of group.correlations) {
     const r = Number(p.pearson);
@@ -3337,10 +3621,10 @@ function renderGroupMetrics(groupId) {
 
   const TIPS = {
     dist: 'Geographic distance between the two proxy sites in kilometres.',
-    r:    `Pearson r: linear correlation coefficient. Range: −1 to 1. Values above ${detectionThresholds.pearson} suggest the two records co-vary strongly and may be duplicates. Unlike DTW, Pearson r is sensitive to the exact timing of each data point.`,
+    r:    `Pearson r: linear correlation coefficient. Range: −1 to 1. Values above ${detectionThresholds.r} suggest the two records co-vary strongly and may be duplicates. Unlike DTW, Pearson r is sensitive to the exact timing of each data point.`,
     dtw:  'DTW (Dynamic Time Warping): shape-similarity score. Range: 0 to 1 (both series are min–max scaled to [0, 1] before comparison, then the total path cost is divided by series length). ' +
           '0 = perfectly identical shapes; 1 = completely opposite. ' +
-          `Values below ${detectionThresholds.dtw} indicate near-identical records. ` +
+          `Values below ${DTW_CHIP_THRESHOLD} indicate near-identical records. ` +
           'A value of 0.1 means the two series differ by ~10 % of their full amplitude on average — moderate similarity. ' +
           'Unlike Pearson r, DTW allows for small age-model offsets, so two records can score well here even if their time axes are slightly misaligned.'
   };
@@ -3354,8 +3638,8 @@ function renderGroupMetrics(groupId) {
     scoresEl.innerHTML = `<div class="metrics-strip">${na('Distance', TIPS.dist)}${na('Pearson r', TIPS.r)}${na('DTW', TIPS.dtw)}${hint}</div>`;
   } else {
     const distChip = chip('Distance', pair.distKm  != null ? `${pair.distKm} km`     : '—', pair.distKm  == null ? 'na' : '',                              TIPS.dist);
-    const rChip    = chip('Pearson r', pair.pearson != null ? pair.pearson.toFixed(3) : '—', pair.pearson == null ? 'na' : pair.pearson > detectionThresholds.pearson ? '' : 'warn', TIPS.r);
-    const dtwChip  = chip('DTW',       pair.dtw     != null ? pair.dtw.toFixed(4)     : '—', pair.dtw     == null ? 'na' : pair.dtw < detectionThresholds.dtw    ? '' : 'warn', TIPS.dtw);
+    const rChip    = chip('Pearson r', pair.pearson != null ? pair.pearson.toFixed(3) : '—', pair.pearson == null ? 'na' : pair.pearson > detectionThresholds.r ? '' : 'warn', TIPS.r);
+    const dtwChip  = chip('DTW',       pair.dtw     != null ? pair.dtw.toFixed(4)     : '—', pair.dtw     == null ? 'na' : pair.dtw < DTW_CHIP_THRESHOLD    ? '' : 'warn', TIPS.dtw);
     scoresEl.innerHTML = `<div class="metrics-strip">${distChip}${rChip}${dtwChip}</div>`;
   }
   scoresEl.style.display = '';
@@ -3738,8 +4022,8 @@ function renderModalMetrics(groupId) {
 
   const TIPS = {
     dist: 'Geographic distance between the two proxy sites in kilometres.',
-    r:    `Pearson r: linear correlation coefficient. Values above ${detectionThresholds.pearson} suggest the records may be duplicates.`,
-    dtw:  `DTW (Dynamic Time Warping): shape-similarity. 0 = identical; 1 = opposite. Values below ${detectionThresholds.dtw} indicate near-identical records.`
+    r:    `Pearson r: linear correlation coefficient. Values above ${detectionThresholds.r} suggest the records may be duplicates.`,
+    dtw:  `DTW (Dynamic Time Warping): shape-similarity. 0 = identical; 1 = opposite. Values below ${DTW_CHIP_THRESHOLD} indicate near-identical records.`
   };
   const na = (label, title) => chip(label, '—', 'na', title);
 
@@ -3750,8 +4034,8 @@ function renderModalMetrics(groupId) {
     scoresEl.innerHTML = `<div class="metrics-strip">${na('Distance', TIPS.dist)}${na('Pearson r', TIPS.r)}${na('DTW', TIPS.dtw)}${hint}</div>`;
   } else {
     const distChip = chip('Distance', pair.distKm  != null ? `${pair.distKm} km`     : '—', pair.distKm  == null ? 'na' : '',                              TIPS.dist);
-    const rChip    = chip('Pearson r', pair.pearson != null ? pair.pearson.toFixed(3) : '—', pair.pearson == null ? 'na' : pair.pearson > detectionThresholds.pearson ? '' : 'warn', TIPS.r);
-    const dtwChip  = chip('DTW',       pair.dtw     != null ? pair.dtw.toFixed(4)     : '—', pair.dtw     == null ? 'na' : pair.dtw < detectionThresholds.dtw    ? '' : 'warn', TIPS.dtw);
+    const rChip    = chip('Pearson r', pair.pearson != null ? pair.pearson.toFixed(3) : '—', pair.pearson == null ? 'na' : pair.pearson > detectionThresholds.r ? '' : 'warn', TIPS.r);
+    const dtwChip  = chip('DTW',       pair.dtw     != null ? pair.dtw.toFixed(4)     : '—', pair.dtw     == null ? 'na' : pair.dtw < DTW_CHIP_THRESHOLD    ? '' : 'warn', TIPS.dtw);
     scoresEl.innerHTML = `<div class="metrics-strip">${distChip}${rChip}${dtwChip}</div>`;
   }
 }
@@ -5104,44 +5388,36 @@ function renderCompilationBetaToggle() {
 // rendered pair scores immediately; the distance gate is server-side, so the
 // button re-runs the duplicate scan with the new value.
 function renderDetectionThresholds() {
-  const sk  = document.getElementById('thresh-spatial-km');
-  const pr  = document.getElementById('thresh-pearson');
-  const dt  = document.getElementById('thresh-dtw');
   const btn = document.getElementById('btn-rescan-thresholds');
-  if (!sk || !pr || !dt || !btn) return;
-
-  sk.value = detectionThresholds.spatialKm;
-  pr.value = detectionThresholds.pearson;
-  dt.value = detectionThresholds.dtw;
-
-  pr.onchange = () => {
-    const v = Number(pr.value);
-    if (Number.isFinite(v) && v >= 0 && v <= 1) detectionThresholds.pearson = v;
-    pr.value = detectionThresholds.pearson;
-    scheduleAutoSave();
+  for (const [k, [lo, hi]] of Object.entries(DETECTION_LIMITS)) {
+    const el = document.getElementById(`thresh-${k}`);
+    if (!el) continue;
+    el.value = detectionThresholds[k];
+    el.onchange = () => {
+      const v = Number(el.value);
+      if (Number.isFinite(v) && v >= lo && v <= hi) detectionThresholds[k] = v;
+      el.value = detectionThresholds[k];
+      scheduleAutoSave();
+    };
+  }
+  if (btn) btn.onclick = applyDetectionThresholds;
+  const reset = document.getElementById('btn-reset-thresholds');
+  if (reset) reset.onclick = () => {
+    detectionThresholds = { ...DETECTION_DEFAULTS };
+    renderDetectionThresholds();
+    applyDetectionThresholds();
   };
-  dt.onchange = () => {
-    const v = Number(dt.value);
-    if (Number.isFinite(v) && v > 0 && v <= 1) detectionThresholds.dtw = v;
-    dt.value = detectionThresholds.dtw;
-    scheduleAutoSave();
-  };
-  btn.onclick = rescanWithNewDistance;
 }
 
-async function rescanWithNewDistance() {
-  const sk = document.getElementById('thresh-spatial-km');
-  const v  = Number(sk && sk.value);
-  if (Number.isFinite(v) && v > 0 && v <= 500) {
-    detectionThresholds.spatialKm = v;
+// Thresholds apply to the next dedup run: now if Step 2 is open, otherwise
+// when it opens.
+async function applyDetectionThresholds() {
+  for (const k of Object.keys(DETECTION_LIMITS)) {
+    const el = document.getElementById(`thresh-${k}`);
+    if (el) el.onchange && el.onchange();
   }
-  if (sk) sk.value = detectionThresholds.spatialKm;
   scheduleAutoSave();
-  // Same re-run path the "start fresh" banner uses: the streaming events
-  // replace duplicateGroups (and re-render) as they arrive; manual
-  // Keep/Remove decisions live in excludedTSIDs and survive the re-scan.
-  showLoading();
-  await runFreshAnalysis();
+  if (currentStep === 2) await ensureDedup();
 }
 
 function renderAutoFilterSummary() {

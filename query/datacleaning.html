@@ -55,6 +55,19 @@
        to review (e.g. only one compilation in the selection). Mirrors
        .intro-card but with a green accent so it reads as "all clear" rather
        than instructional. */
+    .dedup-rule {
+      display: inline-block; padding: 1px 7px; margin: 0 2px; border-radius: 9px;
+      background: #e8eef6; color: #2a5482; font-size: 0.74rem; white-space: nowrap;
+    }
+    .dedup-needs-review {
+      display: inline-block; padding: 1px 7px; border-radius: 9px;
+      background: #fff1d6; color: #8a5a00; font-size: 0.74rem; font-weight: 600;
+    }
+    table.dedup-pairs { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin: 6px 0 10px; }
+    table.dedup-pairs th, table.dedup-pairs td { border-bottom: 1px solid #e4e4e4; padding: 4px 6px; text-align: left; vertical-align: top; }
+    table.dedup-pairs tr.dedup-review td { background: #fffaf0; }
+    ul.dedup-stage0 { margin: 6px 0 0 18px; padding: 0; font-size: 0.82rem; }
+    ul.dedup-stage0 li { margin-bottom: 3px; }
     .step2-empty-banner {
       background: #f4faf4;
       border: 1px solid #cbe6cb;
@@ -1324,16 +1337,18 @@
     </div>
 
     <div class="intro-card" id="intro-step-2" data-step="2" style="display:none">
-      <h2>Step 2 — Review duplicates by location</h2>
-      Proxy records that survived step 1 are now compared across datasets using:
+      <h2>Step 2 — Duplicates</h2>
+      The records kept in step 1 are deduplicated the way the PReSto compilations are
+      (after DoD2k; the same rules as presto-recipes):
       <ul>
-        <li><strong>Spatial proximity</strong> — records within <strong>10 km</strong> of each other are candidates.</li>
-        <li><strong>Variable match</strong> — only records sharing the same proxy variable (e.g. <em>d18O</em>) are grouped.</li>
-        <li><strong>Compilation exclusion</strong> — records from the same named compilation are assumed to be intentionally distinct.</li>
-        <li><strong>Temporal overlap</strong> — records whose age ranges do not overlap are never grouped.</li>
+        <li><strong>One record per dataset, proxy and season</strong> — the curated copy, then the primary time series, then the one with more data.</li>
+        <li><strong>Candidates</strong> — records of the same archive and proxy within <strong>8 km</strong>; records labeled differently within 8 km count only if their values are the same.</li>
+        <li><strong>Duplicates</strong> — over more than 10 shared points, (<em>r</em> or <em>r</em> of first differences &gt; 0.9) and (RMSE or RMSE of z-scored differences &lt; 0.1), or <em>r</em> &gt; 0.98 alone. Versions of one record: within 50 km at <em>r</em> &gt; 0.8.</li>
+        <li><strong>Resolution</strong> — in order: a curator's earlier decision, identical values, update or recollection, subset, complementary (both kept); the copy with more data is kept.</li>
       </ul>
-      For each flagged group, expand it to load time series plots and similarity metrics
-      (Pearson <em>r</em>, DTW distance) and pick which record(s) to carry forward.
+      Groups the rules decide are already applied, and you can change any of them. Groups marked
+      <span class="dedup-needs-review">needs your decision</span> must be saved before you continue.
+      Every decision goes into the cleaning report.
     </div>
 
     <!-- Empty-state banner: shown only when the duplicate scan returned zero
@@ -1341,15 +1356,14 @@
          datacleaningApp.js (no data-step attr — managed manually so it stays
          hidden when groups exist regardless of step transitions). -->
     <div class="step2-empty-banner" id="step2-empty-banner" style="display:none">
-      <h3>No duplicate candidates to review</h3>
+      <h3>No duplicates to review</h3>
       <p style="margin:0 0 6px;">
-        Presto did not find any pairs of records that meet the duplicate-candidate
-        criteria. This commonly happens when:
+        No two records from different datasets met the duplicate test. This commonly happens when:
       </p>
       <ul>
-        <li>your selection draws from a single compilation (records inside one compilation are assumed to be intentionally distinct);</li>
-        <li>your records are spatially well-separated (no two within 10 km share the same variable);</li>
-        <li>your filters narrowed the selection to a small set with no overlapping age ranges.</li>
+        <li>your records are spatially well-separated (no two of the same archive and proxy within 8 km);</li>
+        <li>nearby records do not share enough time points (more than 10) to be compared;</li>
+        <li>your filters narrowed the selection to a small set.</li>
       </ul>
       <p style="margin:0;">
         There is nothing to hand-review on this step — the temporal coverage and PCA panels
@@ -1416,26 +1430,35 @@
 
         <!-- Detection thresholds (issue #51) -->
         <div class="auto-filter-sub">
-          <h4 class="auto-filter-sub-head">Duplicate-detection thresholds</h4>
+          <h4 class="auto-filter-sub-head">Duplicate-test thresholds</h4>
           <div class="threshold-grid">
-            <label class="threshold-field" title="Two records at the same site count as duplicate candidates when they are closer than this. Applied during the scan — click Apply &amp; re-scan after changing.">
+            <label class="threshold-field" title="Records of the same archive and proxy closer than this are compared.">
               <span>Distance (km)</span>
-              <input type="number" id="thresh-spatial-km" min="0.1" max="500" step="0.1">
+              <input type="number" id="thresh-max_km" min="0.1" max="100" step="0.5">
             </label>
-            <label class="threshold-field" title="Pair-score chips flag a pair as likely duplicate when Pearson r exceeds this.">
+            <label class="threshold-field" title="Duplicate when r, or r of first differences, exceeds this (and the RMSE test passes).">
               <span>Correlation (r) &gt;</span>
-              <input type="number" id="thresh-pearson" min="0" max="1" step="0.01">
+              <input type="number" id="thresh-r" min="0" max="1" step="0.01">
             </label>
-            <label class="threshold-field" title="Pair-score chips flag a pair as near-identical when the DTW shape score is below this.">
-              <span>DTW &lt;</span>
-              <input type="number" id="thresh-dtw" min="0.005" max="1" step="0.005">
+            <label class="threshold-field" title="Duplicate when the RMSE, or the RMSE of z-scored first differences, is below this (and the correlation test passes).">
+              <span>RMSE &lt;</span>
+              <input type="number" id="thresh-rmse" min="0" max="10" step="0.01">
             </label>
-            <button type="button" id="btn-rescan-thresholds" class="btn-rescan" title="Re-run the duplicate scan with the distance above. Manual keep/remove decisions are preserved.">Apply &amp; re-scan</button>
+            <label class="threshold-field" title="Records within this distance that correlate above the version r are treated as versions of one record.">
+              <span>Version distance (km)</span>
+              <input type="number" id="thresh-version_km" min="0.1" max="500" step="1">
+            </label>
+            <label class="threshold-field" title="Correlation above which two nearby records are versions of one record.">
+              <span>Version r &gt;</span>
+              <input type="number" id="thresh-version_r" min="0" max="1" step="0.01">
+            </label>
+            <button type="button" id="btn-rescan-thresholds" class="btn-rescan" title="Use these thresholds for the duplicate step. Your own keep/remove decisions are preserved.">Apply</button>
+            <button type="button" id="btn-reset-thresholds" class="btn-rescan" title="Restore the paper's thresholds.">Reset</button>
           </div>
           <p class="auto-filter-sub-desc" style="margin-top:4px;">
-            Defaults: 10&nbsp;km, r&nbsp;&gt;&nbsp;0.8, DTW&nbsp;&lt;&nbsp;0.03. Distance
-            changes need a re-scan; correlation and DTW cutoffs apply to pair scores
-            as they render. The removal dialog's own similarity slider (0.99) is separate.
+            Defaults are the paper's (Sect. 2.1.3; DoD2k): 8&nbsp;km, r&nbsp;&gt;&nbsp;0.9,
+            RMSE&nbsp;&lt;&nbsp;0.1, versions within 50&nbsp;km at r&nbsp;&gt;&nbsp;0.8. They are
+            applied in step 2, and any change is recorded in the cleaning report.
           </p>
         </div>
 
@@ -1470,14 +1493,8 @@
     <!-- Section: Automated review (STEP 2) -->
     <div class="panel-section" id="section-automated-review" data-step="2" style="display:none">
       <div class="auto-review-card">
-        <button class="btn-remove-exact btn-remove-exact-xl" id="btn-remove-exact" onclick="openRankDialog()" disabled>
-          Automated review
-        </button>
-        <p class="auto-review-desc">
-          Rank your preferred compilations, then let Presto automatically remove records
-          that are exact (or near) duplicates of a higher-ranked record — so you only
-          have to hand-review the groups that actually need your judgement.
-        </p>
+        <h3 style="margin:0 0 6px;font-size:1rem;">Deduplication</h3>
+        <div id="dedup-summary" class="auto-review-desc">Runs when you reach this step.</div>
         <span id="exact-dup-status"></span>
       </div>
     </div>
@@ -1490,8 +1507,9 @@
       </div>
       <div class="panel-body" id="body-duplicates">
         <p style="font-size:0.85rem;color:#555;margin-bottom:12px;">
-          Records below share the same variable type and are within 10 km of each other.
-          For each group, keep at least one record.
+          Each group holds records the duplicate test (or a curator's earlier decision) joined.
+          Expand a group to see the rule that decided each pair, plot the records, and change
+          what is kept.
         </p>
         <div id="dup-groups-container">
           <div class="empty-state">No duplicate groups detected.</div>

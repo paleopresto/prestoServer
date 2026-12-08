@@ -36,3 +36,6 @@ lipdverse_dump.sql/
 *.log
 queryContainer_stdout.log
 test.png
+
+# Per-user Claude Code settings
+.claude/settings.local.json

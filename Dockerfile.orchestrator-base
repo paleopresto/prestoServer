@@ -10,10 +10,21 @@
 #
 # Build + push:
 #   docker build -f Dockerfile.orchestrator-base \
-#     -t davidedge/presto-orchestrator-base:r-2026-05-06 \
+#     -t davidedge/presto-orchestrator-base:r-YYYY-MM-DD \
 #     -t davidedge/presto-orchestrator-base:latest .
-#   docker push davidedge/presto-orchestrator-base:r-2026-05-06
+#   docker push davidedge/presto-orchestrator-base:r-YYYY-MM-DD
 #   docker push davidedge/presto-orchestrator-base:latest
+#
+# r-2026-11-17 was NOT a full rebuild: it is r-2026-05-06 (sha256:9e0e2bca…)
+# plus the ca-certificates upgrade below, so R packages stay as they were:
+#   FROM davidedge/presto-orchestrator-base@sha256:9e0e2bca223315d33343b6f95cb0b0a152ebcc669dfe3a0e86bcf8c608f67735
+#   RUN apt-get update && apt-get install -y --only-upgrade ca-certificates \
+#       && rm -rf /var/lib/apt/lists/*
+# r-2026-05-06 had ca-certificates 20230311+deb12u1, which lacks
+# "SSL.com TLS RSA Root CA 2022" (the root of the lipdverse.org / lipd.net /
+# paleopresto.com certificates since 2026-11-12), so R and curl could not
+# reach those hosts. Note that r-2026-05-06 does not contain lipdR, despite
+# the install line below: a full rebuild would add lipdR from GitHub HEAD.
 #
 # After bumping the date tag here, also bump the FROM line in
 # Dockerfile.orchestrator and commit them together.
@@ -37,6 +48,7 @@ RUN apt-get update && apt-get install -y \
     libgdal-dev \
     libgeos-dev \
     libproj-dev \
+    && apt-get install -y --only-upgrade ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
 # Docker CLI (prestoGo.js spawns reconstruction containers).

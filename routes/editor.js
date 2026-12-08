@@ -200,6 +200,7 @@ router.post('/sendReconRequest', async (req, res) => {
       let lipdQueryJson = null;
       let cleaningReportJson = null;
       let variableFilterYaml = null;
+      let dedupPairsCsv = null;
       if (reconRegistry.get(recon)?.behavior?.lipdProcessing && isAuthenticated) {
         console.log(`Processing LiPD data for ${recon} reconstruction...`);
         const userReconDir = path.join(config.paths.userRecons, `${uniqueID}_${recon}`);
@@ -238,6 +239,12 @@ router.post('/sendReconRequest', async (req, res) => {
           const reportPath = path.join(userReconDir, 'cleaning_report.json');
           cleaningReportJson = fs.existsSync(reportPath)
             ? fs.readFileSync(reportPath, 'utf8')
+            : null;
+          // dedup_pairs.csv — every duplicate pair and its decision, written by
+          // /datacleaning/confirm beside cleaning_report.json.
+          const dedupPairsPath = path.join(userReconDir, 'dedup_pairs.csv');
+          dedupPairsCsv = fs.existsSync(dedupPairsPath)
+            ? fs.readFileSync(dedupPairsPath, 'utf8')
             : null;
 
           // variable_filter.yaml — written by /datacleaning/confirm. Passed
@@ -313,7 +320,8 @@ router.post('/sendReconRequest', async (req, res) => {
               configData,
               lipdQueryJson,        // null for non-LMR
               cleaningReportJson,   // null if no cleaning was done
-              variableFilterYaml    // null if no variable filter state
+              variableFilterYaml,   // null if no variable filter state
+              dedupPairsCsv         // null if dedup did not run
             );
 
             // Some recons (LMR, holocene_da) have their workflow triggered by the

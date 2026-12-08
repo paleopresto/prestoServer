@@ -1,0 +1,3 @@
+TSid,datasetId,tableId,variableName,units,proxy,primaryTimeseries,dataSetName,siteName,archiveType,lat,lon,seasonality,n_win,span_win
+ts0001,ds_solo,ds_solo.t1,trsgi,unitless,ring width,NA,Solo.A.2000,Solo,Wood,0,0,NA,201,200.0
+ts0002,ds_solo2,ds_solo2.t1,trsgi,unitless,ring width,NA,Solo.B.2000,Solo,Wood,30,30,NA,201,200.0

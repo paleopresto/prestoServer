@@ -129,7 +129,7 @@ function generateRepoName(recon, uniqueID, reconName) {
  * @param {Object} configData - User configuration data
  * @returns {Promise<Object>} Repository information
  */
-async function createRepository(token, recon, uniqueID, configData, queryParamsJson = null, cleaningReportJson = null, variableFilterYaml = null) {
+async function createRepository(token, recon, uniqueID, configData, queryParamsJson = null, cleaningReportJson = null, variableFilterYaml = null, dedupPairsCsv = null) {
   const octokit = new Octokit({ auth: token });
   const repoName = generateRepoName(recon, uniqueID, configData && configData.reconstruction_name);
 
@@ -165,7 +165,7 @@ async function createRepository(token, recon, uniqueID, configData, queryParamsJ
   await new Promise(resolve => setTimeout(resolve, 5000));
 
   // Update configuration files with user's config
-  await updateRepositoryConfig(octokit, owner, repoName, recon, uniqueID, configData, queryParamsJson, cleaningReportJson, variableFilterYaml);
+  await updateRepositoryConfig(octokit, owner, repoName, recon, uniqueID, configData, queryParamsJson, cleaningReportJson, variableFilterYaml, dedupPairsCsv);
 
   // Enable GitHub Pages with Actions build type.
   // build_type:'workflow' doesn't require a gh-pages branch to exist, so this
@@ -344,7 +344,7 @@ function generateLipdDownloadReadme(uniqueID, queryParamsJson, cleaningReportJso
  * @param {string} uniqueID - Unique reconstruction identifier
  * @param {Object} configData - User configuration data
  */
-async function updateRepositoryConfig(octokit, owner, repo, recon, uniqueID, configData, queryParamsJson = null, cleaningReportJson = null, variableFilterYaml = null) {
+async function updateRepositoryConfig(octokit, owner, repo, recon, uniqueID, configData, queryParamsJson = null, cleaningReportJson = null, variableFilterYaml = null, dedupPairsCsv = null) {
   console.log('Updating repository configuration...');
 
   const entry = reconRegistry.get(recon);
@@ -550,6 +550,9 @@ async function updateRepositoryConfig(octokit, owner, repo, recon, uniqueID, con
     }
     if (cleaningReportJson) {
       treeItems.push({ path: 'cleaning_report.json', mode: '100644', type: 'blob', content: cleaningReportJson });
+    }
+    if (dedupPairsCsv) {
+      treeItems.push({ path: 'dedup_pairs.csv', mode: '100644', type: 'blob', content: dedupPairsCsv });
     }
     // variable_filter.yaml — committed when the recon's workflow inspects which
     // variable names the user included/excluded. Not used by lipdDownload

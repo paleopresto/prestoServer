@@ -14,7 +14,8 @@ RUN pip install --no-cache-dir \
     mysql-connector-python \
     prometheus-fastapi-instrumentator
 
-COPY app.py .
+COPY app.py dedup.py cre_dedup.py ./
+COPY dedup_baselines ./dedup_baselines
 
 EXPOSE 8090
 
