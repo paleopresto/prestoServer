@@ -1,12 +1,13 @@
 # App layer for the Presto orchestrator. Builds on
-# davidedge/presto-orchestrator-base, which has R + tidyverse + lipdR +
-# sf-stack system libs + Docker CLI baked in. This file only handles
+# davidedge/presto-orchestrator-base, which has R + tidyverse +
+# sf-stack system libs + Docker CLI baked in (the current base tag has no
+# lipdR; see Dockerfile.orchestrator-base). This file only handles
 # npm deps and app code, so rebuilds take 1-2 min instead of 30+.
 #
 # To bump the R/system-deps base, see Dockerfile.orchestrator-base — and
 # update the FROM tag below in the same commit so the two stay in sync.
 
-FROM davidedge/presto-orchestrator-base:r-2026-05-06
+FROM davidedge/presto-orchestrator-base:r-2026-11-17
 
 WORKDIR /root/presto
 
