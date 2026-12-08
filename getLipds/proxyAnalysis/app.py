@@ -48,6 +48,8 @@ from scipy.stats import pearsonr
 from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
 
+import cre_dedup
+
 
 # =============================================================================
 # Logging — emit one JSON object per record so docker's json-file driver
@@ -266,8 +268,9 @@ def _parse_version_tuple(v: str) -> Tuple[int, ...]:
 
 def _tier_a_candidates(dataset_records: List[Dict]) -> List[Dict]:
     """Return records explicitly flagged useInGlobalTempAnalysis=True.
-    The former inCompilationBeta branch was removed because
-    paleoData_mostRecentCompilations already encodes compilation membership.
+    The former inCompilationBeta branch (inCompilation since lipdR 0.7.0) was
+    removed because paleoData_mostRecentCompilations already encodes
+    compilation membership.
     """
     return [r for r in dataset_records if r.get("useInGlobalTempAnalysis") is True]
 
@@ -297,7 +300,7 @@ def _final_sort_key(rec: Dict) -> Tuple:
 def compute_auto_selection(
     records: List[Dict],
 ) -> Tuple[Set[str], Set[str], Set[str], List[Dict]]:
-    """Apply the three-tier cascade (Tier A: combined useInGlobal+inCompilationBeta,
+    """Apply the three-tier cascade (Tier A: useInGlobalTempAnalysis,
     Tier B: interp_Vars, Tier C: archive->variable priority) to each dataset.
 
     Returns:
@@ -353,7 +356,7 @@ def compute_auto_selection(
             # Fall through to the single-assignment block below — picked = candidates
             # (all of them) because forced_keep always auto-picks, never reviews.
         else:
-            # Tier A (inCompilationBeta latest-version) → Tier B → Tier C cascade
+            # Tier A (useInGlobalTempAnalysis) → Tier B → Tier C cascade
             tier_a = _tier_a_candidates(ds_recs)
             if tier_a:
                 tier, candidates, confidence = "A", tier_a, "high"
@@ -1322,123 +1325,147 @@ async def analyze_stream(req: AnalyzeRequest, background_tasks: BackgroundTasks)
         pca_coords = compute_pca(records)
         yield _sse_event({"phase": "pca", "status": "done", "pcaCoords": pca_coords})
 
-        # Phase 4: spatial duplicate detection — over all non-blacklisted
-        # records. The client hides groups whose members don't survive the
-        # current filter, so filter changes don't require server recomputation.
-        kept_indices = [
-            i for i, r in enumerate(records)
-            if r.get("lat") is not None
-            and r.get("lon") is not None
-            and r.get("variableName")
-            and not _is_blacklisted(r.get("variableName"), r.get("resolution"))
-        ]
-        total_records = len(kept_indices)
-        yield _sse_event({"phase": "duplicates", "status": "progress", "checked": 0, "total": total_records})
-        await asyncio.sleep(0)
-
-        candidate_pairs: list = []
-        last_yield_time = time.time()
-
-        for idx_i in range(len(kept_indices)):
-            i = kept_indices[idx_i]
-            ri = records[i]
-            lat_i, lon_i = ri.get("lat"), ri.get("lon")
-            var_i = ri.get("variableName")
-            if (
-                lat_i is not None and lon_i is not None and var_i
-                and not _is_blacklisted(var_i, ri.get("resolution"))
-            ):
-                comp_i = _parse_compilations(ri.get("compilation"))
-                var_i_lower = var_i.lower()
-                min_i, max_i = ri.get("minAge"), ri.get("maxAge")
-                for idx_j in range(idx_i + 1, len(kept_indices)):
-                    j = kept_indices[idx_j]
-                    rj = records[j]
-                    lat_j, lon_j = rj.get("lat"), rj.get("lon")
-                    var_j = rj.get("variableName")
-                    if lat_j is None or lon_j is None or not var_j:
-                        continue
-                    if _is_blacklisted(var_j, rj.get("resolution")):
-                        continue
-                    if var_i_lower != var_j.lower():
-                        continue
-                    comp_j = _parse_compilations(rj.get("compilation"))
-                    if comp_i and comp_j and comp_i & comp_j:
-                        continue
-                    min_j, max_j = rj.get("minAge"), rj.get("maxAge")
-                    if not _ages_overlap(min_i, max_i, min_j, max_j):
-                        continue
-                    dist = haversine_km(lat_i, lon_i, lat_j, lon_j)
-                    if dist < _effective_spatial_km(req):
-                        candidate_pairs.append((i, j, dist))
-
-            # Throttle by wall-clock time: emit a progress event at most once
-            # every 0.5s, regardless of dataset size.
-            now = time.time()
-            if now - last_yield_time >= 0.5:
-                yield _sse_event({"phase": "duplicates", "status": "progress", "checked": idx_i + 1, "total": total_records})
-                last_yield_time = now
-                await asyncio.sleep(0)  # release event loop so the chunk flushes
-
-        # Group with union-find
-        confirmed_pairs = [(i, j, d, None, None) for i, j, d in candidate_pairs]
-        find, union = make_union_find(len(records))
-        pair_info: dict = {}
-
-        for i, j, dist_km, pearson_r, dtw_norm in confirmed_pairs:
-            union(i, j)
-            key = (min(i, j), max(i, j))
-            pair_info[key] = {
-                "distKm": round(dist_km, 2),
-                "pearson": round(pearson_r, 4) if pearson_r is not None else None,
-                "dtw": round(dtw_norm, 6) if dtw_norm is not None else None,
-            }
-
-        groups_dict: dict = defaultdict(list)
-        for i, j, *_ in confirmed_pairs:
-            root = find(i)
-            if i not in groups_dict[root]:
-                groups_dict[root].append(i)
-            if j not in groups_dict[root]:
-                groups_dict[root].append(j)
-
-        duplicate_groups: list = []
-        for group_id, (root, members) in enumerate(groups_dict.items()):
-            if len(members) < 2:
-                continue
-            correlations: list = []
-            dtw_distances: list = []
-            for k1 in range(len(members)):
-                for k2 in range(k1 + 1, len(members)):
-                    mi, mj = members[k1], members[k2]
-                    key = (min(mi, mj), max(mi, mj))
-                    info = pair_info.get(key, {})
-                    correlations.append({
-                        "tsid1": records[mi]["tsid"],
-                        "tsid2": records[mj]["tsid"],
-                        "pearson": info.get("pearson"),
-                        "distKm": info.get("distKm"),
-                    })
-                    dtw_distances.append({
-                        "tsid1": records[mi]["tsid"],
-                        "tsid2": records[mj]["tsid"],
-                        "dtw": info.get("dtw"),
-                    })
-            duplicate_groups.append({
-                "groupId": group_id,
-                "records": [records[m]["tsid"] for m in members],
-                "correlations": correlations,
-                "dtwDistances": dtw_distances,
-            })
-
-        yield _sse_event({"phase": "duplicates", "status": "done", "duplicateGroups": duplicate_groups})
-
-        # Start background preload
-        groups_tsids = [g["records"] for g in duplicate_groups]
-        if groups_tsids:
-            background_tasks.add_task(_preload_lipd_cache, groups_tsids)
-
+        # Phase 4: duplicates are decided in Step 2 by /dedup-stream, on the
+        # records the user keeps (the paper's rules depend on which records
+        # are in the pool). Warm the LiPD cache now for every record that
+        # could be in a pair, so Step 2 rarely waits on downloads.
+        pool = cre_dedup.pool_from_records(records)
+        need = cre_dedup.needed_tsids(pool, cre_dedup.full_options(cre_dedup.profile_for(None)))
+        versions = {str(row.get("datasetId", "")): str(row.get("datasetVersion", "1.0.0"))
+                    for _, row in filtered.iterrows()}
+        ds_of = dict(zip(pool["TSid"], pool["datasetId"]))
+        datasets = sorted({ds_of[t] for t in need if ds_of.get(t)})
+        if datasets:
+            background_tasks.add_task(_preload_datasets, [(d, versions.get(d, "1.0.0")) for d in datasets])
+        yield _sse_event({"phase": "duplicates", "status": "done", "duplicateGroups": [],
+                          "dedupCandidates": len(need)})
         yield _sse_event({"phase": "complete"})
+
+    return StreamingResponse(generate(), media_type="text/event-stream")
+
+
+# =============================================================================
+# Deduplication as the paper describes it (presto-recipes dedup.R, ported)
+# =============================================================================
+# Runs on the records the user kept in Step 1. dedup.py makes the decisions;
+# cre_dedup.py feeds it from the query table and the LiPD cache. Decisions
+# curators already made (presto-recipes baselines, vendored at the commit
+# dedup.py tracks, RECIPES_COMMIT) are read first, PReSto's before DoD2k's.
+_DEDUP_BASELINES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dedup_baselines")
+
+
+def _load_dedup_prior() -> Optional[pd.DataFrame]:
+    frames = []
+    for f in ("dedup_decisions.csv", "dedup_prior.csv"):
+        path = os.path.join(_DEDUP_BASELINES, f)
+        if os.path.exists(path):
+            frames.append(pd.read_csv(path)[["TSid1", "TSid2", "keep1", "keep2", "decision_type", "source"]])
+    return pd.concat(frames, ignore_index=True) if frames else None
+
+
+_dedup_prior = _load_dedup_prior()
+
+
+# Records a compilation curator kept (presto-recipes curator_admissions.csv):
+# Step 1 prefers them and never collapses them away, as in the compilation builds.
+def _load_curator_admissions() -> Optional[pd.DataFrame]:
+    path = os.path.join(_DEDUP_BASELINES, "curator_admissions.csv")
+    return pd.read_csv(path)[["TSid", "pool"]] if os.path.exists(path) else None
+
+
+_curator_admissions = _load_curator_admissions()
+
+
+class DedupRequest(BaseModel):
+    tsids: List[str]
+    recon: Optional[str] = None
+    # Overrides of dedup.DEFAULTS (e.g. max_km); recorded in the result.
+    options: Optional[Dict[str, Any]] = None
+    # [min_year, max_year] CE for n_win/span_win; the whole record if absent.
+    window: Optional[List[float]] = None
+
+
+_DEDUP_OPTION_KEYS = {"max_km", "min_overlap", "r", "r_alone", "rmse", "version_r", "version_km",
+                      "subset_frac", "complement_frac", "cross_same_frac", "prefer"}
+
+
+@app.post("/dedup-stream")
+async def dedup_stream(req: DedupRequest):
+    if not req.tsids:
+        raise HTTPException(status_code=400, detail="No TSIDs provided")
+    overrides = {k: v for k, v in (req.options or {}).items() if k in _DEDUP_OPTION_KEYS}
+
+    async def generate():
+        yield _sse_event({"phase": "metadata", "status": "loading"})
+        try:
+            df = load_metadata()
+        except Exception as exc:
+            yield _sse_event({"phase": "error", "message": f"Failed to load metadata: {exc}"})
+            return
+        tsid_col = next((c for c in ("paleoData_TSid", "TSid", "tsid", "TSID") if c in df.columns), None)
+        rows = df[df[tsid_col].isin(set(req.tsids))]
+        records, versions, seen = [], {}, set()
+        for _, row in rows.iterrows():
+            rec = row_to_record(row)
+            if rec["tsid"] and rec["tsid"] not in seen:
+                seen.add(rec["tsid"])
+                records.append(rec)
+                versions[rec["datasetId"]] = str(row.get("datasetVersion", "1.0.0"))
+        not_found = [t for t in req.tsids if t not in seen]
+
+        profile = cre_dedup.profile_for(req.recon)
+        opt = cre_dedup.full_options(profile, overrides)
+        pool = cre_dedup.pool_from_records(records)
+        need = cre_dedup.needed_tsids(pool, opt)
+        ds_of = dict(zip(pool["TSid"], pool["datasetId"]))
+        datasets = sorted({ds_of[t] for t in need if ds_of.get(t)})
+        yield _sse_event({"phase": "metadata", "status": "done", "records": len(records),
+                          "candidates": len(need), "datasets": len(datasets)})
+
+        need_by_ds: Dict[str, Set[str]] = defaultdict(set)
+        for t in need:
+            need_by_ds[ds_of[t]].add(t)
+
+        def fetch(d: str):
+            try:
+                b = _lipd_dataset_bundle(d, versions.get(d, "1.0.0"))
+            except Exception as exc:
+                logger.warning("dedup: LiPD bundle for %s failed: %s", d, exc)
+                return d, None
+            if b:
+                # Keep only the values dedup reads (its records and the time
+                # axes), so a large selection fits the container's memory.
+                meta = b.get("dedup_meta", {})
+                keep = need_by_ds[d] | {t for t, m in meta.items()
+                                        if (m.get("variableName") or "").lower() in ("year", "age", "age14c")}
+                b["series"] = {t: v for t, v in b.get("series", {}).items() if t in keep}
+            return d, b
+
+        bundles: Dict[str, Any] = {}
+        loop = asyncio.get_running_loop()
+        last = 0.0
+        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+            for fut in asyncio.as_completed([loop.run_in_executor(ex, fetch, d) for d in datasets]):
+                d, b = await fut
+                bundles[d] = b
+                if time.time() - last > 0.5 or len(bundles) == len(datasets):
+                    last = time.time()
+                    yield _sse_event({"phase": "values", "status": "progress",
+                                      "done": len(bundles), "total": len(datasets)})
+
+        yield _sse_event({"phase": "dedup", "status": "running"})
+        try:
+            result = await loop.run_in_executor(
+                None, lambda: cre_dedup.run(records, bundles, need, profile, overrides, _dedup_prior,
+                                            curated=cre_dedup.curated_tsids(_curator_admissions, profile),
+                                            window=req.window))
+        except Exception as exc:
+            logger.error("dedup failed: %s\n%s", exc, traceback.format_exc())
+            yield _sse_event({"phase": "error", "message": f"Deduplication failed: {exc}"})
+            return
+        result["notInMetadata"] = not_found
+        logger.info("dedup: %s", result["counts"])
+        yield _sse_event({"phase": "complete", "result": result})
 
     return StreamingResponse(generate(), media_type="text/event-stream")
 
@@ -1467,6 +1494,9 @@ class CorrelateRequest(BaseModel):
 #   _lipd_index            (dsid, dsver) -> set(tsids in that dataset)
 #   _lipd_column_meta_cache tsid -> {units, variableName}
 # These power /preload-status and _get_time_units without touching disk.
+# What deduplication needs beyond that (each column's table, proxy, primary
+# flag and interpretations, and the dataset's publications) stays in the
+# pickle only, read by _lipd_dataset_bundle when a dedup run asks for it.
 # On startup the cache directory is walked and both are rebuilt, so a restart
 # is free — no re-download of previously cached datasets.
 
@@ -1477,7 +1507,7 @@ _lipd_index: Dict[Tuple[str, str], Set[str]] = {}
 _lipd_column_meta_cache: Dict[str, Dict[str, Optional[str]]] = {}
 
 
-_CACHE_SCHEMA_VERSION = 2  # bump when LiPD extraction widens (e.g. summaryTable support)
+_CACHE_SCHEMA_VERSION = 3  # bump when LiPD extraction widens (v3: dedup metadata)
 
 
 def _cache_path(dsid: str, dsver: str) -> str:
@@ -1522,13 +1552,16 @@ def _cache_store(
     dsver: str,
     series: Dict[str, List],
     meta: Dict[str, Dict[str, Optional[str]]],
+    dedup_meta: Optional[Dict[str, Dict[str, Any]]] = None,
+    dataset: Optional[Dict[str, Any]] = None,
 ) -> None:
     path = _cache_path(dsid, dsver)
     tmp = path + ".tmp"
     try:
         with open(tmp, "wb") as f:
             pickle.dump(
-                {"dsid": dsid, "dsver": dsver, "series": series, "meta": meta},
+                {"dsid": dsid, "dsver": dsver, "series": series, "meta": meta,
+                 "dedup_meta": dedup_meta or {}, "dataset": dataset or {}},
                 f,
                 protocol=pickle.HIGHEST_PROTOCOL,
             )
@@ -1690,6 +1723,7 @@ def _fetch_one_lipd(dsid: str, dsver: str) -> Dict[str, List]:
 
         tsid_to_col: Dict[str, tuple] = {}
         local_meta: Dict[str, Dict[str, Optional[str]]] = {}
+        dedup_meta: Dict[str, Dict[str, Any]] = {}
 
         def _index_table(table: Dict[str, Any]) -> None:
             fname = table.get("filename", "")
@@ -1705,6 +1739,7 @@ def _fetch_one_lipd(dsid: str, dsver: str) -> Dict[str, List]:
                         "units":        _safe_str(col.get("units")),
                         "variableName": _safe_str(col.get("variableName")),
                     }
+                    dedup_meta[t] = _dedup_column_meta(col, fname)
 
         # Tree-ring datasets store the standardized chronology indices
         # (trsgi, trmxdsgi, RBAR, EPS, …) on `paleoData[].model[].summaryTable[]`,
@@ -1745,7 +1780,8 @@ def _fetch_one_lipd(dsid: str, dsver: str) -> Dict[str, List]:
         logger.info(
             "LiPD fallback: loaded %d series from dataset %s", len(dataset_series), dsid
         )
-        _cache_store(dsid, dsver, dataset_series, local_meta)
+        _cache_store(dsid, dsver, dataset_series, local_meta, dedup_meta,
+                     _dedup_dataset_meta(meta_json))
         _breaker_record(dsid, dsver, success=True)
         return dataset_series
 
@@ -1755,11 +1791,66 @@ def _fetch_one_lipd(dsid: str, dsver: str) -> Dict[str, List]:
         return {}
 
 
+def _dedup_column_meta(col: Dict[str, Any], table: str) -> Dict[str, Any]:
+    """What dedup.py reads of one LiPD column besides its values."""
+    primary = col.get("primaryTimeseries")
+    if primary is None:
+        primary = col.get("isPrimary")
+    if isinstance(primary, str):
+        primary = {"TRUE": True, "FALSE": False}.get(primary.strip().upper())
+    interps = col.get("interpretation") or []
+    if isinstance(interps, dict):
+        interps = [interps]
+    return {
+        "table": table,
+        "variableName": _safe_str(col.get("variableName")),
+        "units": _safe_str(col.get("units")),
+        "proxy": _safe_str(col.get("proxy")),
+        "primaryTimeseries": primary if isinstance(primary, bool) else None,
+        "interpretations": [
+            {k: _safe_str(i.get(k)) for k in ("scope", "variable", "direction", "seasonality")}
+            for i in interps if isinstance(i, dict)
+        ],
+    }
+
+
+def _dedup_dataset_meta(meta_json: Dict[str, Any]) -> Dict[str, Any]:
+    pubs = meta_json.get("pub") or []
+    if isinstance(pubs, dict):
+        pubs = [pubs]
+    out = []
+    for p in pubs:
+        if not isinstance(p, dict):
+            continue
+        year = _safe_float(p.get("year"))
+        out.append({
+            "year": int(year) if year is not None else None,
+            "doi": _safe_str(p.get("doi") or p.get("DOI")),
+            "title": _safe_str(p.get("title")),
+        })
+    return {"siteName": _safe_str((meta_json.get("geo") or {}).get("siteName")), "pubs": out}
+
+
+def _lipd_dataset_bundle(dsid: str, dsver: str) -> Optional[Dict[str, Any]]:
+    """The cached pickle for a dataset (series, dedup_meta, dataset), fetching
+    the LiPD file first if needed. None when it cannot be had."""
+    _fetch_one_lipd(dsid, dsver)
+    path = _cache_path(dsid, dsver)
+    return _cache_load_one(path) if os.path.exists(path) else None
+
+
 def _is_finite_float(v: Any) -> bool:
     try:
         return math.isfinite(float(v))
     except (TypeError, ValueError):
         return False
+
+
+def _preload_datasets(datasets: List[Tuple[str, str]]) -> None:
+    """Background task: fetch these (dsid, dsver) LiPD files into the cache."""
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+        list(ex.map(lambda dv: _fetch_one_lipd(*dv), datasets))
+    logger.info("Background preload: %d datasets for dedup candidates", len(datasets))
 
 
 def _preload_lipd_cache(groups: List[List[str]]) -> None:

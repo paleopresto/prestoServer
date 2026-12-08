@@ -84,6 +84,8 @@ router.post('/submit', async (req, res) => {
       console.log(`lipdDownload: ${removedTSIDs.length} TSIDs explicitly removed`);
     }
 
+    const dedupPairsPath = path.join(userReconDir, 'dedup_pairs.csv');
+    const dedupPairsCsv = fs.existsSync(dedupPairsPath) ? fs.readFileSync(dedupPairsPath, 'utf8') : null;
     const reportPath = path.join(userReconDir, 'cleaning_report.json');
     const cleaningReportJson = fs.existsSync(reportPath)
       ? fs.readFileSync(reportPath, 'utf8')
@@ -117,7 +119,9 @@ router.post('/submit', async (req, res) => {
         uniqueID,
         {},            // no configData needed for downloads
         lipdQueryJson,
-        cleaningReportJson
+        cleaningReportJson,
+        null,          // no variable_filter.yaml for downloads
+        dedupPairsCsv
       );
 
       repo = { name: repoData.name, url: repoData.url };

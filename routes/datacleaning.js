@@ -248,6 +248,49 @@ router.post('/exact-duplicates-stream', async (req, res) => {
   }
 });
 
+// POST /dedup-stream - SSE proxy for the paper's deduplication (proxy-analysis
+// dedup.py, a port of presto-recipes dedup.R) over the records kept in Step 1.
+router.post('/dedup-stream', async (req, res) => {
+  const { tsids, recon, options, window } = req.body || {};
+  if (!Array.isArray(tsids) || tsids.length === 0) {
+    return res.status(400).json({ error: 'tsids array is required' });
+  }
+
+  res.setHeader('Content-Type', 'text/event-stream');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Connection', 'keep-alive');
+  res.setHeader('X-Accel-Buffering', 'no');
+  res.flushHeaders();
+
+  try {
+    const response = await axios.post(
+      `${PROXY_ANALYSIS_URL}/dedup-stream`,
+      { tsids, recon, options: (options && typeof options === 'object') ? options : null,
+        window: Array.isArray(window) ? window : null },
+      { responseType: 'stream', timeout: 900000 } // cold LiPD fetches for large selections
+    );
+
+    response.data.pipe(res);
+
+    // Without an 'error' listener an upstream mid-stream failure throws as an
+    // uncaughtException and exits the process (see /analyze-stream).
+    response.data.on('error', (streamErr) => {
+      console.error('dedup-stream upstream error:', streamErr.message);
+      if (!res.writableEnded) {
+        res.write(`data: ${JSON.stringify({ phase: 'error', message: 'Deduplication stream interrupted' })}\n\n`);
+        res.end();
+      }
+    });
+    res.on('error', () => response.data.destroy());
+    req.on('close', () => response.data.destroy());
+  } catch (err) {
+    const message = (err.code === 'ECONNREFUSED' || err.code === 'ENOTFOUND')
+      ? 'Proxy analysis service is unavailable' : err.message;
+    res.write(`data: ${JSON.stringify({ phase: 'error', message })}\n\n`);
+    res.end();
+  }
+});
+
 // GET /compilation-metadata - Proxy lipdverse compilation version dates
 // (cached in-memory for the life of the process — the file changes rarely).
 let _compilationMetaCache = null;
@@ -289,7 +332,7 @@ router.post('/save-progress', async (req, res) => {
     uniqueID, recon, urlParams,
     excludedTSIDs, excludedVariableNames, filterState,
     groupNotes, datasetNotes, savedDatasets, savedGroups,
-    detectionThresholds,
+    detectionThresholds, dedupRemoved,
   } = req.body;
 
   if (!uniqueID || !recon) {
@@ -313,6 +356,9 @@ router.post('/save-progress', async (req, res) => {
     datasetNotes:          (datasetNotes && typeof datasetNotes === 'object') ? datasetNotes : {},
     savedDatasets:         Array.isArray(savedDatasets) ? savedDatasets : [],
     savedGroups:           Array.isArray(savedGroups) ? savedGroups : [],
+    // TSIDs the dedup rules removed (as opposed to the user), so a resumed
+    // session can re-run dedup on the Step 1 selection.
+    dedupRemoved:          Array.isArray(dedupRemoved) ? dedupRemoved : [],
     savedAt:               new Date().toISOString(),
   };
 
@@ -432,7 +478,7 @@ router.post('/skip', (req, res) => {
   }
 
   const userReconDir = path.join(config.paths.userRecons, `${uniqueID}_${recon}`);
-  for (const name of ['cleaned_TSIDs.json', 'cleaning_report.json', 'variable_filter.yaml']) {
+  for (const name of ['cleaned_TSIDs.json', 'cleaning_report.json', 'variable_filter.yaml', 'dedup_pairs.csv']) {
     const p = path.join(userReconDir, name);
     try {
       fs.unlinkSync(p);
@@ -447,11 +493,26 @@ router.post('/skip', (req, res) => {
   res.json({ ok: true });
 });
 
+// Pairs as presto-recipes' baselines/dedup_decisions.csv (plus the rule and
+// metrics), so they can be appended there as prior decisions.
+function dedupPairsCsv(pairs) {
+  const cols = ['TSid1', 'TSid2', 'keep1', 'keep2', 'decision_type', 'source', 'note',
+                'rule', 'km', 'n', 'r', 'r_diff', 'rmse', 'rmse_diff'];
+  const cell = (v) => {
+    if (v === null || v === undefined) return 'NA';
+    if (typeof v === 'boolean') return v ? 'TRUE' : 'FALSE';
+    if (typeof v === 'number') return String(v);
+    return `"${String(v).replace(/"/g, '""')}"`;
+  };
+  const rows = pairs.map(p => cols.map(c => cell(p[c])).join(','));
+  return [cols.map(c => `"${c}"`).join(','), ...rows].join('\n') + '\n';
+}
+
 // POST /confirm - Save cleaned TSID selection, return redirect URL
 router.post('/confirm', (req, res) => {
   const {
     uniqueID, recon, keptTSIDs, removedTSIDs, groupNotes, datasetNotes, cleaningGroups,
-    variableFilterExcluded, excludedVariableKeys, includedVariableKeys,
+    variableFilterExcluded, excludedVariableKeys, includedVariableKeys, dedup,
   } = req.body;
 
   if (!uniqueID || !recon || !Array.isArray(keptTSIDs)) {
@@ -497,6 +558,14 @@ router.post('/confirm', (req, res) => {
     // auto-generated audit lines (e.g. perfect-duplicate auto-removals from
     // datacleaningApp.js). Older repos may have just the bare groups array;
     // readers (generate_readme.py, routes/reuse.js validator) accept both.
+    // dedup (schema 2): the method that ran (presto-recipes commit, options),
+    // the rule applied to every record it removed, and every duplicate pair
+    // with its metrics, rule, reason and final decision (decidedBy "rule" or
+    // "user"). The same pairs go to dedup_pairs.csv in the columns of
+    // presto-recipes' baselines/dedup_decisions.csv, so a user's decisions
+    // can be read back as prior decisions.
+    const hasDedup = dedup && typeof dedup === 'object' && Array.isArray(dedup.pairs);
+    if (!hasDedup) fs.rmSync(path.join(userReconDir, 'dedup_pairs.csv'), { force: true });
     const hasGroups = Array.isArray(cleaningGroups) && cleaningGroups.length > 0;
     const dsNotesForReport = (datasetNotes && typeof datasetNotes === 'object')
       ? Object.fromEntries(
@@ -504,9 +573,14 @@ router.post('/confirm', (req, res) => {
         )
       : {};
     const hasDsNotes = Object.keys(dsNotesForReport).length > 0;
-    if (hasGroups || hasDsNotes) {
+    if (hasGroups || hasDsNotes || hasDedup) {
       const report = { groups: hasGroups ? cleaningGroups : [] };
       if (hasDsNotes) report.datasetNotes = dsNotesForReport;
+      if (hasDedup) {
+        report.schema = 2;
+        report.dedup = dedup;
+        fs.writeFileSync(path.join(userReconDir, 'dedup_pairs.csv'), dedupPairsCsv(dedup.pairs));
+      }
       const reportPath = path.join(userReconDir, 'cleaning_report.json');
       fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
       console.log(`Saved cleaning_report.json: ${report.groups.length} groups, ${Object.keys(dsNotesForReport).length} dataset notes for ${uniqueID}_${recon}`);

@@ -1,0 +1,9 @@
+{
+  "opt": {
+    "prefer": "data",
+    "max_km": 5,
+    "r": 0.85,
+    "rmse": 0.2,
+    "version_km": 30
+  }
+}

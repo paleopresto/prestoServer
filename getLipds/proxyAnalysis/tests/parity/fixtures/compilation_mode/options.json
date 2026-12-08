@@ -1,0 +1,78 @@
+{
+  "opt": {
+    "prefer": "compilation"
+  },
+  "curated": [
+    "ts0005",
+    "ts0030",
+    "ts0037",
+    "ts0044",
+    "ts0051",
+    "ts0058",
+    "ts0065",
+    "ts0072",
+    "ts0079",
+    "ts0086",
+    "ts0093",
+    "ts0100",
+    "ts0107",
+    "ts0114",
+    "ts0121",
+    "ts0128",
+    "ts0135",
+    "ts0142",
+    "ts0149",
+    "ts0156",
+    "ts0163",
+    "ts0170",
+    "ts0177",
+    "ts0184",
+    "ts0191",
+    "ts0198",
+    "ts0205",
+    "ts0212",
+    "ts0219",
+    "ts0226",
+    "ts0233",
+    "ts0240",
+    "ts0247",
+    "ts0254",
+    "ts0261",
+    "ts0268",
+    "ts0275",
+    "ts0282",
+    "ts0289",
+    "ts0296",
+    "ts0303",
+    "ts0310",
+    "ts0317",
+    "ts0324",
+    "ts0331",
+    "ts0338",
+    "ts0345",
+    "ts0352",
+    "ts0359",
+    "ts0366",
+    "ts0373"
+  ],
+  "prefer_units": [
+    "degC"
+  ],
+  "prefer_annual": true,
+  "syntheses": [
+    {
+      "publication_title": "^LegacyClimate",
+      "primary_only": true,
+      "prefer_season": "annual",
+      "defer_within_km": 8
+    }
+  ],
+  "same_site": [
+    {
+      "proxy": "pollen",
+      "prefer_compilation": "Temp12k",
+      "within_km": 0.5,
+      "named_within_km": 2
+    }
+  ]
+}

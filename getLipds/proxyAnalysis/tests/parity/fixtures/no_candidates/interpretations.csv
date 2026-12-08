@@ -1,0 +1,3 @@
+TSid,scope,variable,direction,seasonality
+ts0001,climate,T,positive,NA
+ts0002,climate,T,positive,NA

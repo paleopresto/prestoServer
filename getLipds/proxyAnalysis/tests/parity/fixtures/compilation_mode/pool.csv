@@ -1,0 +1,400 @@
+TSid,datasetId,tableId,variableName,units,proxy,primaryTimeseries,dataSetName,siteName,archiveType,lat,lon,seasonality,n_win,span_win
+ts0001,ds_within,ds_within.t2,trsgi,unitless,ring width,False,Within.A.2005,Within,Wood,10.0,10.0,NA,501,500.0
+ts0002,ds_within,ds_within.t1,trsgi,unitless,ring width,True,Within.A.2005,Within,Wood,10.0,10.0,NA,300,299.0
+ts0003,ds_within,ds_within.t1,temperature,degC,NA,NA,Within.A.2005,Within,Wood,10.0,10.0,NA,501,500.0
+ts0004,ds_within,ds_within.t3,temperature,degC,NA,NA,Within.A.2005,Within,Wood,10.0,10.0,NA,501,500.0
+ts0005,ds_chainA,ds_chainA.t1,trsgi,unitless,ring width,NA,Chain.A.2000,Chain,Wood,40.0,40.0,NA,900,899.0
+ts0006,ds_chainB,ds_chainB.t1,trsgi,unitless,ring width,NA,Chain.B.2001,Chain,Wood,40.0,40.07056255618012,NA,1001,1000.0
+ts0007,ds_chainC,ds_chainC.t1,trsgi,unitless,ring width,NA,Chain.C.2002,Chain,Wood,40.0,40.14112511236025,NA,1001,1000.0
+ts0008,ds_p1,ds_p1.t1,trsgi,unitless,ring width,NA,Prior.One.2010,Prior,Wood,-20.0,100.0,NA,801,800.0
+ts0009,ds_p2,ds_p2.t1,trsgi,unitless,ring width,NA,Prior.Two.2011,Prior,Wood,-19.98725933727592,100.01355833007759,NA,801,800.0
+ts0010,ds_p3,ds_p3.t1,trsgi,unitless,ring width,NA,Prior.Three.2010,Prior,Wood,-30.0,100.0,NA,801,800.0
+ts0011,ds_p4,ds_p4.t1,trsgi,unitless,ring width,NA,Prior.Four.2011,Prior,Wood,-29.993629668637958,100.00735582505341,NA,801,800.0
+ts0012,ds_legacy0,ds_legacy0.t1,temperature,degC,pollen,True,Legacy0.Herzschuh.2023,Legacy0,LakeSediment,50.0,5.0,annual,68,13001.9
+ts0013,ds_legacy0,ds_legacy0.t2,temperature,degC,pollen,False,Legacy0.Herzschuh.2023,Legacy0,LakeSediment,50.0,5.0,summer,68,13001.9
+ts0014,ds_legacy1,ds_legacy1.t1,temperature,degC,pollen,True,Legacy1.Herzschuh.2023,Legacy1,LakeSediment,55.0,20.0,annual,68,13001.9
+ts0015,ds_legacy1,ds_legacy1.t2,temperature,degC,pollen,False,Legacy1.Herzschuh.2023,Legacy1,LakeSediment,55.0,20.0,summer,68,13001.9
+ts0016,ds_nearlegacy,ds_nearlegacy.t1,temperature,degC,pollen,NA,NearLegacy.Smith.2010,NearLegacy,LakeSediment,50.01911099408612,5.029731428854769,NA,68,13001.9
+ts0017,ds_pollenT12,ds_pollenT12.t1,temperature,degC,pollen,NA,Lake Elsinore.Kirby.2015,Lake Elsinore,LakeSediment,33.5,-117.3,NA,68,13001.9
+ts0018,ds_pollenOther,ds_pollenOther.t1,temperature,degC,pollen,NA,Elsinore.Other.2018,Elsinore,LakeSediment,33.50955549704306,-117.28854100070994,NA,68,13001.9
+ts0019,ds_seasons,ds_seasons.t1,temperature,degC,alkenone,NA,Seasons.Kaufman.2012,Seasons,MarineSediment,65.0,-150.0,Annual,68,13001.9
+ts0020,ds_seasons,ds_seasons.t2,temperature,degC,alkenone,NA,Seasons.Kaufman.2012,Seasons,MarineSediment,65.0,-150.0,summer+,68,13001.9
+ts0021,ds_seasons,ds_seasons.t3,temperature,degC,alkenone,NA,Seasons.Kaufman.2012,Seasons,MarineSediment,65.0,-150.0,winterOnly,68,13001.9
+ts0022,ds_cycA0,ds_cycA0.t1,trsgi,unitless,ring width,NA,Cycle0.A.2000,Cycle0,Wood,-45.0,170.0,NA,1001,1000.0
+ts0023,ds_cycB0,ds_cycB0.t1,trsgi,unitless,ring width,NA,Cycle0.B.2001,Cycle0,Wood,-45.0,170.02548132544817,NA,951,950.0
+ts0024,ds_cycC0,ds_cycC0.t1,trsgi,unitless,ring width,NA,Cycle0.C.2002,Cycle0,Wood,-45.0,170.05096265089634,NA,901,900.0
+ts0025,ds_cycA1,ds_cycA1.t1,trsgi,unitless,ring width,NA,Cycle1.A.2000,Cycle1,Wood,-40.0,170.0,NA,1001,1000.0
+ts0026,ds_cycB1,ds_cycB1.t1,trsgi,unitless,ring width,NA,Cycle1.B.2001,Cycle1,Wood,-40.0,170.02352085206005,NA,951,950.0
+ts0027,ds_cycC1,ds_cycC1.t1,trsgi,unitless,ring width,NA,Cycle1.C.2002,Cycle1,Wood,-40.0,170.0470417041201,NA,901,900.0
+ts0028,ds_prestoA,ds_prestoA.t1,trsgi,unitless,ring width,NA,PrestoComp.A.2005,PrestoComp,Wood,75.0,-170.0,NA,1001,1000.0
+ts0029,ds_prestoB,ds_prestoB.t1,trsgi,unitless,ring width,NA,PrestoComp.B.2006,PrestoComp,Wood,75.01911099408612,-169.92616078898462,NA,1001,1000.0
+ts0030,ds_pollenT12b,ds_pollenT12b.t1,temperature,degC,pollen,NA,Lake Upper.Kirby.2015,Lake Upper,LakeSediment,-35.0,150.0,NA,68,13001.9
+ts0031,ds_pollenOtherB,ds_pollenOtherB.t1,temperature,degC,pollen,NA,Upper.Other.2018,Upper,LakeSediment,-34.99808890059139,150.00233302159464,NA,68,13001.9
+ts0032,ds_s0a,ds_s0a.t1,temperature,degC,pollen,False,Site0.Author.2001,Site0,LakeSediment,-55.721515109625955,68.76195235382966,Ann,236,9134.54
+ts0033,ds_s0c0,ds_s0c0.t1,temperature,degC,pollen,True,Site0.Other0.2010,Site0,LakeSediment,-55.67166354902618,68.80750842131003,NA,89,3985.7699999999995
+ts0034,ds_s1a,ds_s1a.t1,temperature,degC,alkenone,True,Site1.Author.2001,Site1,MarineSediment,13.884296783520213,-166.44423460432978,Ann,329,12538.03
+ts0035,ds_s1c0,ds_s1c0.t1,temperature,degC,alkenone,True,Site1.Other0.2010,Site1,MarineSediment,13.846255975197266,-166.39534436402417,NA,329,12538.02
+ts0036,ds_s1c1,ds_s1c1.t1,temperature,degC,alkenone,True,Site1.Other1.2011,Site1,MarineSediment,13.881817389444194,-166.4402728389068,summer,329,12538.03
+ts0037,ds_s1c2,ds_s1c2.t1,temperature,degF,alkenone,True,Site1.Other2.2012,Site1,MarineSediment,13.888145802826944,-166.43612083936975,NA,329,12538.03
+ts0038,ds_s2a,ds_s2a.t1,d18O,permil,d18O,True,Site2.Author.2001,Site2,Coral,28.524879244307,-74.93657745567191,NA,227,226.0
+ts0039,ds_s2c0,ds_s2c0.t1,d18O,permil,d18O,False,Site2.Other0.2010,Site2,Coral,28.58962793622167,-74.92771798734088,NA,216,215.0
+ts0040,ds_s2c1,ds_s2c1.t1,d18O,permil,d18O,True,Site2.Other1.2011,Site2,Coral,28.547836183346625,-75.16314373848125,NA,227,226.0
+ts0041,ds_s2c2,ds_s2c2.t1,d18O,permil,d18O,False,Site2.Other2.2012,Site2,Coral,28.571319782104567,-74.89763408900511,NA,227,226.0
+ts0042,ds_s3a,ds_s3a.t1,temperature,degC,alkenone,False,Site3.Author.2001,Site3,MarineSediment,-34.71881344192215,36.98419547296217,NA,100,8065.73
+ts0043,ds_s3c0,ds_s3c0.t1,temperature,degC,NA,True,Site3.Other0.2010,Site3,MarineSediment,-34.75578009172137,36.98569046817854,NA,100,8065.73
+ts0044,ds_s3c1,ds_s3c1.t1,temperature,degC,alkenone,True,Site3.Other1.2011,Site3,MarineSediment,-34.727687920829,37.03425071608521,NA,100,8065.73
+ts0045,ds_s4a,ds_s4a.t1,temperature,degC,alkenone,True,Site4.Author.2001,Site4,MarineSediment,61.78928065782412,-147.63670184340535,Ann,116,8950.43
+ts0046,ds_s4c0,ds_s4c0.t1,temperature,degC,alkenone,True,Site4.Other0.2010,Site4,MarineSediment,61.74026847440411,-147.60018977239218,NA,111,8617.13
+ts0047,ds_s5a,ds_s5a.t1,temperature,degC,alkenone,False,Site5.Author.2001,Site5,MarineSediment,-15.394169112226045,80.27202395445676,NA,321,12449.81
+ts0048,ds_s5c0,ds_s5c0.t1,temperature,degC,alkenone,True,Site5.Other0.2010,Site5,MarineSediment,-15.426030294567873,80.21457923951526,NA,321,12449.81
+ts0049,ds_s6a,ds_s6a.t1,trsgi,unitless,ring width,False,Site6.Author.2001,Site6,Wood,-13.033519974460852,-85.01509548130494,annual,218,217.0
+ts0050,ds_s6c0,ds_s6c0.t1,trsgi,unitless,ring width,False,Site6.Other0.2010,Site6,Wood,-13.01208943621843,-84.97948253871873,NA,218,217.0
+ts0051,ds_s7a,ds_s7a.t1,temperature,degC,pollen,False,Site7.Author.2001,Site7,LakeSediment,36.18543377098612,1.3650025555802472,Ann,268,10802.43
+ts0052,ds_s7c0,ds_s7c0.t1,temperature,degC,pollen,False,Site7.Other0.2010,Site7,LakeSediment,36.19045204244733,1.3559490818812203,NA,376,14847.82
+ts0053,ds_s8a,ds_s8a.t1,temperature,degC,alkenone,True,Site8.Author.2001,Site8,MarineSediment,47.10121896472096,132.1391271147466,annual,56,8518.119999999999
+ts0054,ds_s8c0,ds_s8c0.t1,temperature,degF,alkenone,False,Site8.Other0.2010,Site8,MarineSediment,47.093475468597056,132.1410771892823,NA,56,8518.119999999999
+ts0055,ds_s8c1,ds_s8c1.t1,temperature,degC,alkenone,False,Site8.Other1.2011,Site8,MarineSediment,47.111091179599605,132.17218600165543,NA,54,8278.23
+ts0056,ds_s9a,ds_s9a.t1,temperature,degC,alkenone,True,Site9.Author.2001,Site9,MarineSediment,60.369333436357735,95.09052104853953,NA,199,7980.98
+ts0057,ds_s9c0,ds_s9c0.t1,temperature,degC,alkenone,False,Site9.Other0.2010,Site9,GlacierIce,60.36964478664258,95.08438162750532,NA,199,7980.98
+ts0058,ds_s10a,ds_s10a.t1,trsgi,unitless,ring width,False,Site10.Author.2001,Site10,Wood,-15.546354833328472,-145.44873660432404,annual,255,254.0
+ts0059,ds_s10c0,ds_s10c0.t1,trsgi,unitless,ring width,False,Site10.Other0.2010,Site10,Wood,-15.550135467945472,-145.48241101363894,summer,255,254.0
+ts0060,ds_s10c1,ds_s10c1.t1,trsgi,unitless,NA,True,Site10.Other1.2011,Site10,Wood,-15.547183623791208,-145.4467729935774,NA,255,254.0
+ts0061,ds_s10c2,ds_s10c2.t1,trsgi,unitless,ring width,False,Site10.Other2.2012,Site10,Wood,-15.562571630614398,-145.44098386169094,NA,255,254.0
+ts0062,ds_s11a,ds_s11a.t1,trsgi,unitless,ring width,True,Site11.Author.2001,Site11,Wood,-53.84995237508036,24.52227295470692,Ann,401,400.0
+ts0063,ds_s11c0,ds_s11c0.t1,trsgi,other,ring width,True,Site11.Other0.2010,Site11,Wood,-53.86943056543703,24.60568270738207,NA,401,400.0
+ts0064,ds_s11c1,ds_s11c1.t1,trsgi,unitless,ring width,True,Site11.Other1.2011,Site11,Wood,-53.83403521076345,24.517799559463,NA,401,400.0
+ts0065,ds_s11c2,ds_s11c2.t1,trsgi,unitless,ring width,True,Site11.Other2.2012,Site11,Wood,-53.909648867273404,24.527554157372393,summer,401,400.0
+ts0066,ds_s12a,ds_s12a.t1,d18O,permil,d18O,False,Site12.Author.2001,Site12,Coral,-42.2857888602684,28.004209527471716,annual,308,307.0
+ts0067,ds_s12c0,ds_s12c0.t1,d18O,permil,d18O,True,Site12.Other0.2010,Site12,Coral,-42.324505126348846,27.93895194162942,NA,432,431.0
+ts0068,ds_s12c1,ds_s12c1.t1,d18O,permil,d18O,True,Site12.Other1.2011,Site12,GlacierIce,-42.30935068801151,27.964397317534946,NA,308,307.0
+ts0069,ds_s13a,ds_s13a.t1,temperature,degC,pollen,True,Site13.Author.2001,Site13,LakeSediment,-0.3894135851484961,88.85654095863578,NA,70,10716.54
+ts0070,ds_s13c0,ds_s13c0.t1,temperature,degC,pollen,False,Site13.Recollection0.2019,Site13,LakeSediment,-0.4194149228906011,88.86393290100294,NA,70,10716.54
+ts0071,ds_s14a,ds_s14a.t1,temperature,degC,pollen,False,Site14.Author.2001,Site14,LakeSediment,7.127874211512292,-106.3392282546137,annual,143,11545.03
+ts0072,ds_s14c0,ds_s14c0.t1,temperature,degC,pollen,False,Site14.Other0.2010,Site14,LakeSediment,7.084905954435311,-106.35711890374007,summer,143,11545.03
+ts0073,ds_s14c1,ds_s14c1.t1,temperature,degC,pollen,False,Site14.Other1.2011,Site14,LakeSediment,7.068177466242173,-106.34644909879054,NA,143,11545.03
+ts0074,ds_s14c2,ds_s14c2.t1,temperature,degC,pollen,True,Site14.Other2.2012,Site14,LakeSediment,7.173580228459638,-106.33003639030179,NA,143,11545.03
+ts0075,ds_s15a,ds_s15a.t1,temperature,degC,alkenone,False,Site15.Author.2001,Site15,MarineSediment,64.9239003632319,-74.99741897262248,Ann,123,9739.5
+ts0076,ds_s15c0,ds_s15c0.t1,temperature,degC,alkenone,False,Site15.Recollection0.2019,Site15,MarineSediment,64.95398801129802,-75.04920145150892,NA,123,9739.5
+ts0077,ds_s15c1,ds_s15c1.t1,temperature,degC,alkenone,True,Site15.Other1.2011,Site15,MarineSediment,64.90847912002191,-75.0357128185134,NA,123,9739.5
+ts0078,ds_s15c2,ds_s15c2.t1,temperature,degC,alkenone,True,Site15.Other2.2012,Site15,MarineSediment,65.13382000920532,-75.62554775535249,NA,123,9739.5
+ts0079,ds_s16a,ds_s16a.t1,temperature,degC,pollen,True,Site16.Author.2001,Site16,LakeSediment,-45.90285597104437,-125.02225691164787,Ann,268,10307.82
+ts0080,ds_s16c0,ds_s16c0.t1,temperature,degC,pollen,True,Site16.Recollection0.2019,Site16,LakeSediment,-45.83857258013279,-125.05131922499908,NA,268,10307.82
+ts0081,ds_s16c1,ds_s16c1.t1,temperature,degC,pollen,False,Site16.Other1.2011,Site16,LakeSediment,-45.88768952283299,-125.01061605599419,NA,268,10307.82
+ts0082,ds_s16c2,ds_s16c2.t1,temperature,degC,pollen,False,Site16.Other2.2012,Site16,LakeSediment,-45.87795312699754,-124.95461080161324,NA,268,10307.82
+ts0083,ds_s17a,ds_s17a.t1,trsgi,unitless,ring width,True,Site17.Author.2001,Site17,Wood,45.421584415302306,64.22538992118385,NA,200,199.0
+ts0084,ds_s17c0,ds_s17c0.t1,trsgi,unitless,ring width,True,Site17.Other0.2010,Site17,Wood,45.435823689992105,64.21268477496014,NA,200,199.0
+ts0085,ds_s17c1,ds_s17c1.t1,trsgi,unitless,ring width,True,Site17.Other1.2011,Site17,Wood,45.422338864695554,64.22062900644225,NA,190,189.0
+ts0086,ds_s18a,ds_s18a.t1,trsgi,unitless,ring width,True,Site18.Author.2001,Site18,Wood,42.24662714372714,17.36380425467047,Ann,158,157.0
+ts0087,ds_s18c0,ds_s18c0.t1,trsgi,unitless,ring width,True,Site18.Other0.2010,Site18,Wood,42.228464040503944,17.403489111919,NA,158,157.0
+ts0088,ds_s18c1,ds_s18c1.t1,trsgi,unitless,ring width,True,Site18.Other1.2011,Site18,Wood,42.256654951080186,17.442580660151567,NA,158,157.0
+ts0089,ds_s19a,ds_s19a.t1,d18O,permil,d18O,True,Site19.Author.2001,Site19,Coral,-40.54016717135933,-67.97697438868477,NA,189,188.0
+ts0090,ds_s19c0,ds_s19c0.t1,d18O,permil,d18O,False,Site19.Other0.2010,Site19,Coral,-40.8066576145262,-67.93658478786175,NA,189,188.0
+ts0091,ds_s19c1,ds_s19c1.t1,d18O,permil,d18O,True,Site19.Other1.2011,Site19,Coral,-40.584370875916015,-67.9689069064647,NA,189,188.0
+ts0092,ds_s20a,ds_s20a.t1,temperature,degC,pollen,True,Site20.Author.2001,Site20,LakeSediment,17.198602997008763,167.16581565266983,NA,235,9152.46
+ts0093,ds_s20c0,ds_s20c0.t1,temperature,degC,pollen,False,Site20.Recollection0.2019,Site20,LakeSediment,17.239426874166018,167.15281963587393,NA,235,9152.46
+ts0094,ds_s20c1,ds_s20c1.t1,temperature,degC,pollen,True,Site20.Other1.2011,Site20,LakeSediment,17.194364071921626,167.19311358419623,NA,235,9152.46
+ts0095,ds_s21a,ds_s21a.t1,temperature,degC,alkenone,False,Site21.Author.2001,Site21,MarineSediment,-52.661950055916066,15.06058112638462,annual,250,9979.21
+ts0096,ds_s21c0,ds_s21c0.t1,temperature,degC,alkenone,False,Site21.Other0.2010,Site21,MarineSediment,-52.63164619640588,15.12274916268847,summer,250,9979.21
+ts0097,ds_s21c1,ds_s21c1.t1,temperature,degC,alkenone,False,Site21.Other1.2011,Site21,MarineSediment,-53.01638730461636,14.914763936146205,NA,250,9979.21
+ts0098,ds_s21c2,ds_s21c2.t1,temperature,degC,alkenone,False,Site21.Other2.2012,Site21,MarineSediment,-52.61838644294838,15.140898757829497,NA,250,9979.21
+ts0099,ds_s22a,ds_s22a.t1,d18O,permil,d18O,False,Site22.Author.2001,Site22,Coral,63.03697301155054,57.87328990897777,Ann,339,338.0
+ts0100,ds_s22c0,ds_s22c0.t1,d18O,permil,d18O,False,Site22.Other0.2010,Site22,GlacierIce,63.03209022423836,57.81628848849158,NA,339,338.0
+ts0101,ds_s23a,ds_s23a.t1,temperature,degC,alkenone,True,Site23.Author.2001,Site23,MarineSediment,48.11963014918305,-3.9314156507882387,Ann,167,12944.99
+ts0102,ds_s23c0,ds_s23c0.t1,temperature,degC,NA,True,Site23.Other0.2010,Site23,MarineSediment,48.16031904954727,-4.010449063315488,NA,167,12944.99
+ts0103,ds_s23c1,ds_s23c1.t1,temperature,degC,alkenone,False,Site23.Other1.2011,Site23,MarineSediment,48.38592218227609,-3.6763691534916605,NA,167,12944.99
+ts0104,ds_s24a,ds_s24a.t1,d18O,permil,d18O,True,Site24.Author.2001,Site24,Coral,0.3181810000976384,141.3280119430326,Ann,367,366.0
+ts0105,ds_s24c0,ds_s24c0.t1,d18O,permil,d18O,False,Site24.Other0.2010,Site24,Coral,0.3029306539410209,141.2639410432408,NA,367,366.0
+ts0106,ds_s24c1,ds_s24c1.t1,d18O,permil,d18O,True,Site24.Other1.2011,Site24,Coral,0.3213194297547497,141.27724372184989,summer,367,366.0
+ts0107,ds_s24c2,ds_s24c2.t1,d18O,permil,d18O,False,Site24.Other2.2012,Site24,Coral,0.29834552973052736,141.3543921614374,summer,367,366.0
+ts0108,ds_s25a,ds_s25a.t1,trsgi,unitless,ring width,False,Site25.Author.2001,Site25,Wood,38.42379824901721,-164.73251598133956,NA,174,173.0
+ts0109,ds_s25c0,ds_s25c0.t1,trsgi,unitless,NA,False,Site25.Other0.2010,Site25,Wood,38.417517886037466,-164.6842032972606,NA,174,173.0
+ts0110,ds_s25c1,ds_s25c1.t1,trsgi,unitless,NA,True,Site25.Other1.2011,Site25,Wood,38.38144833776608,-164.69309025503898,NA,174,173.0
+ts0111,ds_s25c2,ds_s25c2.t1,trsgi,unitless,ring width,True,Site25.Other2.2012,Site25,Wood,38.41801101125368,-164.71216639173986,NA,244,243.0
+ts0112,ds_s26a,ds_s26a.t1,temperature,degC,alkenone,True,Site26.Author.2001,Site26,MarineSediment,-41.7160885099858,-119.12080719242022,annual,266,10618.99
+ts0113,ds_s26c0,ds_s26c0.t1,temperature,degC,alkenone,False,Site26.Other0.2010,Site26,MarineSediment,-41.71906917995249,-119.14882984086343,NA,266,10618.99
+ts0114,ds_s27a,ds_s27a.t1,temperature,degC,pollen,True,Site27.Author.2001,Site27,LakeSediment,-20.847567563942555,17.864721927251793,NA,268,10677.24
+ts0115,ds_s27c0,ds_s27c0.t1,temperature,degC,pollen,False,Site27.Other0.2010,Site27,LakeSediment,-20.903597266308115,17.833205424695397,NA,268,10677.25
+ts0116,ds_s28a,ds_s28a.t1,temperature,degC,pollen,True,Site28.Author.2001,Site28,LakeSediment,-24.00308330670363,43.40333264807887,NA,62,9224.95
+ts0117,ds_s28c0,ds_s28c0.t1,temperature,degC,pollen,False,Site28.Other0.2010,Site28,LakeSediment,-24.012804983954833,43.348095394506124,NA,88,16093.53
+ts0118,ds_s28c1,ds_s28c1.t1,temperature,degC,pollen,True,Site28.Other1.2011,Site28,LakeSediment,-24.01434498624606,43.364441494544785,NA,62,9224.95
+ts0119,ds_s28c2,ds_s28c2.t1,temperature,degC,pollen,True,Site28.Recollection2.2019,Site28,LakeSediment,-24.053587698983083,43.36083769803042,NA,62,9224.95
+ts0120,ds_s29a,ds_s29a.t1,trsgi,unitless,ring width,True,Site29.Author.2001,Site29,Wood,23.626192371860228,-9.297994932138266,annual,272,271.0
+ts0121,ds_s29c0,ds_s29c0.t1,trsgi,unitless,ring width,True,Site29.Other0.2010,Site29,GlacierIce,23.66758455065785,-9.279744770953947,NA,272,271.0
+ts0122,ds_s30a,ds_s30a.t1,d18O,permil,d18O,False,Site30.Author.2001,Site30,Coral,1.5947882597785892,103.12651564688582,NA,253,252.0
+ts0123,ds_s30c0,ds_s30c0.t1,d18O,permil,d18O,True,Site30.Other0.2010,Site30,Coral,1.5856916631457507,103.13229765641496,NA,356,355.0
+ts0124,ds_s31a,ds_s31a.t1,temperature,degC,alkenone,True,Site31.Author.2001,Site31,MarineSediment,65.41247486794673,143.50882357276515,annual,92,12988.51
+ts0125,ds_s31c0,ds_s31c0.t1,temperature,degC,alkenone,False,Site31.Other0.2010,Site31,MarineSediment,65.40949563620114,143.5804336314608,NA,53,9027.01
+ts0126,ds_s31c1,ds_s31c1.t1,temperature,degC,alkenone,False,Site31.Other1.2011,Site31,MarineSediment,65.35489058790444,143.51904769438505,NA,53,9027.01
+ts0127,ds_s32a,ds_s32a.t1,trsgi,unitless,ring width,False,Site32.Author.2001,Site32,Wood,40.99151255459758,-19.851908469842584,Ann,322,321.0
+ts0128,ds_s32c0,ds_s32c0.t1,trsgi,unitless,ring width,False,Site32.Other0.2010,Site32,Wood,40.98598826335256,-19.838345540356695,summer,322,321.0
+ts0129,ds_s32c1,ds_s32c1.t1,trsgi,unitless,NA,True,Site32.Other1.2011,Site32,Wood,40.998702465376454,-19.88718849767867,NA,322,321.0
+ts0130,ds_s32c2,ds_s32c2.t1,trsgi,unitless,ring width,False,Site32.Recollection2.2019,Site32,Wood,40.97312061010927,-19.852527319963883,NA,322,321.0
+ts0131,ds_s33a,ds_s33a.t1,temperature,degC,pollen,False,Site33.Author.2001,Site33,LakeSediment,-47.100752314965675,54.38720178212901,NA,346,13490.29
+ts0132,ds_s33c0,ds_s33c0.t1,temperature,degC,pollen,True,Site33.Other0.2010,Site33,LakeSediment,-47.08624333928303,54.41683200560578,NA,117,4149.98
+ts0133,ds_s33c1,ds_s33c1.t1,temperature,degC,pollen,False,Site33.Other1.2011,Site33,LakeSediment,-47.06725349670309,54.307385310474785,NA,329,12868.09
+ts0134,ds_s34a,ds_s34a.t1,d18O,permil,d18O,False,Site34.Author.2001,Site34,Coral,52.19781533195575,57.72163561642179,annual,350,349.0
+ts0135,ds_s34c0,ds_s34c0.t1,d18O,permil,d18O,True,Site34.Other0.2010,Site34,Coral,52.21625910937485,57.70447245620905,NA,350,349.0
+ts0136,ds_s35a,ds_s35a.t1,d18O,permil,d18O,False,Site35.Author.2001,Site35,Coral,62.07323917521363,96.36639608832496,Ann,328,327.0
+ts0137,ds_s35c0,ds_s35c0.t1,d18O,permil,NA,True,Site35.Other0.2010,Site35,Coral,62.09015512234687,96.2966330844395,NA,328,327.0
+ts0138,ds_s35c1,ds_s35c1.t1,d18O,permil,d18O,False,Site35.Other1.2011,Site35,Coral,62.07503231711549,96.37021685494061,NA,328,327.0
+ts0139,ds_s36a,ds_s36a.t1,d18O,permil,d18O,True,Site36.Author.2001,Site36,Coral,22.903619487928893,117.69578168206738,NA,272,271.0
+ts0140,ds_s36c0,ds_s36c0.t1,d18O,permil,d18O,True,Site36.Other0.2010,Site36,Coral,22.908709503579985,117.68686562862523,NA,272,271.0
+ts0141,ds_s36c1,ds_s36c1.t1,d18O,other,d18O,True,Site36.Other1.2011,Site36,Coral,22.867585747179646,117.64446733660515,NA,272,271.0
+ts0142,ds_s37a,ds_s37a.t1,d18O,permil,d18O,False,Site37.Author.2001,Site37,Coral,39.78676614094219,-51.170828161487904,annual,123,122.0
+ts0143,ds_s37c0,ds_s37c0.t1,d18O,permil,d18O,False,Site37.Other0.2010,Site37,Coral,39.80099376322211,-51.11231241011466,NA,174,173.0
+ts0144,ds_s37c1,ds_s37c1.t1,d18O,permil,d18O,True,Site37.Other1.2011,Site37,Coral,39.79021590957426,-51.09082327231501,NA,123,122.0
+ts0145,ds_s37c2,ds_s37c2.t1,d18O,permil,NA,True,Site37.Other2.2012,Site37,Coral,39.787359799375395,-51.23532282432817,NA,123,122.0
+ts0146,ds_s38a,ds_s38a.t1,temperature,degC,alkenone,False,Site38.Author.2001,Site38,MarineSediment,14.318379560233979,167.86425164715064,annual,91,12657.77
+ts0147,ds_s38c0,ds_s38c0.t1,temperature,degF,alkenone,True,Site38.Other0.2010,Site38,MarineSediment,14.338181124647262,167.8377738430871,NA,91,12657.77
+ts0148,ds_s39a,ds_s39a.t1,temperature,degC,alkenone,False,Site39.Author.2001,Site39,MarineSediment,-1.1381132765741953,139.63984495579496,Ann,151,12125.86
+ts0149,ds_s39c0,ds_s39c0.t1,temperature,degC,alkenone,False,Site39.Other0.2010,Site39,MarineSediment,-1.1338609977433853,139.6250399788446,NA,212,16689.04
+ts0150,ds_s39c1,ds_s39c1.t1,temperature,degF,alkenone,True,Site39.Other1.2011,Site39,MarineSediment,-1.1232598448306457,139.63687981587867,NA,151,12125.86
+ts0151,ds_s39c2,ds_s39c2.t1,temperature,degC,alkenone,True,Site39.Other2.2012,Site39,GlacierIce,-1.121364413780427,139.66132368629934,NA,151,12125.86
+ts0152,ds_s40a,ds_s40a.t1,trsgi,unitless,ring width,False,Site40.Author.2001,Site40,Wood,6.642892802837977,-5.748006585115917,NA,373,372.0
+ts0153,ds_s40c0,ds_s40c0.t1,trsgi,unitless,ring width,True,Site40.Other0.2010,Site40,Wood,6.622243808799204,-5.785136818796306,summer,373,372.0
+ts0154,ds_s40c1,ds_s40c1.t1,trsgi,unitless,ring width,False,Site40.Other1.2011,Site40,Wood,6.645021875708485,-5.744735457107596,NA,373,372.0
+ts0155,ds_s41a,ds_s41a.t1,d18O,permil,d18O,False,Site41.Author.2001,Site41,Coral,-2.6036944800432806,-91.97330710949427,annual,99,98.0
+ts0156,ds_s41c0,ds_s41c0.t1,d18O,other,d18O,False,Site41.Other0.2010,Site41,Coral,-2.5992571065739916,-91.99150575141256,NA,99,98.0
+ts0157,ds_s41c1,ds_s41c1.t1,d18O,other,d18O,False,Site41.Other1.2011,Site41,Coral,-2.6121854109754614,-91.97056629083211,NA,99,98.0
+ts0158,ds_s41c2,ds_s41c2.t1,d18O,other,d18O,False,Site41.Other2.2012,Site41,Coral,-2.6002434587771406,-91.94938991962921,NA,99,98.0
+ts0159,ds_s42a,ds_s42a.t1,temperature,degC,alkenone,True,Site42.Author.2001,Site42,MarineSediment,41.94442110179402,-103.20029776634081,NA,164,13104.47
+ts0160,ds_s42c0,ds_s42c0.t1,temperature,degC,alkenone,False,Site42.Other0.2010,Site42,MarineSediment,42.028454301160835,-102.99905397649707,NA,164,13104.47
+ts0161,ds_s43a,ds_s43a.t1,temperature,degC,alkenone,True,Site43.Author.2001,Site43,MarineSediment,-39.85908959107845,-23.92175702107457,annual,158,12452.53
+ts0162,ds_s43c0,ds_s43c0.t1,temperature,degC,alkenone,True,Site43.Other0.2010,Site43,MarineSediment,-39.865783149418824,-23.925098124554527,NA,158,12452.53
+ts0163,ds_s43c1,ds_s43c1.t1,temperature,degC,NA,True,Site43.Other1.2011,Site43,MarineSediment,-39.83565453440297,-23.95773501790456,NA,158,12452.53
+ts0164,ds_s44a,ds_s44a.t1,trsgi,unitless,ring width,False,Site44.Author.2001,Site44,Wood,30.589817441394416,137.8619535102947,NA,340,339.0
+ts0165,ds_s44c0,ds_s44c0.t1,trsgi,unitless,ring width,False,Site44.Other0.2010,Site44,Wood,30.606173571539053,137.8531383824207,NA,340,339.0
+ts0166,ds_s44c1,ds_s44c1.t1,trsgi,unitless,ring width,True,Site44.Other1.2011,Site44,Wood,30.54868572798424,137.82489591235318,summer,340,339.0
+ts0167,ds_s44c2,ds_s44c2.t1,trsgi,unitless,ring width,False,Site44.Other2.2012,Site44,Wood,30.58198348757726,137.9019203487788,NA,340,339.0
+ts0168,ds_s45a,ds_s45a.t1,trsgi,unitless,ring width,False,Site45.Author.2001,Site45,Wood,60.53019128843462,-70.2380114606532,Ann,110,109.0
+ts0169,ds_s45c0,ds_s45c0.t1,trsgi,unitless,NA,True,Site45.Other0.2010,Site45,Wood,60.52462972194988,-70.28597639083802,NA,110,109.0
+ts0170,ds_s45c1,ds_s45c1.t1,trsgi,unitless,ring width,True,Site45.Other1.2011,Site45,Wood,60.528230496031284,-70.24090570759829,summer,110,109.0
+ts0171,ds_s45c2,ds_s45c2.t1,trsgi,unitless,ring width,True,Site45.Other2.2012,Site45,Wood,60.507744652110055,-70.26773670259759,NA,110,109.0
+ts0172,ds_s46a,ds_s46a.t1,temperature,degC,pollen,True,Site46.Author.2001,Site46,LakeSediment,64.15979778319209,-168.03546702881692,Ann,82,11864.11
+ts0173,ds_s46c0,ds_s46c0.t1,temperature,degC,pollen,True,Site46.Other0.2010,Site46,LakeSediment,64.15957474417795,-168.1463427748773,NA,116,19963.59
+ts0174,ds_s46c1,ds_s46c1.t1,temperature,degC,pollen,False,Site46.Other1.2011,Site46,LakeSediment,64.16199343601762,-168.0673714793502,NA,82,11864.11
+ts0175,ds_s47a,ds_s47a.t1,trsgi,unitless,ring width,False,Site47.Author.2001,Site47,Wood,19.272736726947812,168.17994112243645,annual,187,186.0
+ts0176,ds_s47c0,ds_s47c0.t1,trsgi,unitless,ring width,True,Site47.Other0.2010,Site47,Wood,19.289593663642176,168.15476261912093,summer,187,186.0
+ts0177,ds_s47c1,ds_s47c1.t1,trsgi,unitless,ring width,False,Site47.Other1.2011,Site47,GlacierIce,19.251875590368556,168.1262058540031,NA,187,186.0
+ts0178,ds_s48a,ds_s48a.t1,trsgi,unitless,ring width,False,Site48.Author.2001,Site48,Wood,0.476453593971641,133.7957029217938,NA,302,301.0
+ts0179,ds_s48c0,ds_s48c0.t1,trsgi,unitless,ring width,True,Site48.Recollection0.2019,Site48,Wood,0.4508089603388066,133.79981117209437,NA,302,301.0
+ts0180,ds_s48c1,ds_s48c1.t1,trsgi,other,ring width,True,Site48.Other1.2011,Site48,Wood,0.4345131939530937,133.84111916925104,NA,302,301.0
+ts0181,ds_s48c2,ds_s48c2.t1,trsgi,unitless,ring width,True,Site48.Other2.2012,Site48,Wood,0.484669665578224,133.79603963332065,NA,424,423.0
+ts0182,ds_s49a,ds_s49a.t1,temperature,degC,alkenone,True,Site49.Author.2001,Site49,MarineSediment,44.214278268619324,-61.41552602567715,annual,123,9956.57
+ts0183,ds_s49c0,ds_s49c0.t1,temperature,degC,alkenone,False,Site49.Other0.2010,Site49,MarineSediment,44.27406404484317,-61.37764350054511,NA,123,9956.58
+ts0184,ds_s49c1,ds_s49c1.t1,temperature,degC,alkenone,True,Site49.Other1.2011,Site49,MarineSediment,44.2252382081009,-61.42852228232127,NA,174,12681.46
+ts0185,ds_s49c2,ds_s49c2.t1,temperature,degC,alkenone,True,Site49.Other2.2012,Site49,MarineSediment,44.225900320169224,-61.47278660030792,NA,61,3986.19
+ts0186,ds_s50a,ds_s50a.t1,temperature,degC,pollen,False,Site50.Author.2001,Site50,LakeSediment,-10.253998638452522,-41.90413776160679,Ann,119,9636.39
+ts0187,ds_s50c0,ds_s50c0.t1,temperature,degC,NA,True,Site50.Other0.2010,Site50,LakeSediment,-10.254197835749574,-41.903431605432466,NA,119,9636.39
+ts0188,ds_s51a,ds_s51a.t1,temperature,degC,alkenone,True,Site51.Author.2001,Site51,MarineSediment,-14.373375264456818,44.9158344356328,NA,298,12160.81
+ts0189,ds_s51c0,ds_s51c0.t1,temperature,degF,alkenone,True,Site51.Other0.2010,Site51,MarineSediment,-14.373374663245796,44.915823453165096,NA,298,12160.81
+ts0190,ds_s52a,ds_s52a.t1,trsgi,unitless,ring width,False,Site52.Author.2001,Site52,Wood,-19.62802682092687,-22.508004587284802,NA,133,132.0
+ts0191,ds_s52c0,ds_s52c0.t1,trsgi,unitless,NA,True,Site52.Other0.2010,Site52,Wood,-19.666480315003156,-22.490445620436763,NA,133,132.0
+ts0192,ds_s52c1,ds_s52c1.t1,trsgi,unitless,NA,True,Site52.Other1.2011,Site52,Wood,-19.62628993013319,-22.490322169069316,NA,133,132.0
+ts0193,ds_s52c2,ds_s52c2.t1,trsgi,unitless,ring width,False,Site52.Other2.2012,Site52,Wood,-19.63332710050181,-22.539434285423464,NA,127,126.0
+ts0194,ds_s53a,ds_s53a.t1,trsgi,unitless,ring width,True,Site53.Author.2001,Site53,Wood,2.88574152169312,-156.77169060120548,NA,327,326.0
+ts0195,ds_s53c0,ds_s53c0.t1,trsgi,unitless,ring width,True,Site53.Other0.2010,Site53,GlacierIce,2.9295138829290965,-156.73605202710402,NA,327,326.0
+ts0196,ds_s54a,ds_s54a.t1,trsgi,unitless,ring width,False,Site54.Author.2001,Site54,Wood,-52.2391876419121,150.8896044102716,annual,323,322.0
+ts0197,ds_s54c0,ds_s54c0.t1,trsgi,unitless,ring width,True,Site54.Other0.2010,Site54,Wood,-52.300042924680575,150.8730582737766,NA,323,322.0
+ts0198,ds_s54c1,ds_s54c1.t1,trsgi,unitless,ring width,False,Site54.Other1.2011,Site54,Wood,-52.21185177103811,150.95966414299733,NA,454,453.0
+ts0199,ds_s54c2,ds_s54c2.t1,trsgi,unitless,ring width,False,Site54.Other2.2012,Site54,Wood,-52.2447566004072,150.8831214649443,NA,323,322.0
+ts0200,ds_s55a,ds_s55a.t1,trsgi,unitless,ring width,True,Site55.Author.2001,Site55,Wood,-15.261045045617081,7.613628869247776,annual,310,309.0
+ts0201,ds_s55c0,ds_s55c0.t1,trsgi,other,ring width,True,Site55.Other0.2010,Site55,Wood,-15.253237988410875,7.580256282478243,NA,310,309.0
+ts0202,ds_s56a,ds_s56a.t1,trsgi,unitless,ring width,False,Site56.Author.2001,Site56,Wood,63.355630304719696,-96.1391082302349,Ann,147,146.0
+ts0203,ds_s56c0,ds_s56c0.t1,trsgi,unitless,ring width,True,Site56.Recollection0.2019,Site56,Wood,63.36839637139334,-96.13059829267506,NA,147,146.0
+ts0204,ds_s57a,ds_s57a.t1,d18O,permil,d18O,True,Site57.Author.2001,Site57,Coral,-58.41021838245216,-92.64140053097141,Ann,137,136.0
+ts0205,ds_s57c0,ds_s57c0.t1,d18O,permil,d18O,True,Site57.Recollection0.2019,Site57,Coral,-58.40641890524956,-92.6448152407969,NA,137,136.0
+ts0206,ds_s57c1,ds_s57c1.t1,d18O,permil,d18O,True,Site57.Other1.2011,Site57,Coral,-58.35639981172981,-92.71638811861335,NA,65,64.0
+ts0207,ds_s57c2,ds_s57c2.t1,d18O,permil,d18O,False,Site57.Other2.2012,Site57,Coral,-58.42329980204158,-92.63464003893507,NA,192,191.0
+ts0208,ds_s58a,ds_s58a.t1,trsgi,unitless,ring width,False,Site58.Author.2001,Site58,Wood,66.29167183592044,51.231802076626565,Ann,76,75.0
+ts0209,ds_s58c0,ds_s58c0.t1,trsgi,unitless,ring width,False,Site58.Other0.2010,Site58,Wood,66.25108499186953,51.314534144594106,summer,76,75.0
+ts0210,ds_s58c1,ds_s58c1.t1,trsgi,unitless,ring width,True,Site58.Other1.2011,Site58,Wood,66.29387345512345,51.200969406124884,summer,76,75.0
+ts0211,ds_s58c2,ds_s58c2.t1,trsgi,unitless,ring width,True,Site58.Other2.2012,Site58,Wood,66.2459655767167,51.17218669588677,NA,76,75.0
+ts0212,ds_s59a,ds_s59a.t1,trsgi,unitless,ring width,True,Site59.Author.2001,Site59,Wood,-11.184730968731323,-125.5627959369115,NA,59,58.0
+ts0213,ds_s59c0,ds_s59c0.t1,trsgi,unitless,ring width,False,Site59.Recollection0.2019,Site59,Wood,-11.162095554074561,-125.54648885655092,NA,59,58.0
+ts0214,ds_s60a,ds_s60a.t1,d18O,permil,d18O,True,Site60.Author.2001,Site60,Coral,29.86705470273931,-95.47775673193115,NA,341,340.0
+ts0215,ds_s60c0,ds_s60c0.t1,d18O,permil,d18O,True,Site60.Recollection0.2019,Site60,Coral,29.85485801611717,-95.5074086780391,NA,341,340.0
+ts0216,ds_s60c1,ds_s60c1.t1,d18O,permil,d18O,True,Site60.Other1.2011,Site60,GlacierIce,29.868840242608023,-95.47443084873629,NA,341,340.0
+ts0217,ds_s61a,ds_s61a.t1,temperature,degC,alkenone,False,Site61.Author.2001,Site61,MarineSediment,27.18641014839457,-139.47193329185563,NA,63,9415.45
+ts0218,ds_s61c0,ds_s61c0.t1,temperature,degC,alkenone,True,Site61.Other0.2010,Site61,MarineSediment,27.16807461073115,-139.4745217650522,NA,90,14543.15
+ts0219,ds_s61c1,ds_s61c1.t1,temperature,degC,alkenone,False,Site61.Other1.2011,Site61,MarineSediment,27.127099581380218,-139.47032966846223,NA,63,9415.45
+ts0220,ds_s61c2,ds_s61c2.t1,temperature,degC,alkenone,True,Site61.Other2.2012,Site61,MarineSediment,27.13551087827503,-139.47621700160556,NA,63,9415.45
+ts0221,ds_s62a,ds_s62a.t1,trsgi,unitless,ring width,False,Site62.Author.2001,Site62,Wood,20.39501028958142,100.275400542233,annual,183,182.0
+ts0222,ds_s62c0,ds_s62c0.t1,trsgi,unitless,ring width,False,Site62.Other0.2010,Site62,Wood,20.336865840170518,100.27614649010106,NA,183,182.0
+ts0223,ds_s62c1,ds_s62c1.t1,trsgi,unitless,NA,False,Site62.Other1.2011,Site62,Wood,20.444182065697255,100.2906302474567,NA,183,182.0
+ts0224,ds_s63a,ds_s63a.t1,temperature,degC,pollen,False,Site63.Author.2001,Site63,LakeSediment,42.76484994120908,-100.44794109002183,NA,306,11978.55
+ts0225,ds_s63c0,ds_s63c0.t1,temperature,degC,pollen,False,Site63.Other0.2010,Site63,LakeSediment,42.73538661261149,-100.44648464216759,summer,306,11978.55
+ts0226,ds_s63c1,ds_s63c1.t1,temperature,degC,pollen,False,Site63.Other1.2011,Site63,LakeSediment,42.760405131047676,-100.49325498218586,NA,306,11978.55
+ts0227,ds_s64a,ds_s64a.t1,trsgi,unitless,ring width,False,Site64.Author.2001,Site64,Wood,-39.719427358660184,12.234179501577358,NA,392,391.0
+ts0228,ds_s64c0,ds_s64c0.t1,trsgi,unitless,ring width,True,Site64.Recollection0.2019,Site64,Wood,-39.67608584871951,12.270340448684014,NA,392,391.0
+ts0229,ds_s64c1,ds_s64c1.t1,trsgi,unitless,ring width,True,Site64.Other1.2011,Site64,Wood,-39.70002727763335,12.247618371000167,NA,373,372.0
+ts0230,ds_s64c2,ds_s64c2.t1,trsgi,unitless,ring width,False,Site64.Other2.2012,Site64,Wood,-39.7489064872102,12.256439402433031,NA,392,391.0
+ts0231,ds_s65a,ds_s65a.t1,temperature,degC,alkenone,False,Site65.Author.2001,Site65,MarineSediment,-0.18183600297246727,-36.31018641332528,NA,108,8422.880000000001
+ts0232,ds_s65c0,ds_s65c0.t1,temperature,degC,alkenone,False,Site65.Other0.2010,Site65,MarineSediment,-0.23595858781642137,-36.2709543265704,NA,57,4339.9800000000005
+ts0233,ds_s65c1,ds_s65c1.t1,temperature,degC,alkenone,True,Site65.Other1.2011,Site65,MarineSediment,-0.1495700674838052,-36.34354641433073,summer,108,8422.880000000001
+ts0234,ds_s65c2,ds_s65c2.t1,temperature,degC,alkenone,False,Site65.Other2.2012,Site65,MarineSediment,-0.17582146177090419,-36.30656694959278,NA,103,7978.68
+ts0235,ds_s66a,ds_s66a.t1,trsgi,unitless,ring width,False,Site66.Author.2001,Site66,Wood,21.873293999713496,-166.90516889585356,NA,305,304.0
+ts0236,ds_s66c0,ds_s66c0.t1,trsgi,unitless,ring width,True,Site66.Other0.2010,Site66,Wood,21.839636826460683,-166.92975086439304,NA,305,304.0
+ts0237,ds_s66c1,ds_s66c1.t1,trsgi,unitless,ring width,False,Site66.Recollection1.2019,Site66,Wood,21.86518690659089,-166.96962515580523,NA,305,304.0
+ts0238,ds_s66c2,ds_s66c2.t1,trsgi,unitless,ring width,False,Site66.Other2.2012,Site66,Wood,21.834022146174014,-166.9065755873213,NA,305,304.0
+ts0239,ds_s67a,ds_s67a.t1,temperature,degC,pollen,True,Site67.Author.2001,Site67,LakeSediment,44.28391158884148,-8.67473669641413,NA,134,10462.83
+ts0240,ds_s67c0,ds_s67c0.t1,temperature,degC,pollen,False,Site67.Other0.2010,Site67,LakeSediment,44.35674313227778,-9.154430552446017,NA,134,10462.83
+ts0241,ds_s67c1,ds_s67c1.t1,temperature,degC,pollen,True,Site67.Other1.2011,Site67,LakeSediment,44.248323325907165,-8.627041780897258,NA,134,10462.83
+ts0242,ds_s67c2,ds_s67c2.t1,temperature,degC,pollen,True,Site67.Other2.2012,Site67,LakeSediment,44.260665108179865,-8.686074674886136,NA,134,10462.83
+ts0243,ds_s68a,ds_s68a.t1,d18O,permil,d18O,False,Site68.Author.2001,Site68,Coral,-47.774177783051826,-1.7938973331294221,annual,222,221.0
+ts0244,ds_s68c0,ds_s68c0.t1,d18O,permil,d18O,True,Site68.Other0.2010,Site68,Coral,-47.78322531101996,-1.7760782597372606,NA,222,221.0
+ts0245,ds_s69a,ds_s69a.t1,temperature,degC,alkenone,True,Site69.Author.2001,Site69,MarineSediment,-9.069379696415126,9.193303316016454,Ann,159,12343.55
+ts0246,ds_s69c0,ds_s69c0.t1,temperature,degC,alkenone,False,Site69.Other0.2010,Site69,MarineSediment,-9.010069916353947,9.182794693675637,NA,159,12343.55
+ts0247,ds_s70a,ds_s70a.t1,d18O,permil,d18O,True,Site70.Author.2001,Site70,Coral,35.56109423852077,107.85606915765959,Ann,162,161.0
+ts0248,ds_s70c0,ds_s70c0.t1,d18O,permil,d18O,False,Site70.Other0.2010,Site70,Coral,35.547343235874386,107.86206700770468,NA,162,161.0
+ts0249,ds_s71a,ds_s71a.t1,d18O,permil,d18O,False,Site71.Author.2001,Site71,Coral,16.844118368337462,-65.64264724084869,NA,343,342.0
+ts0250,ds_s71c0,ds_s71c0.t1,d18O,permil,d18O,False,Site71.Other0.2010,Site71,GlacierIce,16.820181640719944,-65.70337546514872,NA,343,342.0
+ts0251,ds_s71c1,ds_s71c1.t1,d18O,permil,d18O,True,Site71.Other1.2011,Site71,Coral,16.780815795286685,-65.66515212847044,NA,482,481.0
+ts0252,ds_s71c2,ds_s71c2.t1,d18O,permil,d18O,False,Site71.Recollection2.2019,Site71,Coral,16.84756093776661,-65.64086060032574,NA,343,342.0
+ts0253,ds_s72a,ds_s72a.t1,temperature,degC,alkenone,True,Site72.Author.2001,Site72,MarineSediment,42.383914372357154,-122.36393341272807,annual,245,9371.07
+ts0254,ds_s72c0,ds_s72c0.t1,temperature,degC,alkenone,True,Site72.Other0.2010,Site72,MarineSediment,42.081973647875614,-122.27835624690917,NA,245,9371.07
+ts0255,ds_s72c1,ds_s72c1.t1,temperature,degC,alkenone,True,Site72.Recollection1.2019,Site72,MarineSediment,42.38393569000729,-122.36394716052583,NA,245,9371.07
+ts0256,ds_s73a,ds_s73a.t1,trsgi,unitless,ring width,False,Site73.Author.2001,Site73,Wood,-37.71204268727156,-168.91240535361365,Ann,99,98.0
+ts0257,ds_s73c0,ds_s73c0.t1,trsgi,other,ring width,True,Site73.Other0.2010,Site73,Wood,-37.7091485688195,-168.91742553973918,NA,99,98.0
+ts0258,ds_s73c1,ds_s73c1.t1,trsgi,unitless,ring width,True,Site73.Other1.2011,Site73,Wood,-37.74420372167689,-168.95599587968246,NA,99,98.0
+ts0259,ds_s73c2,ds_s73c2.t1,trsgi,other,ring width,True,Site73.Other2.2012,Site73,Wood,-37.71567006504401,-168.91171764342036,NA,99,98.0
+ts0260,ds_s74a,ds_s74a.t1,temperature,degC,pollen,True,Site74.Author.2001,Site74,LakeSediment,37.93310903752307,31.916726777543175,NA,76,11585.74
+ts0261,ds_s74c0,ds_s74c0.t1,temperature,degC,pollen,False,Site74.Other0.2010,Site74,LakeSediment,37.910246758949974,31.871191422982278,NA,76,11585.74
+ts0262,ds_s74c1,ds_s74c1.t1,temperature,degC,pollen,False,Site74.Other1.2011,Site74,GlacierIce,37.9590775899541,31.88730647997516,NA,76,11585.74
+ts0263,ds_s74c2,ds_s74c2.t1,temperature,degF,pollen,False,Site74.Other2.2012,Site74,LakeSediment,37.93048110648169,31.922402718342546,NA,76,11585.74
+ts0264,ds_s75a,ds_s75a.t1,temperature,degC,alkenone,True,Site75.Author.2001,Site75,MarineSediment,36.627903155045004,88.80402788144312,Ann,78,11199.28
+ts0265,ds_s75c0,ds_s75c0.t1,temperature,degC,alkenone,False,Site75.Other0.2010,Site75,MarineSediment,36.30784679817438,88.67716787709134,NA,78,11199.28
+ts0266,ds_s76a,ds_s76a.t1,trsgi,unitless,ring width,False,Site76.Author.2001,Site76,Wood,-35.207279470708755,30.029872193031167,NA,258,257.0
+ts0267,ds_s76c0,ds_s76c0.t1,trsgi,unitless,ring width,True,Site76.Other0.2010,Site76,Wood,-35.22099815553392,30.036843581946865,NA,246,245.0
+ts0268,ds_s76c1,ds_s76c1.t1,trsgi,unitless,ring width,False,Site76.Other1.2011,Site76,Wood,-35.22908833086392,30.065853649389734,NA,362,361.0
+ts0269,ds_s77a,ds_s77a.t1,d18O,permil,d18O,True,Site77.Author.2001,Site77,Coral,-33.11986214486382,162.3864862962875,NA,115,114.0
+ts0270,ds_s77c0,ds_s77c0.t1,d18O,permil,d18O,True,Site77.Recollection0.2019,Site77,Coral,-33.11368572776841,162.38343553035506,NA,115,114.0
+ts0271,ds_s77c1,ds_s77c1.t1,d18O,permil,d18O,False,Site77.Other1.2011,Site77,GlacierIce,-33.15174726335568,162.3611820228731,NA,115,114.0
+ts0272,ds_s78a,ds_s78a.t1,d18O,permil,d18O,True,Site78.Author.2001,Site78,Coral,-43.50949701014148,147.88148154975835,Ann,221,220.0
+ts0273,ds_s78c0,ds_s78c0.t1,d18O,permil,d18O,True,Site78.Other0.2010,Site78,Coral,-43.51210083155322,147.93359385664002,NA,221,220.0
+ts0274,ds_s78c1,ds_s78c1.t1,d18O,permil,d18O,False,Site78.Other1.2011,Site78,Coral,-43.464765744787066,147.94091467321743,NA,210,209.0
+ts0275,ds_s78c2,ds_s78c2.t1,d18O,permil,d18O,True,Site78.Other2.2012,Site78,Coral,-43.553333094066765,147.92796487757647,NA,221,220.0
+ts0276,ds_s79a,ds_s79a.t1,temperature,degC,alkenone,False,Site79.Author.2001,Site79,MarineSediment,14.50175856063754,-118.5503868768357,annual,324,13239.4
+ts0277,ds_s79c0,ds_s79c0.t1,temperature,degC,alkenone,False,Site79.Other0.2010,Site79,MarineSediment,14.489433504853439,-118.50459998842003,NA,308,12638.859999999999
+ts0278,ds_s80a,ds_s80a.t1,temperature,degC,pollen,True,Site80.Author.2001,Site80,LakeSediment,52.93677366052094,-167.09492206205996,NA,130,9999.74
+ts0279,ds_s80c0,ds_s80c0.t1,temperature,degC,pollen,False,Site80.Other0.2010,Site80,LakeSediment,52.89499001929641,-167.1226667503791,NA,63,3850.2299999999996
+ts0280,ds_s80c1,ds_s80c1.t1,temperature,degC,pollen,True,Site80.Recollection1.2019,Site80,LakeSediment,52.94953095323316,-167.0689401678634,NA,130,9999.74
+ts0281,ds_s81a,ds_s81a.t1,trsgi,unitless,ring width,False,Site81.Author.2001,Site81,Wood,-28.576984216610935,49.639755869388296,Ann,82,81.0
+ts0282,ds_s81c0,ds_s81c0.t1,trsgi,unitless,ring width,True,Site81.Other0.2010,Site81,Wood,-28.588064543449793,49.661014997077594,NA,82,81.0
+ts0283,ds_s81c1,ds_s81c1.t1,trsgi,unitless,ring width,False,Site81.Other1.2011,Site81,Wood,-28.443864750265337,49.298637357809355,NA,82,81.0
+ts0284,ds_s82a,ds_s82a.t1,temperature,degC,pollen,True,Site82.Author.2001,Site82,LakeSediment,-36.08864001731903,51.630587872635914,Ann,63,9456.619999999999
+ts0285,ds_s82c0,ds_s82c0.t1,temperature,degC,pollen,True,Site82.Other0.2010,Site82,LakeSediment,-36.09206438626099,51.66011402912084,NA,63,9456.619999999999
+ts0286,ds_s82c1,ds_s82c1.t1,temperature,degC,pollen,True,Site82.Other1.2011,Site82,LakeSediment,-36.07486550643819,51.5647014736028,NA,46,5473.17
+ts0287,ds_s83a,ds_s83a.t1,d18O,permil,d18O,False,Site83.Author.2001,Site83,Coral,54.200282725661694,35.37276019450766,annual,379,378.0
+ts0288,ds_s83c0,ds_s83c0.t1,d18O,permil,d18O,False,Site83.Other0.2010,Site83,GlacierIce,54.23779144034806,35.31239154331353,NA,379,378.0
+ts0289,ds_s83c1,ds_s83c1.t1,d18O,permil,d18O,False,Site83.Other1.2011,Site83,Coral,54.167981275405985,35.369883570227465,NA,379,378.0
+ts0290,ds_s84a,ds_s84a.t1,trsgi,unitless,ring width,True,Site84.Author.2001,Site84,Wood,68.46988807385449,-67.25591395220444,annual,350,349.0
+ts0291,ds_s84c0,ds_s84c0.t1,trsgi,unitless,ring width,True,Site84.Other0.2010,Site84,Wood,68.43247731508535,-67.22329303854526,NA,490,489.0
+ts0292,ds_s85a,ds_s85a.t1,trsgi,unitless,ring width,False,Site85.Author.2001,Site85,Wood,-50.728505708323944,110.84499831588522,NA,287,286.0
+ts0293,ds_s85c0,ds_s85c0.t1,trsgi,unitless,ring width,False,Site85.Other0.2010,Site85,Wood,-50.726415414707944,110.88053942767873,NA,287,286.0
+ts0294,ds_s85c1,ds_s85c1.t1,trsgi,unitless,ring width,True,Site85.Other1.2011,Site85,Wood,-50.663289601646156,110.82293723261779,NA,402,401.0
+ts0295,ds_s86a,ds_s86a.t1,temperature,degC,pollen,False,Site86.Author.2001,Site86,LakeSediment,40.08608390504821,114.08681660250829,Ann,239,9719.48
+ts0296,ds_s86c0,ds_s86c0.t1,temperature,degC,pollen,True,Site86.Other0.2010,Site86,LakeSediment,40.08013127395314,114.11362058311539,NA,239,9719.48
+ts0297,ds_s86c1,ds_s86c1.t1,temperature,degC,pollen,True,Site86.Recollection1.2019,Site86,LakeSediment,40.03452980630854,114.05119241926803,NA,239,9719.48
+ts0298,ds_s87a,ds_s87a.t1,d18O,permil,d18O,False,Site87.Author.2001,Site87,Coral,26.48790512154025,-101.08727575209912,NA,201,200.0
+ts0299,ds_s87c0,ds_s87c0.t1,d18O,permil,d18O,False,Site87.Other0.2010,Site87,Coral,26.44958954574927,-101.0915956525223,NA,191,190.0
+ts0300,ds_s87c1,ds_s87c1.t1,d18O,permil,d18O,True,Site87.Other1.2011,Site87,GlacierIce,26.485366809836705,-101.10372806514364,NA,201,200.0
+ts0301,ds_s87c2,ds_s87c2.t1,d18O,permil,d18O,False,Site87.Other2.2012,Site87,Coral,26.517134155691952,-101.02543421386687,NA,191,190.0
+ts0302,ds_s88a,ds_s88a.t1,temperature,degC,pollen,False,Site88.Author.2001,Site88,LakeSediment,29.743457749729032,-71.52274231133656,NA,58,9091.92
+ts0303,ds_s88c0,ds_s88c0.t1,temperature,degC,pollen,False,Site88.Other0.2010,Site88,LakeSediment,29.70064398830793,-71.52225046768415,NA,58,9091.92
+ts0304,ds_s88c1,ds_s88c1.t1,temperature,degC,pollen,False,Site88.Other1.2011,Site88,LakeSediment,29.738095288873872,-71.50856473931931,NA,58,9091.92
+ts0305,ds_s88c2,ds_s88c2.t1,temperature,degF,pollen,True,Site88.Other2.2012,Site88,LakeSediment,29.74322634328246,-71.5247858839945,NA,58,9091.92
+ts0306,ds_s89a,ds_s89a.t1,trsgi,unitless,ring width,False,Site89.Author.2001,Site89,Wood,-30.969461925514995,-96.87200554762381,annual,172,171.0
+ts0307,ds_s89c0,ds_s89c0.t1,trsgi,unitless,ring width,False,Site89.Recollection0.2019,Site89,Wood,-30.97958309638521,-96.87704506190876,NA,172,171.0
+ts0308,ds_s90a,ds_s90a.t1,d18O,permil,d18O,False,Site90.Author.2001,Site90,Coral,14.488104901736023,-104.72747008211849,Ann,351,350.0
+ts0309,ds_s90c0,ds_s90c0.t1,d18O,permil,d18O,False,Site90.Other0.2010,Site90,Coral,14.468243720408505,-104.74042145486949,NA,351,350.0
+ts0310,ds_s90c1,ds_s90c1.t1,d18O,permil,d18O,False,Site90.Other1.2011,Site90,Coral,14.466336614043394,-104.75318256979594,NA,351,350.0
+ts0311,ds_s91a,ds_s91a.t1,temperature,degC,alkenone,False,Site91.Author.2001,Site91,MarineSediment,36.45246219381441,65.27835613587274,Ann,298,11640.130000000001
+ts0312,ds_s91c0,ds_s91c0.t1,temperature,degC,alkenone,True,Site91.Other0.2010,Site91,MarineSediment,36.42818883141116,65.20070852268734,NA,418,13273.19
+ts0313,ds_s91c1,ds_s91c1.t1,temperature,degC,alkenone,True,Site91.Other1.2011,Site91,MarineSediment,36.487370495364644,65.22219031967755,NA,298,11640.130000000001
+ts0314,ds_s91c2,ds_s91c2.t1,temperature,degC,alkenone,True,Site91.Other2.2012,Site91,MarineSediment,36.43855495429293,65.28333961101352,NA,298,11640.130000000001
+ts0315,ds_s92a,ds_s92a.t1,trsgi,unitless,ring width,False,Site92.Author.2001,Site92,Wood,44.995048544927116,57.08275053456134,annual,167,166.0
+ts0316,ds_s92c0,ds_s92c0.t1,trsgi,unitless,ring width,False,Site92.Other0.2010,Site92,GlacierIce,44.99724933863347,57.097887387520046,NA,167,166.0
+ts0317,ds_s92c1,ds_s92c1.t1,trsgi,other,ring width,True,Site92.Other1.2011,Site92,Wood,44.98867808248511,57.04321743111864,NA,167,166.0
+ts0318,ds_s92c2,ds_s92c2.t1,trsgi,unitless,NA,True,Site92.Other2.2012,Site92,Wood,45.04139737157467,57.14562107685155,NA,167,166.0
+ts0319,ds_s93a,ds_s93a.t1,temperature,degC,alkenone,False,Site93.Author.2001,Site93,MarineSediment,-42.9018515143345,35.73215509352232,annual,142,11539.53
+ts0320,ds_s93c0,ds_s93c0.t1,temperature,degC,alkenone,False,Site93.Other0.2010,Site93,MarineSediment,-42.86133119880414,35.765551581431936,NA,142,11539.53
+ts0321,ds_s94a,ds_s94a.t1,d18O,permil,d18O,False,Site94.Author.2001,Site94,Coral,-46.46510997189606,2.8310883370830027,Ann,259,258.0
+ts0322,ds_s94c0,ds_s94c0.t1,d18O,permil,d18O,True,Site94.Other0.2010,Site94,Coral,-46.46039200576176,2.889775434840128,NA,259,258.0
+ts0323,ds_s94c1,ds_s94c1.t1,d18O,permil,d18O,False,Site94.Other1.2011,Site94,Coral,-46.44785243864335,2.758664868288854,NA,364,363.0
+ts0324,ds_s95a,ds_s95a.t1,trsgi,unitless,ring width,True,Site95.Author.2001,Site95,Wood,47.329053543018176,68.59503971641303,Ann,221,220.0
+ts0325,ds_s95c0,ds_s95c0.t1,trsgi,unitless,ring width,False,Site95.Recollection0.2019,Site95,Wood,47.329409148054694,68.61996089315227,NA,221,220.0
+ts0326,ds_s95c1,ds_s95c1.t1,trsgi,unitless,ring width,False,Site95.Other1.2011,Site95,Wood,47.36766537240251,68.05858503163971,NA,221,220.0
+ts0327,ds_s96a,ds_s96a.t1,d18O,permil,d18O,True,Site96.Author.2001,Site96,Coral,41.10380183094016,-61.06542136700607,Ann,271,270.0
+ts0328,ds_s96c0,ds_s96c0.t1,d18O,permil,NA,True,Site96.Other0.2010,Site96,Coral,41.122590942608014,-61.04877028610154,NA,271,270.0
+ts0329,ds_s96c1,ds_s96c1.t1,d18O,other,d18O,False,Site96.Other1.2011,Site96,Coral,41.09723724064583,-61.07835062818,NA,271,270.0
+ts0330,ds_s96c2,ds_s96c2.t1,d18O,permil,d18O,True,Site96.Other2.2012,Site96,Coral,41.105660851844895,-61.067037141745026,NA,271,270.0
+ts0331,ds_s97a,ds_s97a.t1,temperature,degC,pollen,False,Site97.Author.2001,Site97,LakeSediment,-18.431640562838446,24.242474733347763,Ann,78,11321.130000000001
+ts0332,ds_s97c0,ds_s97c0.t1,temperature,degC,pollen,False,Site97.Other0.2010,Site97,LakeSediment,-18.40537673314182,24.253516232059017,NA,78,11321.130000000001
+ts0333,ds_s97c1,ds_s97c1.t1,temperature,degC,pollen,False,Site97.Other1.2011,Site97,LakeSediment,-18.431164811632335,24.230239052893744,NA,78,11321.130000000001
+ts0334,ds_s98a,ds_s98a.t1,d18O,permil,d18O,True,Site98.Author.2001,Site98,Coral,42.484453421198324,-101.89484336089008,annual,80,79.0
+ts0335,ds_s98c0,ds_s98c0.t1,d18O,permil,d18O,True,Site98.Other0.2010,Site98,Coral,42.485551454447524,-101.89389942764187,NA,80,79.0
+ts0336,ds_s98c1,ds_s98c1.t1,d18O,permil,d18O,True,Site98.Other1.2011,Site98,Coral,42.53631186613494,-101.8393658521633,NA,80,79.0
+ts0337,ds_s98c2,ds_s98c2.t1,d18O,permil,d18O,True,Site98.Other2.2012,Site98,Coral,42.47475298023357,-101.91561217501364,summer,80,79.0
+ts0338,ds_s99a,ds_s99a.t1,temperature,degC,pollen,True,Site99.Author.2001,Site99,LakeSediment,55.00963116789232,-162.22527630685846,Ann,78,11397.39
+ts0339,ds_s99c0,ds_s99c0.t1,temperature,degC,pollen,False,Site99.Other0.2010,Site99,LakeSediment,54.97826293892815,-162.18323045593718,NA,110,19766.25
+ts0340,ds_s99c1,ds_s99c1.t1,temperature,degC,pollen,False,Site99.Other1.2011,Site99,LakeSediment,54.96487355214687,-162.250499184695,NA,75,10931.33
+ts0341,ds_s100a,ds_s100a.t1,trsgi,unitless,ring width,True,Site100.Author.2001,Site100,Wood,56.59938552822179,-91.94697242023028,Ann,334,333.0
+ts0342,ds_s100c0,ds_s100c0.t1,trsgi,unitless,NA,False,Site100.Other0.2010,Site100,Wood,56.64241943666188,-91.99927673468467,NA,334,333.0
+ts0343,ds_s100c1,ds_s100c1.t1,trsgi,unitless,ring width,False,Site100.Other1.2011,Site100,Wood,56.60021571131949,-91.95364404893677,NA,468,467.0
+ts0344,ds_s100c2,ds_s100c2.t1,trsgi,other,ring width,True,Site100.Other2.2012,Site100,Wood,56.5645939125993,-91.95006563946004,NA,334,333.0
+ts0345,ds_s101a,ds_s101a.t1,trsgi,unitless,ring width,True,Site101.Author.2001,Site101,Wood,62.17102398312794,-102.61884083403206,Ann,228,227.0
+ts0346,ds_s101c0,ds_s101c0.t1,trsgi,unitless,ring width,True,Site101.Other0.2010,Site101,Wood,62.16955202083874,-102.61994712758032,NA,228,227.0
+ts0347,ds_s102a,ds_s102a.t1,trsgi,unitless,ring width,False,Site102.Author.2001,Site102,Wood,48.44854331091611,-76.16593950921963,annual,185,184.0
+ts0348,ds_s102c0,ds_s102c0.t1,trsgi,unitless,ring width,False,Site102.Other0.2010,Site102,Wood,48.41697843785405,-76.11686350972512,NA,185,184.0
+ts0349,ds_s103a,ds_s103a.t1,temperature,degC,alkenone,False,Site103.Author.2001,Site103,MarineSediment,-10.742497562068714,-102.96862543425152,annual,235,9721.93
+ts0350,ds_s103c0,ds_s103c0.t1,temperature,degC,NA,False,Site103.Other0.2010,Site103,MarineSediment,-10.787334883673326,-102.92309021680832,NA,235,9721.93
+ts0351,ds_s104a,ds_s104a.t1,temperature,degC,alkenone,True,Site104.Author.2001,Site104,MarineSediment,-34.76181413831989,5.703941048804438,Ann,82,11975.61
+ts0352,ds_s104c0,ds_s104c0.t1,temperature,degC,alkenone,False,Site104.Other0.2010,Site104,MarineSediment,-34.73452186185604,5.662908181649804,NA,82,11975.61
+ts0353,ds_s104c1,ds_s104c1.t1,temperature,degC,alkenone,False,Site104.Other1.2011,Site104,MarineSediment,-34.77253445510609,5.717648780324177,NA,82,11975.61
+ts0354,ds_s105a,ds_s105a.t1,temperature,degC,pollen,False,Site105.Author.2001,Site105,LakeSediment,-27.674773984575488,24.614218904177932,NA,89,13475.01
+ts0355,ds_s105c0,ds_s105c0.t1,temperature,degC,pollen,True,Site105.Other0.2010,Site105,LakeSediment,-27.625946316178933,24.614647596260887,NA,89,13475.01
+ts0356,ds_s105c1,ds_s105c1.t1,temperature,degC,pollen,False,Site105.Other1.2011,Site105,LakeSediment,-27.674765672635466,24.614216731435107,NA,89,13475.01
+ts0357,ds_s105c2,ds_s105c2.t1,temperature,degC,pollen,True,Site105.Other2.2012,Site105,LakeSediment,-27.677698946801968,24.61571117363573,NA,89,13475.01
+ts0358,ds_s106a,ds_s106a.t1,trsgi,unitless,ring width,True,Site106.Author.2001,Site106,Wood,59.96946675394835,96.3623779860435,NA,376,375.0
+ts0359,ds_s106c0,ds_s106c0.t1,trsgi,unitless,NA,True,Site106.Other0.2010,Site106,Wood,59.9667883065405,96.32134595040831,NA,376,375.0
+ts0360,ds_s106c1,ds_s106c1.t1,trsgi,other,ring width,True,Site106.Other1.2011,Site106,Wood,59.909225970813104,96.40927424089222,NA,376,375.0
+ts0361,ds_s107a,ds_s107a.t1,temperature,degC,alkenone,False,Site107.Author.2001,Site107,MarineSediment,61.93492032786811,-159.92934751759654,NA,90,12680.79
+ts0362,ds_s107c0,ds_s107c0.t1,temperature,degC,alkenone,True,Site107.Other0.2010,Site107,MarineSediment,61.94365661154619,-159.91655023343097,NA,90,12680.79
+ts0363,ds_s107c1,ds_s107c1.t1,temperature,degC,alkenone,False,Site107.Other1.2011,Site107,MarineSediment,61.73718729163699,-159.49737149023062,NA,90,12680.79
+ts0364,ds_s108a,ds_s108a.t1,trsgi,unitless,ring width,True,Site108.Author.2001,Site108,Wood,14.559274560389412,41.87438476693572,NA,269,268.0
+ts0365,ds_s108c0,ds_s108c0.t1,trsgi,unitless,ring width,True,Site108.Recollection0.2019,Site108,Wood,14.552797410292966,41.877334028884256,NA,269,268.0
+ts0366,ds_s108c1,ds_s108c1.t1,trsgi,unitless,ring width,True,Site108.Other1.2011,Site108,Wood,14.526725699518924,41.91133135376187,NA,269,268.0
+ts0367,ds_s108c2,ds_s108c2.t1,trsgi,unitless,ring width,False,Site108.Other2.2012,Site108,Wood,14.62566997577527,41.86412412150058,NA,98,97.0
+ts0368,ds_s109a,ds_s109a.t1,trsgi,unitless,ring width,False,Site109.Author.2001,Site109,Wood,7.800731778807119,-109.34046797164935,annual,264,263.0
+ts0369,ds_s109c0,ds_s109c0.t1,trsgi,unitless,ring width,False,Site109.Other0.2010,Site109,Wood,7.803635360433227,-109.34151736280138,NA,264,263.0
+ts0370,ds_s109c1,ds_s109c1.t1,trsgi,unitless,ring width,False,Site109.Other1.2011,Site109,GlacierIce,7.756485568928537,-109.3507374591584,NA,264,263.0
+ts0371,ds_s110a,ds_s110a.t1,trsgi,unitless,ring width,False,Site110.Author.2001,Site110,Wood,-44.67653299339733,-111.37634885635177,NA,401,400.0
+ts0372,ds_s110c0,ds_s110c0.t1,trsgi,unitless,ring width,False,Site110.Other0.2010,Site110,GlacierIce,-44.6752020312348,-111.37420674131876,NA,401,400.0
+ts0373,ds_s110c1,ds_s110c1.t1,trsgi,other,ring width,False,Site110.Other1.2011,Site110,Wood,-44.63458108279507,-111.34708105015018,NA,401,400.0
+ts0374,ds_s110c2,ds_s110c2.t1,trsgi,other,ring width,True,Site110.Other2.2012,Site110,Wood,-44.72621726446677,-111.39155417553265,NA,401,400.0
+ts0375,ds_s111a,ds_s111a.t1,trsgi,unitless,ring width,False,Site111.Author.2001,Site111,Wood,-18.543878554835274,157.11674359349092,Ann,222,221.0
+ts0376,ds_s111c0,ds_s111c0.t1,trsgi,unitless,ring width,False,Site111.Other0.2010,Site111,GlacierIce,-18.543930129330146,157.116641203694,NA,222,221.0
+ts0377,ds_s112a,ds_s112a.t1,temperature,degC,alkenone,False,Site112.Author.2001,Site112,MarineSediment,56.00339997637816,128.35976985429193,annual,328,13375.43
+ts0378,ds_s112c0,ds_s112c0.t1,temperature,degC,alkenone,True,Site112.Recollection0.2019,Site112,MarineSediment,56.01849881351508,128.3393996863936,NA,328,13375.43
+ts0379,ds_s113a,ds_s113a.t1,d18O,permil,d18O,True,Site113.Author.2001,Site113,Coral,61.60985404552929,-132.6666151410333,annual,53,52.0
+ts0380,ds_s113c0,ds_s113c0.t1,d18O,permil,NA,False,Site113.Other0.2010,Site113,Coral,61.62621168899925,-132.66316294043386,NA,53,52.0
+ts0381,ds_s113c1,ds_s113c1.t1,d18O,permil,NA,True,Site113.Other1.2011,Site113,Coral,61.67385334548279,-132.7024611031161,NA,53,52.0
+ts0382,ds_s113c2,ds_s113c2.t1,d18O,permil,d18O,False,Site113.Other2.2012,Site113,Coral,61.60735973670639,-132.70903731945762,NA,44,43.0
+ts0383,ds_s114a,ds_s114a.t1,trsgi,unitless,ring width,True,Site114.Author.2001,Site114,Wood,-11.687947648432889,-125.08665805560811,Ann,361,360.0
+ts0384,ds_s114c0,ds_s114c0.t1,trsgi,unitless,NA,True,Site114.Other0.2010,Site114,Wood,-11.719079254943702,-125.05062490212448,NA,361,360.0
+ts0385,ds_s114c1,ds_s114c1.t1,trsgi,unitless,ring width,True,Site114.Other1.2011,Site114,Wood,-11.709656554872545,-125.07659071120231,NA,361,360.0
+ts0386,ds_s115a,ds_s115a.t1,trsgi,unitless,ring width,True,Site115.Author.2001,Site115,Wood,57.15163499243988,5.367948873088409,NA,272,271.0
+ts0387,ds_s115c0,ds_s115c0.t1,trsgi,unitless,ring width,True,Site115.Other0.2010,Site115,Wood,57.15505718617328,5.206039033848654,NA,272,271.0
+ts0388,ds_s116a,ds_s116a.t1,temperature,degC,pollen,False,Site116.Author.2001,Site116,LakeSediment,56.55813778512919,-49.84141912644051,annual,289,11556.27
+ts0389,ds_s116c0,ds_s116c0.t1,temperature,degC,pollen,False,Site116.Other0.2010,Site116,LakeSediment,56.547483510572675,-49.85854593273951,summer,289,11556.27
+ts0390,ds_s116c1,ds_s116c1.t1,temperature,degC,NA,False,Site116.Other1.2011,Site116,LakeSediment,56.557141345185684,-49.89007969115084,NA,289,11556.27
+ts0391,ds_s116c2,ds_s116c2.t1,temperature,degC,pollen,True,Site116.Other2.2012,Site116,LakeSediment,56.56002031830499,-49.809584533325186,NA,289,11556.27
+ts0392,ds_s117a,ds_s117a.t1,trsgi,unitless,ring width,True,Site117.Author.2001,Site117,Wood,49.93610609817806,140.8102746698986,annual,381,380.0
+ts0393,ds_s117c0,ds_s117c0.t1,trsgi,unitless,ring width,True,Site117.Other0.2010,Site117,Wood,49.94725515095526,140.83122942904262,NA,381,380.0
+ts0394,ds_s118a,ds_s118a.t1,trsgi,unitless,ring width,False,Site118.Author.2001,Site118,Wood,6.345323082991385,129.59503186519595,NA,124,123.0
+ts0395,ds_s118c0,ds_s118c0.t1,trsgi,unitless,ring width,False,Site118.Other0.2010,Site118,Wood,6.342607327434572,129.59770670695778,NA,174,173.0
+ts0396,ds_s119a,ds_s119a.t1,temperature,degC,alkenone,False,Site119.Author.2001,Site119,MarineSediment,-57.22244630380615,90.2114440662233,NA,78,11563.74
+ts0397,ds_s119c0,ds_s119c0.t1,temperature,degC,alkenone,False,Site119.Other0.2010,Site119,GlacierIce,-57.17630879487891,90.22163445669666,NA,78,11563.74
+ts0398,ds_s119c1,ds_s119c1.t1,temperature,degC,alkenone,True,Site119.Other1.2011,Site119,MarineSediment,-57.20264288933344,90.18123888341147,NA,78,11563.74
+ts0399,ds_s119c2,ds_s119c2.t1,temperature,degC,alkenone,False,Site119.Other2.2012,Site119,MarineSediment,-57.167059591990764,90.1560146638915,NA,110,17984.129999999997

@@ -1,0 +1,22 @@
+TSid1,TSid2,keep1,keep2,decision_type,source
+ts0006,ts0004,True,True,AUTO,DoD2k MNE 2025-12-19
+ts0007,ts0004,True,True,AUTO,DoD2k MNE 2025-12-19
+ts0010,ts0012,True,False,MANUAL,PReSto review 2026-10-15
+ts0025,ts0026,True,False,MANUAL,PReSto review 2026-10-15
+ts0044,ts0043,True,True,AUTO,DoD2k MNE 2025-12-19
+ts0048,ts0050,True,True,MANUAL,PReSto review 2026-10-15
+ts0061,ts0062,True,True,MANUAL,PReSto review 2026-10-15
+ts0073,ts0070,False,True,AUTO,DoD2k MNE 2025-12-19
+ts0076,ts0074,True,True,AUTO,DoD2k MNE 2025-12-19
+ts0083,ts0081,False,True,AUTO,DoD2k MNE 2025-12-19
+ts0097,ts0095,False,True,AUTO,DoD2k MNE 2025-12-19
+ts0115,ts0113,False,True,AUTO,DoD2k MNE 2025-12-19
+ts0120,ts0119,True,True,AUTO,DoD2k MNE 2025-12-19
+ts0147,ts0148,True,False,MANUAL,PReSto review 2026-10-15
+ts0167,ts0169,True,False,MANUAL,PReSto review 2026-10-15
+ts0174,ts0171,True,True,AUTO,DoD2k MNE 2025-12-19
+ts0175,ts0176,True,True,MANUAL,PReSto review 2026-10-15
+ts0181,ts0182,True,True,MANUAL,PReSto review 2026-10-15
+ts0193,ts0194,True,True,MANUAL,PReSto review 2026-10-15
+ts0225,ts0226,True,True,MANUAL,PReSto review 2026-10-15
+ts0228,ts0227,True,True,AUTO,DoD2k MNE 2025-12-19
