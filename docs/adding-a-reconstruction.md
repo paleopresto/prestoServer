@@ -36,7 +36,7 @@ directory, per the
 ### 2. Start from the canonical template repo
 
 Create your method's repo from
-**[`DaveEdge1/presto-template`](https://github.com/DaveEdge1/presto-template)**
+**[`paleopresto/presto-template`](https://github.com/paleopresto/presto-template)**
 (GitHub → "Use this template") and follow its `ADAPTING.md`. It already ships
 everything the platform expects:
 
@@ -54,9 +54,9 @@ You mostly swap in your container/algorithm; the PReSto wiring is already there.
 > user's query ever lands. `presto-template` no longer includes it.
 
 Existing live examples to crib from:
-[`DaveEdge1/LMR2`](https://github.com/DaveEdge1/LMR2),
-[`DaveEdge1/presto-holocene_da`](https://github.com/DaveEdge1/presto-holocene_da),
-[`DaveEdge1/presto-BayGMST`](https://github.com/DaveEdge1/presto-BayGMST).
+[`paleopresto/presto-2k-DA`](https://github.com/paleopresto/presto-2k-DA),
+[`paleopresto/presto-12k-DA`](https://github.com/paleopresto/presto-12k-DA),
+[`paleopresto/presto-2k-BayGMST`](https://github.com/paleopresto/presto-2k-BayGMST).
 
 The server commits these files into a copy of your template before the workflow
 runs (which ones depends on the behavior flags below):

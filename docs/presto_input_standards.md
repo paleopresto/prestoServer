@@ -27,7 +27,7 @@ and publishes results (CSV/NetCDF + figures, optionally to GitHub Pages). The
 server itself does **not** execute the reconstruction — it only gathers inputs and
 dispatches. A method therefore consists of three things:
 
-1. a **template repo** (start from [`DaveEdge1/presto-template`](https://github.com/DaveEdge1/presto-template)),
+1. a **template repo** (start from [`paleopresto/presto-template`](https://github.com/paleopresto/presto-template)),
 2. a **parameter schema + registry entry** in `prestoServer`, and
 3. a **container** that reads the inputs below and writes the outputs below.
 
@@ -36,7 +36,7 @@ dispatches. A method therefore consists of three things:
 ## 1. Repository layout
 
 Create your method's repo with **"Use this template"** from
-[`DaveEdge1/presto-template`](https://github.com/DaveEdge1/presto-template) and
+[`paleopresto/presto-template`](https://github.com/paleopresto/presto-template) and
 follow its `ADAPTING.md`. The template already ships the PReSto wiring:
 
 | Path | Purpose |

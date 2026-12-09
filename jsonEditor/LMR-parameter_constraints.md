@@ -2,7 +2,7 @@
 
 This document describes how the user-facing parameters in
 `lmr_configs.yml` interact in `scripts/cfr_main_code.py` (the cfr-based
-LMR driver in [DaveEdge1/LMR2](https://github.com/DaveEdge1/LMR2)) and
+LMR driver in [paleopresto/presto-2k-DA](https://github.com/paleopresto/presto-2k-DA)) and
 which combinations should be constrained, warned, or surfaced as
 diagnostics in the configuration GUI (`forms-query/LMR.html`).
 

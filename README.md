@@ -19,7 +19,7 @@ Web platform for running paleoclimate reconstructions (LMR, Holocene DA, temp12k
                                       ▼
                     ┌──────────────────────────────────────────────┐
                     │  GitHub Actions in user's copy of            │
-                    │  DaveEdge1/<template> (LMR2, presto-…, …)    │
+                    │  paleopresto/<template> (presto-2k-DA, …)    │
                     │  → runs reconstruction container             │
                     │  → commits results + publishes Pages         │
                     └──────────────────────────────────────────────┘
