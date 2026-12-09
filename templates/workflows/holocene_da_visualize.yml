@@ -207,7 +207,7 @@ jobs:
   visualize:
     name: Generate Presto Visualization
     needs: [find-latest-run, download-artifact]
-    uses: DaveEdge1/presto-viz/.github/workflows/presto-viz-reusable.yml@main
+    uses: paleopresto/presto-viz/.github/workflows/presto-viz-reusable.yml@main
     with:
       reconstruction_id: HoloceneDA_Run_${{ needs.find-latest-run.outputs.run_number }}_Reviz_${{ github.run_number }}
       artifact_name: recon-data-for-viz-${{ github.run_number }}

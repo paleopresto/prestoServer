@@ -142,7 +142,7 @@ jobs:
           TIME_RES=$(python3 -c "import yaml; c=yaml.safe_load(open('config/user_config.yml')); print(c['time_resolution'])")
           echo "User time_resolution: $TIME_RES"
 
-          RELEASE_REPO="DaveEdge1/presto-holocene_da"
+          RELEASE_REPO="paleopresto/presto-12k-DA"
           RELEASE_TAG="model-data-v1"
 
           # Check if this resolution is pre-processed

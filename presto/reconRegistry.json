@@ -25,7 +25,7 @@
       "workingParams": ""
     },
     "editorTitle": null,
-    "template": { "owner": "DaveEdge1", "name": "lipd-downloads" },
+    "template": { "owner": "paleopresto", "name": "presto-LiPD-Download" },
     "pageConfig": {
       "defaultMode": "query",
       "archivedCompilation": { "name": "", "version": "" },
@@ -77,7 +77,7 @@
       "workingParams": "/root/presto/prestoForm/holocene_da/config_default.yml"
     },
     "editorTitle": "Holocene Data Assimilation",
-    "template": { "owner": "DaveEdge1", "name": "presto-holocene_da" },
+    "template": { "owner": "paleopresto", "name": "presto-12k-DA" },
     "pageConfig": {
       "defaultMode": "archive",
       "archivedCompilation": { "name": "Temp12k", "version": "1_0_2" },
@@ -131,7 +131,7 @@
       "workingParams": ""
     },
     "editorTitle": "Last Millennium Reanalysis",
-    "template": { "owner": "DaveEdge1", "name": "LMR2" },
+    "template": { "owner": "paleopresto", "name": "presto-2k-DA" },
     "pageConfig": {
       "defaultMode": "archive",
       "archivedCompilation": { "name": "Pages2kTemperature", "version": "2_2_0" },
@@ -177,13 +177,13 @@
       "title": "Bayesian GMST (BayGMST) reconstruction",
       "paramsCon": "/app/config/user_config.yml",
       "resultsDir": "/recons",
-      "github": "https://github.com/DaveEdge1/presto-BayGMST",
+      "github": "https://github.com/paleopresto/presto-2k-BayGMST",
       "conTag": "davidedge/lipd_webapps:baygmst",
       "translate": false,
       "workingParams": ""
     },
     "editorTitle": "Bayesian GMST Reconstruction",
-    "template": { "owner": "DaveEdge1", "name": "presto-BayGMST" },
+    "template": { "owner": "paleopresto", "name": "presto-2k-BayGMST" },
     "pageConfig": {
       "defaultMode": "archive",
       "archivedCompilation": { "name": "Pages2kTemperature", "version": "2_2_0" },
@@ -229,13 +229,13 @@
       "title": "Temperature 12k multi-method composite (SCC, DCC, GAM, CPS, PaiCo)",
       "paramsCon": "/app/config/user_config.yml",
       "resultsDir": "/results",
-      "github": "https://github.com/DaveEdge1/presto-Temp12k_Composites",
+      "github": "https://github.com/paleopresto/presto-12k-MultiMethod",
       "conTag": "davidedge/lipd_webapps:temp12k",
       "translate": false,
       "workingParams": ""
     },
     "editorTitle": "Temperature 12k Composites Parameters",
-    "template": { "owner": "DaveEdge1", "name": "presto-Temp12k_Composites" },
+    "template": { "owner": "paleopresto", "name": "presto-12k-MultiMethod" },
     "pageConfig": {
       "defaultMode": "archive",
       "archivedCompilation": { "name": "Temp12k", "version": "1_0_2" },

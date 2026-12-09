@@ -13,8 +13,8 @@ If --data-dir is not provided, downloads holocene_da_data.zip from Zenodo.
 
 Output files are named: {model}_regrid.21999-0BP.tas.timeres_{res}.nc
 Upload them as GitHub Release assets:
-  gh release create model-data-v1 --repo DaveEdge1/presto-holocene_da --title "Pre-processed model data"
-  gh release upload model-data-v1 --repo DaveEdge1/presto-holocene_da processed/*.nc
+  gh release create model-data-v1 --repo paleopresto/presto-12k-DA --title "Pre-processed model data"
+  gh release upload model-data-v1 --repo paleopresto/presto-12k-DA processed/*.nc
 """
 
 import argparse
@@ -150,8 +150,8 @@ def main():
             print(f"  {f} ({size_mb:.1f} MB)")
 
     print("\nTo upload as GitHub Release assets:")
-    print(f"  gh release create model-data-v1 --repo DaveEdge1/presto-holocene_da --title 'Pre-processed model data v1'")
-    print(f"  gh release upload model-data-v1 --repo DaveEdge1/presto-holocene_da {output_dir}/*.nc")
+    print(f"  gh release create model-data-v1 --repo paleopresto/presto-12k-DA --title 'Pre-processed model data v1'")
+    print(f"  gh release upload model-data-v1 --repo paleopresto/presto-12k-DA {output_dir}/*.nc")
 
 
 if __name__ == '__main__':

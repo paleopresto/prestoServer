@@ -9,8 +9,9 @@
 #
 # Image list sources:
 #   - presto/reconRegistry.json (conTag per recon method)
-#   - live workflows in DaveEdge1/{LMR2, presto-holocene_da, lipd-downloads,
-#     presto-BayGMST, presto-Temp12k_Composites}
+#   - live workflows in the template repos (paleopresto/presto-2k-DA,
+#     presto-2k-BayGMST, presto-12k-DA, presto-12k-MultiMethod,
+#     presto-LiPD-Download; DaveEdge1/presto-graphem) and the published run repos
 #   - Dockerfile.orchestrator / Dockerfile.orchestrator-base
 #   - docker-compose.prod.yml / docker-compose.do.yml
 # If you add a recon method or push a new pinned tag, add it here.
