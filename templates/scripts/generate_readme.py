@@ -20,7 +20,7 @@ from pathlib import Path
 import yaml
 
 
-TEMPLATE_REPO = "https://github.com/DaveEdge1/presto-holocene_da"
+TEMPLATE_REPO = "https://github.com/paleopresto/presto-12k-DA"
 PRESTO_URL = "https://paleopresto.com"
 
 MODE_DESCRIPTIONS = {

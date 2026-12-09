@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Reorganizes DaveEdge1/LMR2 template repo in a single atomic commit.
+Reorganizes paleopresto/presto-2k-DA template repo in a single atomic commit.
 Uses base_tree with sha:null for deletions.
 
 NOTE: GitHub API blocks writing new blobs to .github/workflows/ without the
@@ -8,7 +8,7 @@ NOTE: GitHub API blocks writing new blobs to .github/workflows/ without the
 web editor after this script runs.
 
 Usage: python scripts/cleanup_lmr2_template.py
-Requires: gh CLI authenticated with push access to DaveEdge1/LMR2
+Requires: gh CLI authenticated with push access to paleopresto/presto-2k-DA
 """
 
 import json
@@ -17,7 +17,7 @@ import sys
 import base64
 import os
 
-REPO = "DaveEdge1/LMR2"
+REPO = "paleopresto/presto-2k-DA"
 BRANCH = "main"
 TMPFILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '_gh_input.json')
 
@@ -161,7 +161,7 @@ Two-job pipeline triggered by a push to `query_params.json` or manual dispatch:
 
 ### `visualize.yml` \u2014 Visualization
 
-Triggered automatically after a successful `cfr-custom.yml` run (or manually). Calls the [presto-viz](https://github.com/DaveEdge1/presto-viz) reusable workflow to generate an interactive visualization and deploys it to GitHub Pages.
+Triggered automatically after a successful `cfr-custom.yml` run (or manually). Calls the [presto-viz](https://github.com/paleopresto/presto-viz) reusable workflow to generate an interactive visualization and deploys it to GitHub Pages.
 
 ## How to Use
 

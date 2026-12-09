@@ -2,7 +2,7 @@
 # Temperature 12k Composites parameter editor schema.
 # Sections become form groups; each key renders an input. Field ids are
 # <section>_<key> and map to the nested config via lookup.json.
-# https://github.com/DaveEdge1/presto-temp12k
+# https://github.com/paleopresto/presto-12k-MultiMethod
 #==============================================
 
 methods:

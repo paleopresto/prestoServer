@@ -11,7 +11,7 @@ Usage:
   python preprocess_models_standalone.py --data-dir "C:/Users/dce25/Downloads/holocene_da_data/holocene_da_data" --output-dir ./processed
 
 Then upload to GitHub Release:
-  gh release upload model-data-v1 --repo DaveEdge1/presto-holocene_da processed/*.nc
+  gh release upload model-data-v1 --repo paleopresto/presto-12k-DA processed/*.nc
 """
 
 import argparse
@@ -282,7 +282,7 @@ def main():
             total_mb += size_mb
             print(f"  {f} ({size_mb:.1f} MB)")
     print(f"  Total: {total_mb:.1f} MB")
-    print(f"\nUpload: gh release upload model-data-v1 --repo DaveEdge1/presto-holocene_da {output_dir}/*.nc")
+    print(f"\nUpload: gh release upload model-data-v1 --repo paleopresto/presto-12k-DA {output_dir}/*.nc")
 
 
 if __name__ == '__main__':

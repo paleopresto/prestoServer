@@ -58,9 +58,9 @@ suppressPackageStartupMessages({
   # hard-to-diagnose failures in a row when the branch advanced. The runtime
   # cost is ~30-60s per run, which is acceptable for a manually-invoked
   # refresh script.
-  cat("Installing patched lipdverseR from DaveEdge1/lipdverseR-union@prod-update-combined...\n")
+  cat("Installing patched lipdverseR from paleopresto/lipdverseR-union@prod-update-combined...\n")
   remotes::install_github(
-    "DaveEdge1/lipdverseR-union",
+    "paleopresto/lipdverseR-union",
     ref = "prod-update-combined",
     upgrade = "never",
     force = TRUE

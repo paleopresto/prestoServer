@@ -16,14 +16,14 @@ just fill in Summary.
 
 - **Handle** (canonical id, matches `prestoForm/<handle>/`):
 - **Template repo URL** (your repo started from
-  [`DaveEdge1/presto-template`](https://github.com/DaveEdge1/presto-template)):
+  [`paleopresto/presto-template`](https://github.com/paleopresto/presto-template)):
 - **Data-only PR?** (yes if `configStrategy: passthrough`, `dedupStrategy: neutral`,
   `runtimeKeyStrategy: none` — i.e. no code edits): yes / no
 
 ### Checklist
 
 - [ ] Started from the canonical template
-      [`DaveEdge1/presto-template`](https://github.com/DaveEdge1/presto-template)
+      [`paleopresto/presto-template`](https://github.com/paleopresto/presto-template)
       and followed its `ADAPTING.md` (it already ships the push-triggered
       `reconstruct.yml`, `config/user_config.yml`, and the LiPD→input scripts).
       Your container reads the

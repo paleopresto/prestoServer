@@ -8,14 +8,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/DaveEdge1/jsonEditor.git"
+    "url": "git+https://github.com/paleopresto/prestoServer.git"
   },
   "author": "Dave Edge",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/DaveEdge1/jsonEditor/issues"
+    "url": "https://github.com/paleopresto/prestoServer/issues"
   },
-  "homepage": "https://github.com/DaveEdge1/jsonEditor#readme",
+  "homepage": "https://github.com/paleopresto/prestoServer#readme",
   "dependencies": {
     "express": "^4.18.2",
     "forever": "^4.0.3",

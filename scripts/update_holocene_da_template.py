@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Adds CITATION.cff and rewrites README.md for DaveEdge1/presto-holocene_da.
+Adds CITATION.cff and rewrites README.md for paleopresto/presto-12k-DA.
 
 Usage: python scripts/update_holocene_da_template.py
-Requires: gh CLI authenticated with push access to DaveEdge1/presto-holocene_da
+Requires: gh CLI authenticated with push access to paleopresto/presto-12k-DA
 """
 
 import json
@@ -11,7 +11,7 @@ import subprocess
 import sys
 import os
 
-REPO = "DaveEdge1/presto-holocene_da"
+REPO = "paleopresto/presto-12k-DA"
 BRANCH = "main"
 TMPFILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '_gh_input.json')
 
@@ -142,7 +142,7 @@ Two-job pipeline triggered by a push to `query_params.json` or manual dispatch:
 
 ### `visualize.yml` \u2014 Visualization
 
-Triggered automatically after a successful `holocene_da.yml` run (or manually). Calls the [presto-viz](https://github.com/DaveEdge1/presto-viz) reusable workflow to generate an interactive visualization and deploys it to GitHub Pages.
+Triggered automatically after a successful `holocene_da.yml` run (or manually). Calls the [presto-viz](https://github.com/paleopresto/presto-viz) reusable workflow to generate an interactive visualization and deploys it to GitHub Pages.
 
 ## How to Use
 
