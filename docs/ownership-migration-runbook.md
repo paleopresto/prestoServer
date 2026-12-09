@@ -129,7 +129,9 @@ prestoServer branch `migrate-templates-to-paleopresto`:
       `@add-temp12k`. Then re-run the visualize workflow of one published run
       repo, e.g. `presto-LMR-run-presto2k-test-2026-11`.
 - [ ] Repoint the repro fork's `visualize.yml` to
-      `paleopresto/presto-viz/...@c8e26f1a86e28192d4b6218273947d21dd209c53`.
+      `paleopresto/presto-viz/...@<new head of temp12k-2026-10-08b>`. Not
+      `c8e26f1`: that commit still checks out `DaveEdge1/presto-viz` at
+      `548e3f3`, which the stub doesn't have.
 - [ ] Fix presto-viz's own docs: README `uses:` examples and links,
       GITHUB_PAGES_SETUP.md, and the `dataset_source_url` values in
       `1_format_data_daholocene_graphem.py`.
