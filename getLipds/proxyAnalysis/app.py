@@ -31,11 +31,13 @@ import os
 import pickle
 import re
 import sys
+import threading
 import time
 import traceback
 import zipfile
 from collections import defaultdict, deque
 from typing import Any, Dict, List, Optional, Set, Tuple
+from urllib.parse import quote
 
 import numpy as np
 import pandas as pd
@@ -1257,8 +1259,31 @@ async def analyze(req: AnalyzeRequest, background_tasks: BackgroundTasks) -> Dic
 # =============================================================================
 # Streaming analysis endpoint (SSE)
 # =============================================================================
+def _json_safe(obj: Any) -> Any:
+    """NaN/±Inf → None, recursively. json.dumps writes them as bare NaN /
+    Infinity, which JSON.parse rejects, so the browser drops the whole event
+    (e.g. dedup's "complete" result with "rule": NaN for kept records)."""
+    if isinstance(obj, dict):
+        return {k: _json_safe(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_json_safe(v) for v in obj]
+    if isinstance(obj, (float, np.floating)):
+        return float(obj) if math.isfinite(obj) else None
+    return obj
+
+
 def _sse_event(data: dict) -> str:
-    return f"data: {json.dumps(data)}\n\n"
+    return f"data: {json.dumps(_json_safe(data), default=_json_default)}\n\n"
+
+
+def _json_default(obj: Any) -> Any:
+    if isinstance(obj, np.integer):
+        return int(obj)
+    if isinstance(obj, np.bool_):
+        return bool(obj)
+    if isinstance(obj, np.ndarray):
+        return _json_safe(obj.tolist())
+    raise TypeError(f"Object of type {type(obj).__name__} is not JSON serializable")
 
 
 @app.post("/analyze-stream")
@@ -1631,7 +1656,42 @@ def _resolve_lipd_url(dsid: str, dsver: str) -> Optional[str]:
     except Exception as exc:
         logger.warning("LiPD URL resolution failed for %s: %s", dsid, exc)
 
-    return None
+    export_url = _export_lpd_url(dsid)
+    if export_url:
+        logger.info("LiPD URL resolved %s: %s → database export", dsid, ver_underscored)
+    return export_url
+
+
+# Since lipdverse's 2026-11 database export, versions newer than the ones in
+# lipdverseQuery.csv are published only as export/lpd/<dataSetName>.lpd, and
+# their legacy data/<id>/<ver>/ folders (and the bare data/<id>/ redirect page)
+# no longer exist. export/lpd/sizes.json maps each file name to its datasetId.
+_LIPDVERSE_EXPORT_LPD = "https://lipdverse.org/export/lpd"
+_export_names: Dict[str, str] = {}
+_export_names_loaded_at: float = 0.0
+_export_names_lock = threading.Lock()
+_EXPORT_NAMES_TTL = 3600
+
+
+def _export_lpd_url(dsid: str) -> Optional[str]:
+    global _export_names, _export_names_loaded_at
+    with _export_names_lock:
+        if time.time() - _export_names_loaded_at > _EXPORT_NAMES_TTL:
+            try:
+                resp = requests.get(f"{_LIPDVERSE_EXPORT_LPD}/sizes.json", timeout=30)
+                resp.raise_for_status()
+                _export_names = {v.get("datasetId"): name
+                                 for name, v in resp.json().items()
+                                 if isinstance(v, dict) and v.get("datasetId")}
+                logger.info("lipdverse export index: %d datasets", len(_export_names))
+            except Exception as exc:
+                logger.warning("lipdverse export index unavailable: %s", exc)
+            # On failure, keep any earlier map and retry after the TTL.
+            _export_names_loaded_at = time.time()
+        name = _export_names.get(dsid)
+    if not name:
+        return None
+    return f"{_LIPDVERSE_EXPORT_LPD}/{quote(name, safe='')}.lpd"
 
 
 # =============================================================================

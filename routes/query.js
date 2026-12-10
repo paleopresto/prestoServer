@@ -64,7 +64,9 @@ router.get('/paleoPlots/:datasetId', async (req, res) => {
     if (match) {
       res.redirect(`https://lipdverse.org/data/${dsId}/${match[1]}/paleoPlots.html`);
     } else {
-      res.status(404).send('Plot not found');
+      // Datasets updated in lipdverse's 2026-11 database export have no legacy
+      // redirect page or paleoPlots.html; the new site's dataset page plots them.
+      res.redirect(`https://lipdverse.org/data/${encodeURIComponent(dsId)}/`);
     }
   } catch (err) {
     console.error('paleoPlots redirect error:', err);
