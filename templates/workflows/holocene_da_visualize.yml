@@ -271,7 +271,7 @@ jobs:
           <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>Holocene DA Reconstruction - PReSto Custom</title>
+            <title>Holocene DA Reconstruction - Presto Custom</title>
             <style>
               :root {
                 --bg: #f7f8fa;
@@ -357,7 +357,7 @@ jobs:
           </head>
           <body>
             <header>
-              <h1>Holocene DA Reconstruction - PReSto Custom</h1>
+              <h1>Holocene DA Reconstruction - Presto Custom</h1>
             </header>
             <main>
               <div class="tiles">
@@ -366,7 +366,7 @@ jobs:
               </div>
             </main>
             <footer>
-              <img src="docs/assets/logo.png" alt="PReSto logo">
+              <img src="docs/assets/logo.png" alt="Presto logo">
             </footer>
           </body>
           </html>
@@ -388,5 +388,5 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-      # Homepage URL is set by the PReSto webhook handler using the user's
+      # Homepage URL is set by the Presto webhook handler using the user's
       # OAuth token (GITHUB_TOKEN lacks admin permission to update repo settings).

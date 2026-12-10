@@ -202,7 +202,7 @@ RULE_TEXT = {
     "subset": "The shorter record lies within the other.",
     "complementary": "They overlap over less than half of the shorter record, so both are kept.",
     "group": "Three or more copies whose pairwise decisions conflict; the group was resolved together "
-             "(a PReSto review first, then the preferred copy).",
+             "(a Presto review first, then the preferred copy).",
     "partial": "A duplicate by the test, but no rule decides which copy to keep; the one with more data is "
                "suggested. Please review.",
     "version": "Versions of one record (same publication nearby, or r above the duplicate threshold); "

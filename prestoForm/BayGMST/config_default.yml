@@ -1,4 +1,4 @@
-# BayGMST user configuration (PReSto defaults).
+# BayGMST user configuration (Presto defaults).
 # The server merges the user's form selections over these defaults and commits
 # the result to config/user_config.yml in the reconstruction repo, where the
 # reconstruct job mounts it at /app/config/user_config.yml.

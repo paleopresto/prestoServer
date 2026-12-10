@@ -1,6 +1,6 @@
 # Adding a reconstruction method
 
-PReSto is designed so that a new reconstruction method can be added — in the
+Presto is designed so that a new reconstruction method can be added — in the
 common case — **without writing any server code**. Everything the platform needs
 to know about a method lives in one file:
 
@@ -31,7 +31,7 @@ registry and regenerate.
 
 It must read a params file (yaml or json) and write results to a known
 directory, per the
-[PReSto input standard](./presto_input_standards.md).
+[Presto input standard](./presto_input_standards.md).
 
 ### 2. Start from the canonical template repo
 
@@ -45,10 +45,10 @@ everything the platform expects:
 - `config/user_config.yml`, `scripts/lipd_to_input.py`, `scripts/reconstruct.py`,
   a `Dockerfile` + `environment.yml`, and a `results/` layout.
 
-You mostly swap in your container/algorithm; the PReSto wiring is already there.
+You mostly swap in your container/algorithm; the Presto wiring is already there.
 
 > **Do not commit a `query_params.json` to your template repo.** The workflow is
-> push-triggered on that path, and the PReSto server commits the real one on
+> push-triggered on that path, and the Presto server commits the real one on
 > submission. If the template ships a placeholder, creating a repo from the
 > template triggers an extra reconstruction with those default params before the
 > user's query ever lands. `presto-template` no longer includes it.
@@ -68,7 +68,7 @@ runs (which ones depends on the behavior flags below):
 | File | Required? | Purpose |
 |------|-----------|---------|
 | `formIntro.txt` | yes | Intro text shown above the parameter form |
-| `configs.yml` | yes | The standardized PReSto config users edit |
+| `configs.yml` | yes | The standardized Presto config users edit |
 | `config_default.yml` | only if non-standard | Native defaults used for type coercion |
 | `lookup.json` | only if non-standard | Maps standardized form keys → your config keys |
 | `translate.js` | only if non-standard | Bespoke standard→native translation |

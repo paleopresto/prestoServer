@@ -7,7 +7,7 @@ const lookup = function() {
 	return JSON.parse(s)
 }
 
-// Load the user-edited PReSto-formatted config file
+// Load the user-edited Presto-formatted config file
 const configs = yaml.load(fs.readFileSync('/root/presto/userRecons/' + uniqueID  + '/lmr_configs_reformatted.yml','utf8'));
 
 // Load the original LMR config file as template
