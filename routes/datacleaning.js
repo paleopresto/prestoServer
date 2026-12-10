@@ -251,7 +251,7 @@ router.post('/exact-duplicates-stream', async (req, res) => {
 // POST /dedup-stream - SSE proxy for the paper's deduplication (proxy-analysis
 // dedup.py, a port of presto-recipes dedup.R) over the records kept in Step 1.
 router.post('/dedup-stream', async (req, res) => {
-  const { tsids, recon, options, window } = req.body || {};
+  const { tsids, recon, options, window, recipe } = req.body || {};
   if (!Array.isArray(tsids) || tsids.length === 0) {
     return res.status(400).json({ error: 'tsids array is required' });
   }
@@ -266,7 +266,8 @@ router.post('/dedup-stream', async (req, res) => {
     const response = await axios.post(
       `${PROXY_ANALYSIS_URL}/dedup-stream`,
       { tsids, recon, options: (options && typeof options === 'object') ? options : null,
-        window: Array.isArray(window) ? window : null },
+        window: Array.isArray(window) ? window : null,
+        recipe: typeof recipe === 'string' ? recipe : null },
       { responseType: 'stream', timeout: 900000 } // cold LiPD fetches for large selections
     );
 
@@ -332,7 +333,7 @@ router.post('/save-progress', async (req, res) => {
     uniqueID, recon, urlParams,
     excludedTSIDs, excludedVariableNames, filterState,
     groupNotes, datasetNotes, savedDatasets, savedGroups,
-    detectionThresholds, dedupRemoved,
+    detectionThresholds, dedupRemoved, dedupRecipe,
   } = req.body;
 
   if (!uniqueID || !recon) {
@@ -359,6 +360,8 @@ router.post('/save-progress', async (req, res) => {
     // TSIDs the dedup rules removed (as opposed to the user), so a resumed
     // session can re-run dedup on the Step 1 selection.
     dedupRemoved:          Array.isArray(dedupRemoved) ? dedupRemoved : [],
+    // presto-recipes pool config the user chose for dedup; null = the default.
+    dedupRecipe:           typeof dedupRecipe === 'string' ? dedupRecipe : null,
     savedAt:               new Date().toISOString(),
   };
 

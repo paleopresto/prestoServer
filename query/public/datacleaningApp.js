@@ -1139,6 +1139,53 @@ function _dedupInputTsids() {
     .map(r => r.tsid);
 }
 
+// Recipes: the presto-recipes pool configs the dedup can use (cre_dedup.RECIPES).
+// Each one's curator decisions and unit preferences apply. A LiPD download
+// starts from the recipe matching the selected compilation; a reconstruction
+// method starts from its own.
+const DEDUP_RECIPES = {
+  cfr_annual: 'cfr_annual: annual Common Era records',
+  pages2k2017: 'pages2k2017: PAGES 2k (2017) criteria',
+  temp12k: 'temp12k: Temperature 12k criteria',
+};
+const DEDUP_RECIPES_COMMIT = '3b84ee77ebfda1298adc35f5f5fc7d9629693f21';
+
+function defaultDedupRecipe() {
+  const method = (RECON === 'holocene_da' || RECON === 'temp12k') ? 'temp12k' : 'cfr_annual';
+  if (RECON !== 'lipdDownload') return method;
+  const comps = (urlParams.get('paleoData_mostRecentCompilations') || '')
+    .split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+  const matched = new Set(comps.map(c => c.startsWith('temp12k') ? 'temp12k'
+    : c.startsWith('pages2k') ? 'pages2k2017' : null).filter(Boolean));
+  return matched.size === 1 ? [...matched][0] : method;
+}
+
+let dedupRecipe = defaultDedupRecipe();
+
+function renderDedupRecipe() {
+  const sel = document.getElementById('dedup-recipe');
+  if (!sel) return;
+  if (!sel.options.length) {
+    for (const [k, label] of Object.entries(DEDUP_RECIPES)) sel.add(new Option(label, k));
+  }
+  sel.value = dedupRecipe;
+  const link = document.getElementById('dedup-recipe-link');
+  if (link) link.href = `https://github.com/paleopresto/presto-recipes/blob/${DEDUP_RECIPES_COMMIT}/pools/config/${encodeURIComponent(dedupRecipe)}.yml`;
+  const note = document.getElementById('dedup-recipe-note');
+  if (note) note.textContent = dedupRecipe === defaultDedupRecipe() ? ''
+    : `(default for this selection: ${defaultDedupRecipe()})`;
+}
+
+function onDedupRecipeChange(value) {
+  if (!Object.hasOwn(DEDUP_RECIPES, value) || value === dedupRecipe) return;
+  dedupRecipe = value;
+  renderDedupRecipe();
+  scheduleAutoSave();
+  // Re-run only once the user has reached the dedup step.
+  const section = document.getElementById('section-automated-review');
+  if (section && section.style.display !== 'none') ensureDedup();
+}
+
 function setDedupStatus(html) {
   const el = document.getElementById('dedup-summary');
   if (el) el.innerHTML = html;
@@ -1146,7 +1193,7 @@ function setDedupStatus(html) {
 
 async function ensureDedup(force = false) {
   const tsids = _dedupInputTsids();
-  const key = JSON.stringify([[...tsids].sort(), detectionThresholds]);
+  const key = JSON.stringify([[...tsids].sort(), detectionThresholds, dedupRecipe]);
   if (!force && dedupResult && key === dedupInputKey) {
     renderDuplicates();
     renderDedupSummary();
@@ -1189,7 +1236,7 @@ async function runDedupStream(tsids) {
   const resp = await fetch('/datacleaning/dedup-stream', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ tsids, recon: RECON, options: detectionThresholds }),
+    body: JSON.stringify({ tsids, recon: RECON, options: detectionThresholds, recipe: dedupRecipe }),
   });
   if (!resp.ok || !resp.body) {
     const err = await resp.json().catch(() => ({ error: resp.statusText }));
@@ -2764,6 +2811,7 @@ function _autoSavePayload() {
     savedGroups:   [...savedGroups],
     detectionThresholds: { ...detectionThresholds },
     dedupRemoved:  [...dedupRemoved],
+    dedupRecipe,
   };
 }
 
@@ -2842,6 +2890,7 @@ async function saveProgress() {
         excludedVariableNames: [...excludedVariableNames],
         filterState:   serializeFilterState(),
         detectionThresholds: { ...detectionThresholds },
+        dedupRecipe,
         groupNotes,
         datasetNotes,
         savedDatasets: [...savedDatasets],
@@ -2987,6 +3036,10 @@ async function loadAndRestoreProgress() {
         if (Number.isFinite(v) && v >= lo && v <= hi) detectionThresholds[k] = v;
       }
       renderDetectionThresholds();
+    }
+    if (typeof progress.dedupRecipe === 'string' && Object.hasOwn(DEDUP_RECIPES, progress.dedupRecipe)) {
+      dedupRecipe = progress.dedupRecipe;
+      renderDedupRecipe();
     }
     if (Array.isArray(progress.dedupRemoved)) {
       dedupRemoved = new Set(progress.dedupRemoved);
@@ -5254,6 +5307,7 @@ function renderAutoFilters() {
   renderVariablesByArchive();
   renderCompilationBetaToggle();
   renderDetectionThresholds();
+  renderDedupRecipe();
   renderAutoFilterSummary();
 }
 

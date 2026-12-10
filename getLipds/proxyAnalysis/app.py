@@ -1408,6 +1408,9 @@ class DedupRequest(BaseModel):
     options: Optional[Dict[str, Any]] = None
     # [min_year, max_year] CE for n_win/span_win; the whole record if absent.
     window: Optional[List[float]] = None
+    # presto-recipes pool config to deduplicate with (cre_dedup.RECIPES);
+    # the method's default if absent or unknown.
+    recipe: Optional[str] = None
 
 
 _DEDUP_OPTION_KEYS = {"max_km", "min_overlap", "r", "r_alone", "rmse", "version_r", "version_km",
@@ -1438,7 +1441,7 @@ async def dedup_stream(req: DedupRequest):
                 versions[rec["datasetId"]] = str(row.get("datasetVersion", "1.0.0"))
         not_found = [t for t in req.tsids if t not in seen]
 
-        profile = cre_dedup.profile_for(req.recon)
+        profile = cre_dedup.profile_for(req.recon, req.recipe)
         opt = cre_dedup.full_options(profile, overrides)
         pool = cre_dedup.pool_from_records(records)
         need = cre_dedup.needed_tsids(pool, opt)

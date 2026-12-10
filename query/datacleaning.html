@@ -1494,6 +1494,12 @@
     <div class="panel-section" id="section-automated-review" data-step="2" style="display:none">
       <div class="auto-review-card">
         <h3 style="margin:0 0 6px;font-size:1rem;">Deduplication</h3>
+        <div id="dedup-recipe-row" class="auto-review-desc" style="margin:0 0 8px;">
+          <label for="dedup-recipe" style="font-weight:600;">Recipe:</label>
+          <select id="dedup-recipe" onchange="onDedupRecipeChange(this.value)"></select>
+          <a id="dedup-recipe-link" href="#" target="_blank" rel="noopener">view the recipe</a>
+          <span class="muted" id="dedup-recipe-note"></span>
+        </div>
         <div id="dedup-summary" class="auto-review-desc">Runs when you reach this step.</div>
         <span id="exact-dup-status"></span>
       </div>
@@ -1772,6 +1778,6 @@
 
 </div>
 
-<script src="/query/datacleaningApp.js?v=20261210b"></script>
+<script src="/query/datacleaningApp.js?v=20261210c"></script>
 </body>
 </html>

@@ -31,10 +31,16 @@ import dedup
 # compilation, so copies are chosen on the data they hold (prefer = "data"),
 # as cfr_annual does. pool names the presto-recipes pool whose curator
 # admissions (baselines/curator_admissions.csv) count as curated records.
-PROFILES = {
-    "annual": dict(opt=dict(prefer="data"), prefer_units=[], prefer_annual=False, pool="cfr_annual"),
-    "holocene": dict(opt=dict(prefer="data"), prefer_units=["degC"], prefer_annual=True, pool="temp12k"),
+#
+# A recipe is one presto-recipes pool config (pools/config/<name>.yml); the
+# user can pick one on the data-cleaning page, e.g. the one that matches the
+# compilation they selected.
+RECIPES = {
+    "cfr_annual": dict(opt=dict(prefer="data"), prefer_units=[], prefer_annual=False, pool="cfr_annual"),
+    "pages2k2017": dict(opt=dict(prefer="data"), prefer_units=[], prefer_annual=False, pool="pages2k2017"),
+    "temp12k": dict(opt=dict(prefer="data"), prefer_units=["degC"], prefer_annual=True, pool="temp12k"),
 }
+PROFILES = {"annual": RECIPES["cfr_annual"], "holocene": RECIPES["temp12k"]}
 # Keys are presto/reconRegistry.json handles; anything else is "annual".
 RECON_PROFILE = {"LMR": "annual", "BayGMST": "annual", "graph_em": "annual", "lipdDownload": "annual",
                  "holocene_da": "holocene", "temp12k": "holocene"}
@@ -42,7 +48,10 @@ RECON_PROFILE = {"LMR": "annual", "BayGMST": "annual", "graph_em": "annual", "li
 _TIME_PREF = {"year": 1, "age": 2, "age14c": 3}
 
 
-def profile_for(recon):
+def profile_for(recon, recipe=None):
+    """The chosen recipe if it is known, else the method's default."""
+    if recipe in RECIPES:
+        return RECIPES[recipe]
     return PROFILES[RECON_PROFILE.get(recon, "annual")]
 
 
