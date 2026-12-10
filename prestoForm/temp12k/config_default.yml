@@ -1,4 +1,4 @@
-# Temperature 12k Composites (PReSto defaults).
+# Temperature 12k Composites (Presto defaults).
 # The server merges the user's form selections over these defaults (configStrategy
 # "nested") and commits the result to config/user_config.yml in the reconstruction
 # repo, where the container mounts it at /app/config/user_config.yml.

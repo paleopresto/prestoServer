@@ -1,6 +1,6 @@
 """Duplicate detection and resolution: a port of presto-recipes pools/R/dedup.R.
 
-The PReSto paper (Sect. 2.1.3, Fig. 2) describes one deduplication for both
+The Presto paper (Sect. 2.1.3, Fig. 2) describes one deduplication for both
 the published compilations and custom selections. The compilations are built
 by presto-recipes in R; this module is the same algorithm in Python for the
 CRE's data-cleaning step. It is kept in step with dedup.R by the parity tests
@@ -43,7 +43,7 @@ DEFAULTS = {
     "update_pattern": "recollect|re-collect|update",
     "prefer": "compilation", "version_r": 0.8, "version_km": 50, "same_tol": 0.02,
     # Compilations whose membership the dedup does not read: test tags, and
-    # PReSto's own, which these pools compute (a published PReSto compilation
+    # Presto's own, which these pools compute (a published Presto compilation
     # would otherwise make its members look curator-separated).
     "ignore_compilations": "test|^PReSto", "cross_same_frac": 0.8,
 }
@@ -555,7 +555,7 @@ def dedup_pool(pool, points, compilations, publications, interpretations, prior=
     n_win = dict(zip(pool["TSid"], pool["n_win"]))
     upd = re.compile(opt["update_pattern"], re.I)
 
-    # A PReSto curator's decision (dedup_decisions.csv) on a candidate pair
+    # A Presto curator's decision (dedup_decisions.csv) on a candidate pair
     # applies even when the pair falls short of every duplicate tier. Other
     # logs (DoD2k) still apply only to pairs that reach a tier.
     prior_rows = [] if prior is None else list(prior.itertuples(index=False))
@@ -641,7 +641,7 @@ def _unique(xs):
 #     them, winners before losers (ties by preference), so every pairwise
 #     decision stands.
 #   - Where they conflict (three copies of one record, each losing one
-#     pairwise decision), no order honours them all. A PReSto review decides
+#     pairwise decision), no order honours them all. A Presto review decides
 #     first (its winners lead, its losers trail), then the pool's preference;
 #     DoD2k decisions inside the cycle are set aside. The group's pairs are
 #     marked rule "group", with the pairwise rule kept in pair_rule.

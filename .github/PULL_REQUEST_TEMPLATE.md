@@ -1,5 +1,5 @@
 <!--
-Thanks for contributing a reconstruction method to PReSto!
+Thanks for contributing a reconstruction method to Presto!
 
 If this PR registers a NEW reconstruction method, work through the checklist
 below. Full instructions: docs/adding-a-reconstruction.md
@@ -27,7 +27,7 @@ just fill in Summary.
       and followed its `ADAPTING.md` (it already ships the push-triggered
       `reconstruct.yml`, `config/user_config.yml`, and the LiPD→input scripts).
       Your container reads the
-      [PReSto input standard](../docs/presto_input_standards.md).
+      [Presto input standard](../docs/presto_input_standards.md).
 - [ ] Your template repo does **not** commit a `query_params.json` (the server
       commits it on submission; shipping one triggers a default-params run when
       the repo is created from the template).

@@ -1293,7 +1293,7 @@ function renderDedupSummary() {
         target="_blank" rel="noopener"><code>${escapeHtml(recipe)}</code> recipe</a>`
     : '';
   setDedupStatus(`
-    <p style="margin:0 0 6px;">Records were deduplicated as the PReSto paper describes${recipeHtml}:
+    <p style="margin:0 0 6px;">Records were deduplicated as the Presto paper describes${recipeHtml}:
       <strong>${res.counts.removed}</strong> of ${res.counts.records} removed${ruleList ? ` (${ruleList})` : ''};
       ${duplicateGroups.length} duplicate group(s), <strong>${review}</strong> needing your decision.</p>
     ${changed.length ? `<p style="margin:0 0 6px;color:#a60;">Thresholds changed from the paper's: ${changed.map(k => `${k} = ${detectionThresholds[k]}`).join(', ')}.</p>` : ''}
@@ -3091,7 +3091,7 @@ function _dedupReport() {
       pairs.push({
         TSid1: p.TSid1, TSid2: p.TSid2, keep1: k1, keep2: k2,
         decision_type: byRule ? 'AUTO' : 'MANUAL',
-        source: `PReSto CRE ${day}`,
+        source: `Presto CRE ${day}`,
         note: (byRule ? p.reason : `Decided by the user (rule: ${p.rule}; suggested keep1=${p.keep1}, keep2=${p.keep2})`) +
               (note ? ` Note: ${note}` : ''),
         rule: p.rule, tier: p.tier, decidedBy: byRule ? 'rule' : 'user', reason: p.reason,

@@ -62,7 +62,7 @@ jobs:
       - name: Commit results to repository
         if: success()
         run: |
-          git config user.name "PReSto Bot"
+          git config user.name "Presto Bot"
           git config user.email "no-reply@paleopresto.com"
           git add results/
           if git diff --staged --quiet; then

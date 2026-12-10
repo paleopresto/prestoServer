@@ -1,6 +1,6 @@
 # GraphEM native defaults (flat cfr config).
 #
-# The PReSto server starts from THIS file and overrides only the form-exposed
+# The Presto server starts from THIS file and overrides only the form-exposed
 # keys (per lookup.json, via the `graph_em` configStrategy in
 # services/github.js), then commits the result to config/user_config.yml in
 # the reconstruction repo. It mirrors the schema of presto-graphem's

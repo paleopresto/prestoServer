@@ -50,7 +50,7 @@ print("2. Building CITATION.cff...")
 citation_cff = """\
 cff-version: 1.2.0
 message: "If you use this reconstruction, please cite the references below."
-title: "The Paleoclimate Reconstruction Storehouse (PReSto) platform"
+title: "The Paleoclimate Reconstruction Storehouse (Presto) platform"
 type: software
 authors:
   - family-names: Edge
@@ -104,11 +104,11 @@ print("3. Building README...")
 readme = """\
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.8274756.svg)](https://doi.org/10.5281/zenodo.8274756)
 
-# PReSto Holocene DA Template
+# Presto Holocene DA Template
 
 By [David Edge](https://orcid.org/0000-0001-6938-2850), [Michael Erb](https://orcid.org/0000-0002-1763-2522), & [Nicholas McKay](https://orcid.org/0000-0003-3598-5113).
 
-[PReSto](https://paleopresto.com) (Paleoclimate Reconstruction Storehouse) lowers the barriers to utilizing, reproducing, and customizing paleoclimate reconstructions. This repository is a template used by PReSto to run the Holocene DA reconstruction via GitHub Actions.
+[Presto](https://paleopresto.com) (Paleoclimate Reconstruction Storehouse) lowers the barriers to utilizing, reproducing, and customizing paleoclimate reconstructions. This repository is a template used by Presto to run the Holocene DA reconstruction via GitHub Actions.
 
 ## Holocene DA Method
 
@@ -116,7 +116,7 @@ This template reproduces and customizes the Holocene temperature reconstruction 
 
 Proxy observations are drawn from either:
 - **Archived compilations** (e.g., Temperature 12k) downloaded directly from [LiPDverse](https://lipdverse.org)
-- **Filtered selections** queried from LiPDverse via PReSto's interactive map interface
+- **Filtered selections** queried from LiPDverse via Presto's interactive map interface
 
 The prior is constructed from transient climate model simulations (HadCM3 and TraCE-21ka), regridded and time-averaged to the user-specified resolution. Pre-processed model data at standard resolutions (10\u20131000 yr) are stored as GitHub release assets; non-standard resolutions trigger a download of the original data from [Zenodo](https://zenodo.org/records/7407116).
 
@@ -126,8 +126,8 @@ The original reconstruction code is available at [Holocene-Reconstruction/Holoce
 
 | Path | Purpose |
 |------|---------|
-| `config/user_config.yml` | Reconstruction parameters (overwritten per run by PReSto) |
-| `query_params.json` | Data query filters (committed by PReSto to trigger the workflow) |
+| `config/user_config.yml` | Reconstruction parameters (overwritten per run by Presto) |
+| `query_params.json` | Data query filters (committed by Presto to trigger the workflow) |
 
 ## Workflows
 

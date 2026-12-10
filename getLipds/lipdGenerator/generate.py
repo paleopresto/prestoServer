@@ -799,7 +799,7 @@ def _write_citation_cff(output_dir, title, url, unique_id, authors, n_records, n
     # entry so the file is always valid.
     author_list = [a for a in (authors or []) if _norm_str(a)]
     if not author_list:
-        author_list = ["PReSto user"]
+        author_list = ["Presto user"]
 
     lines = [
         "cff-version: 1.2.0",

@@ -1375,7 +1375,7 @@ async def analyze_stream(req: AnalyzeRequest, background_tasks: BackgroundTasks)
 # Runs on the records the user kept in Step 1. dedup.py makes the decisions;
 # cre_dedup.py feeds it from the query table and the LiPD cache. Decisions
 # curators already made (presto-recipes baselines, vendored at the commit
-# dedup.py tracks, RECIPES_COMMIT) are read first, PReSto's before DoD2k's.
+# dedup.py tracks, RECIPES_COMMIT) are read first, Presto's before DoD2k's.
 _DEDUP_BASELINES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dedup_baselines")
 
 

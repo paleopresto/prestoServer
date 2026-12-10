@@ -117,11 +117,11 @@ print("4. Building new README...")
 new_readme = """\
 [![DOI](https://zenodo.org/badge/1078431321.svg)](https://doi.org/10.5281/zenodo.17819391)
 
-# PReSto LMR Template
+# Presto LMR Template
 
 By [David Edge](https://orcid.org/0000-0001-6938-2850), [Tanaya Gondhalekar](https://orcid.org/0009-0004-2440-3266), & [Julien Emile-Geay](https://orcid.org/0000-0001-5920-4751).
 
-[PReSto](https://paleopresto.com) (Paleoclimate Reconstruction Storehouse) lowers the barriers to utilizing, reproducing, and customizing paleoclimate reconstructions. This repository is a template used by PReSto to run the Last Millennium Reanalysis (LMR) via GitHub Actions.
+[Presto](https://paleopresto.com) (Paleoclimate Reconstruction Storehouse) lowers the barriers to utilizing, reproducing, and customizing paleoclimate reconstructions. This repository is a template used by Presto to run the Last Millennium Reanalysis (LMR) via GitHub Actions.
 
 ## LMR Method
 
@@ -129,7 +129,7 @@ This template reproduces and customizes the Last Millennium Reanalysis, version 
 
 Proxy observations are drawn from either:
 - **Archived compilations** (e.g., PAGES 2k v2) downloaded directly from [LiPDverse](https://lipdverse.org)
-- **Filtered selections** queried from LiPDverse via PReSto's interactive map interface
+- **Filtered selections** queried from LiPDverse via Presto's interactive map interface
 
 The prior is CCSM4 Last Millennium simulation (850\u20131850 CE) for surface temperature (`tas`) and precipitation (`pr`).
 
@@ -141,8 +141,8 @@ The prior is CCSM4 Last Millennium simulation (850\u20131850 CE) for surface tem
 | `scripts/lipd_to_pdb.py` | Converts LiPD `.lpd` files to cfr ProxyDatabase |
 | `scripts/convert_lipd_to_cfr_dataframe.py` | Converts legacy LiPD pickle to CFR DataFrame |
 | `scripts/combine_seeds.py` | Merges multi-seed reconstruction outputs into `combined_recon.nc` |
-| `lmr_configs.yml` | Reconstruction parameters (overwritten per run by PReSto) |
-| `query_params.json` | Data query filters (committed by PReSto to trigger the workflow) |
+| `lmr_configs.yml` | Reconstruction parameters (overwritten per run by Presto) |
+| `query_params.json` | Data query filters (committed by Presto to trigger the workflow) |
 | `Dockerfile` | Container definition for the cfr environment |
 | `environment.yml` | Conda environment specification |
 | `CITATION.cff` | Citation metadata |
