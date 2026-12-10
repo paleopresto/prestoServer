@@ -31,11 +31,13 @@ import os
 import pickle
 import re
 import sys
+import threading
 import time
 import traceback
 import zipfile
 from collections import defaultdict, deque
 from typing import Any, Dict, List, Optional, Set, Tuple
+from urllib.parse import quote
 
 import numpy as np
 import pandas as pd
@@ -1631,7 +1633,42 @@ def _resolve_lipd_url(dsid: str, dsver: str) -> Optional[str]:
     except Exception as exc:
         logger.warning("LiPD URL resolution failed for %s: %s", dsid, exc)
 
-    return None
+    export_url = _export_lpd_url(dsid)
+    if export_url:
+        logger.info("LiPD URL resolved %s: %s → database export", dsid, ver_underscored)
+    return export_url
+
+
+# Since lipdverse's 2026-11 database export, versions newer than the ones in
+# lipdverseQuery.csv are published only as export/lpd/<dataSetName>.lpd, and
+# their legacy data/<id>/<ver>/ folders (and the bare data/<id>/ redirect page)
+# no longer exist. export/lpd/sizes.json maps each file name to its datasetId.
+_LIPDVERSE_EXPORT_LPD = "https://lipdverse.org/export/lpd"
+_export_names: Dict[str, str] = {}
+_export_names_loaded_at: float = 0.0
+_export_names_lock = threading.Lock()
+_EXPORT_NAMES_TTL = 3600
+
+
+def _export_lpd_url(dsid: str) -> Optional[str]:
+    global _export_names, _export_names_loaded_at
+    with _export_names_lock:
+        if time.time() - _export_names_loaded_at > _EXPORT_NAMES_TTL:
+            try:
+                resp = requests.get(f"{_LIPDVERSE_EXPORT_LPD}/sizes.json", timeout=30)
+                resp.raise_for_status()
+                _export_names = {v.get("datasetId"): name
+                                 for name, v in resp.json().items()
+                                 if isinstance(v, dict) and v.get("datasetId")}
+                logger.info("lipdverse export index: %d datasets", len(_export_names))
+            except Exception as exc:
+                logger.warning("lipdverse export index unavailable: %s", exc)
+            # On failure, keep any earlier map and retry after the TTL.
+            _export_names_loaded_at = time.time()
+        name = _export_names.get(dsid)
+    if not name:
+        return None
+    return f"{_LIPDVERSE_EXPORT_LPD}/{quote(name, safe='')}.lpd"
 
 
 # =============================================================================

@@ -23,7 +23,9 @@ import zipfile
 import pickle
 import tempfile
 import datetime
+import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from urllib.parse import quote
 
 import requests
 import pandas as pd
@@ -138,11 +140,42 @@ def build_urls(filtered_df):
     return urls
 
 
+LIPDVERSE_EXPORT_LPD = "https://lipdverse.org/export/lpd"
+_export_names = None
+_export_names_lock = threading.Lock()
+
+
+def _export_lpd_url(dataset_id):
+    """
+    URL of the dataset's current .lpd in lipdverse's database export
+    (export/lpd/<dataSetName>.lpd), looked up by datasetId in the export's
+    sizes.json. Since the 2026-11 export, versions newer than the ones in
+    lipdverseQuery.csv are published only there, and their legacy
+    data/<id>/<ver>/ folders no longer exist. Returns None if not listed.
+    """
+    global _export_names
+    with _export_names_lock:
+        if _export_names is None:
+            try:
+                resp = requests.get(f"{LIPDVERSE_EXPORT_LPD}/sizes.json", timeout=60)
+                resp.raise_for_status()
+                _export_names = {v.get('datasetId'): name
+                                 for name, v in resp.json().items()
+                                 if isinstance(v, dict) and v.get('datasetId')}
+            except Exception as e:
+                print(f"Warning: could not load the lipdverse export index: {e}")
+                _export_names = {}
+    name = _export_names.get(dataset_id)
+    if not name:
+        return None
+    return f"{LIPDVERSE_EXPORT_LPD}/{quote(name, safe='')}.lpd"
+
+
 def _resolve_version_url(dataset_id, original_url):
     """
-    If the CSV version doesn't exist on the server (404), fetch the dataset's
-    root index page to discover the actual latest version via its meta-refresh,
-    then return the corrected URL.  Returns None if resolution fails.
+    The CSV version doesn't exist on the server (404). Try, in order:
+    the legacy dataset index page's meta-refresh to the latest legacy version,
+    then the current file in the database export. Returns None if both fail.
     """
     try:
         root = requests.get(
@@ -154,7 +187,7 @@ def _resolve_version_url(dataset_id, original_url):
             return f"{base}/{ver_dir}/lipd.lpd"
     except Exception:
         pass
-    return None
+    return _export_lpd_url(dataset_id)
 
 
 def _download_one(dataset_id, url, output_dir):
