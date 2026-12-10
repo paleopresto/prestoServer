@@ -1259,8 +1259,31 @@ async def analyze(req: AnalyzeRequest, background_tasks: BackgroundTasks) -> Dic
 # =============================================================================
 # Streaming analysis endpoint (SSE)
 # =============================================================================
+def _json_safe(obj: Any) -> Any:
+    """NaN/±Inf → None, recursively. json.dumps writes them as bare NaN /
+    Infinity, which JSON.parse rejects, so the browser drops the whole event
+    (e.g. dedup's "complete" result with "rule": NaN for kept records)."""
+    if isinstance(obj, dict):
+        return {k: _json_safe(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_json_safe(v) for v in obj]
+    if isinstance(obj, (float, np.floating)):
+        return float(obj) if math.isfinite(obj) else None
+    return obj
+
+
 def _sse_event(data: dict) -> str:
-    return f"data: {json.dumps(data)}\n\n"
+    return f"data: {json.dumps(_json_safe(data), default=_json_default)}\n\n"
+
+
+def _json_default(obj: Any) -> Any:
+    if isinstance(obj, np.integer):
+        return int(obj)
+    if isinstance(obj, np.bool_):
+        return bool(obj)
+    if isinstance(obj, np.ndarray):
+        return _json_safe(obj.tolist())
+    raise TypeError(f"Object of type {type(obj).__name__} is not JSON serializable")
 
 
 @app.post("/analyze-stream")
