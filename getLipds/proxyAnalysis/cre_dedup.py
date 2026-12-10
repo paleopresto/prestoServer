@@ -302,6 +302,7 @@ def run(records, bundles, need, profile, overrides=None, prior=None, curated=(),
 
     recs = []
     for t, k, r in zip(pool["TSid"], pool["dedup_keep"], pool["dedup_rule"]):
+        r = r if isinstance(r, str) and r else None  # kept records carry NaN here
         recs.append(dict(tsid=t, keep=bool(k), rule=r, reason=RULE_TEXT.get(r) if r else None))
     return dict(
         method=dict(recipesCommit=dedup.RECIPES_COMMIT, options=opt,

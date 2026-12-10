@@ -1285,9 +1285,15 @@ function renderDedupSummary() {
       ${kept ? '<em>kept by you</em>' : ''}</li>`;
   }).join('');
   const missing = (res.missingValues || []).length;
+  // The recipe is the presto-recipes pool config whose rules and curator
+  // decisions the dedup used, linked at the commit it was ported from.
+  const recipe = res.method.curatedPool;
+  const recipeHtml = recipe
+    ? ` with the <a href="https://github.com/paleopresto/presto-recipes/blob/${encodeURIComponent(res.method.recipesCommit)}/pools/config/${encodeURIComponent(recipe)}.yml"
+        target="_blank" rel="noopener"><code>${escapeHtml(recipe)}</code> recipe</a>`
+    : '';
   setDedupStatus(`
-    <p style="margin:0 0 6px;">Records were deduplicated as the PReSto paper describes
-      (presto-recipes <code>${escapeHtml(String(res.method.recipesCommit).slice(0, 7))}</code>):
+    <p style="margin:0 0 6px;">Records were deduplicated as the PReSto paper describes${recipeHtml}:
       <strong>${res.counts.removed}</strong> of ${res.counts.records} removed${ruleList ? ` (${ruleList})` : ''};
       ${duplicateGroups.length} duplicate group(s), <strong>${review}</strong> needing your decision.</p>
     ${changed.length ? `<p style="margin:0 0 6px;color:#a60;">Thresholds changed from the paper's: ${changed.map(k => `${k} = ${detectionThresholds[k]}`).join(', ')}.</p>` : ''}
