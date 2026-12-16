@@ -5,8 +5,11 @@
 #
 # Usage on the server (as cefns_lipd, in ~/presto):
 #   cd ~/presto
-#   podman-compose -f docker-compose.prod.yml pull
-#   podman-compose -f docker-compose.prod.yml up -d
+#   podman-compose --env-file .env.production -f docker-compose.prod.yml pull
+#   podman-compose --env-file .env.production -f docker-compose.prod.yml up -d
+#
+# --env-file is required: GRAFANA_PASSWORD is substituted by compose itself,
+# which reads .env by default, not the env_file entries below.
 #
 # Requirements on the server (all under ~/presto/):
 #   - .env.production (chmod 600) next to this compose file
@@ -17,7 +20,7 @@
 # Traffic path:
 #   https://custom.paleopresto.com/
 #     → (paleopresto.com nginx terminates TLS, proxies HTTP)
-#     → 127.0.0.1:9025 on this host (port assigned by IT)
+#     → 127.0.0.1:9002 on this host (port assigned by IT)
 #     → nginx container :81
 #     → presto-orchestrator:3000  or  tile-server:8080 (for /tiles_*)
 
@@ -125,9 +128,9 @@ services:
 
   nginx:
     image: docker.io/davidedge/presto-nginx:latest
-    # Single loopback port. Upstream paleopresto.com proxy reaches us on 9025.
+    # Single loopback port. Upstream paleopresto.com proxy reaches us on 9002.
     ports:
-      - "127.0.0.1:9025:81"
+      - "127.0.0.1:9002:81"
     depends_on:
       - presto-orchestrator
       - tile-server
