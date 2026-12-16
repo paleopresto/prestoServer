@@ -116,7 +116,7 @@ to point at `custom.paleopresto.com`.
 ## 5. Upstream reverse proxy vhost (IT has completed this)
 
 IT has already configured the `custom.paleopresto.com` subdomain and assigned
-us port **9025** on the podman host. The snippet below is the config they
+us port **9002** on the podman host. The snippet below is the config they
 installed — kept here for reference in case SSE/timeouts/`X-Forwarded-Proto`
 need tuning later:
 
@@ -130,7 +130,7 @@ server {
     client_max_body_size 50m;
 
     location / {
-        proxy_pass http://127.0.0.1:9025;   # or whichever internal IP the podman host uses
+        proxy_pass http://127.0.0.1:9002;   # or whichever internal IP the podman host uses
         proxy_http_version 1.1;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
@@ -186,12 +186,19 @@ scp docker-compose.prod.yml nau-presto:~/presto/
 
 ```bash
 cd ~/presto
-podman-compose -f docker-compose.prod.yml pull
-podman-compose -f docker-compose.prod.yml up -d
-podman-compose -f docker-compose.prod.yml logs -f presto-orchestrator
+podman-compose --env-file .env.production -f docker-compose.prod.yml pull
+podman-compose --env-file .env.production -f docker-compose.prod.yml up -d
+podman-compose --env-file .env.production -f docker-compose.prod.yml logs -f presto-orchestrator
 ```
 
-To stop: `podman-compose -f docker-compose.prod.yml down`.
+nginx looks up the other containers' addresses only when it starts. After any
+`up -d` that recreates the orchestrator, restart it, or the site can return 502:
+
+```bash
+podman-compose --env-file .env.production -f docker-compose.prod.yml restart nginx
+```
+
+To stop: `podman-compose --env-file .env.production -f docker-compose.prod.yml down`.
 Named volumes `mysql-data` and `user-recons-data` persist across `down`/`up`.
 
 ### Rollback
@@ -229,7 +236,7 @@ After the first deploy, walk through all of these:
 
 ## 8. Operational notes
 
-- **Logs:** `podman-compose -f docker-compose.prod.yml logs -f <service>`.
+- **Logs:** `podman-compose --env-file .env.production -f docker-compose.prod.yml logs -f <service>`.
 - **MySQL backup:** exec into the mysql container for `mysqldump`, or snapshot
   the `mysql-data` named volume. Not automated yet — add cron if needed.
 - **Cleanup:** `services/cleanup.js` auto-prunes `userRecons/` (files >1 MB
